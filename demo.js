@@ -5,7 +5,7 @@
   const PRODUCTS = {
     medflow: {
       name: 'MedFlow / ClinicOps', unit: '$', unitPos: 'pre', maxVal: 50000, uniqueSlot: true,
-      prices: { USA: [790, 2490, 4190], EUR: [725, 2290, 3855], LATAM: [555, 1745, 2935], AR: [435, 1370, 2305] },
+      prices: { USA: [890, 2990, 4890], EUR: [820, 2750, 4500], LATAM: [625, 2095, 3425], AR: [490, 1645, 2690] },
       owners: ['Dr. Hannah Reed', 'Dr. Carlos Vega', 'Dr. Priya Patel'],
       slots: ['09:00', '10:30', '11:30', '14:00', '15:30', '16:30'],
       en: { sub: 'Multi-provider clinic scheduling with conflict prevention, encounter notes, and visit billing.', stages: ['Scheduled', 'Checked In', 'In Consult', 'Billed'], cols: ['Patient', 'Provider', 'Time Slot', 'Fee', 'Stage'], fName: 'Patient Full Name', fOwner: 'Provider', fSlot: 'Appointment Slot', fAmt: 'Visit Fee (USD)', kpiVol: 'Scheduled Revenue', dupErr: 'That provider is already booked for this time slot. Choose another slot or provider.' },
@@ -103,7 +103,7 @@
     },
     compliancevault: {
       name: 'ComplianceVault ISO/SOC2', unit: '%', unitPos: 'post', maxVal: 100, uniqueSlot: false,
-      prices: { USA: [990, 3490, 5490], EUR: [910, 3210, 5050], LATAM: [695, 2445, 3845], AR: [545, 1920, 3020] },
+      prices: { USA: [1290, 4490, 6990], EUR: [1185, 4130, 6430], LATAM: [905, 3145, 4895], AR: [710, 2470, 3845] },
       owners: ['ISO 27001 · A.8', 'SOC2 · CC6.1', 'SOC2 · CC7.2'],
       slots: ['Access Control', 'Backup & DR', 'Vendor Risk', 'Incident Response'],
       en: { sub: 'Audit-ready ISO 27001 / SOC2 control registry, risk scoring, and timestamped evidence vault.', stages: ['Gap Identified', 'Evidence Pending', 'Auditor Review', 'Verified'], cols: ['Control / Evidence', 'Framework', 'Domain', 'Readiness', 'Stage'], fName: 'Control / Evidence Item', fOwner: 'Framework', fSlot: 'Control Domain', fAmt: 'Readiness Score (1-100%)', kpiVol: 'Avg Control Readiness', dupErr: 'Control already tracked.' },
@@ -168,7 +168,7 @@
     },
     tradeflow: {
       name: 'TradeFlow', unit: '$', unitPos: 'pre', maxVal: 1000000, uniqueSlot: false,
-      prices: { USA: [1190, 3890, 6290], EUR: [1095, 3580, 5785], LATAM: [835, 2725, 4405], AR: [655, 2140, 3460] },
+      prices: { USA: [1290, 4490, 6990], EUR: [1185, 4130, 6430], LATAM: [905, 3145, 4895], AR: [710, 2470, 3845] },
       owners: ['Port of Houston', 'Port of Los Angeles', 'Port of Savannah'],
       slots: ['40ft FCL Ocean', '20ft Reefer FCL', 'Air Freight Express'],
       en: { sub: 'Customs brokerage files, true landed-cost breakdown, and demurrage free-day countdown alerts.', stages: ['Docs Filed', 'At Port', 'Customs Cleared', 'Delivered'], cols: ['Container / BL', 'Port of Entry', 'Mode', 'Landed Cost', 'Stage'], fName: 'Importer & Container #', fOwner: 'Port of Entry', fSlot: 'Shipping Mode', fAmt: 'Landed Cost (USD)', kpiVol: 'Active Landed Value', dupErr: 'Duplicate container.' },
@@ -194,7 +194,7 @@
     },
     subguard: {
       name: 'SubGuard', unit: '$', unitPos: 'pre', maxVal: 250000, uniqueSlot: false,
-      prices: { USA: [690, 2490, 3990], EUR: [635, 2290, 3670], LATAM: [485, 1745, 2795], AR: [380, 1370, 2195] },
+      prices: { USA: [790, 2990, 4690], EUR: [725, 2750, 4315], LATAM: [555, 2095, 3285], AR: [435, 1645, 2580] },
       owners: ['Dept: Engineering', 'Dept: Sales & RevOps', 'Dept: Marketing'],
       slots: ['Annual Auto-Renew', 'Monthly Per-Seat', 'Usage Tier'],
       en: { sub: 'Corporate SaaS spend ledger, unused seat detection, and 30-day auto-renewal cancellation alerts.', stages: ['Active', 'Idle Seats Flag', 'Renegotiating', 'Savings Locked'], cols: ['SaaS Vendor', 'Department', 'Contract Term', 'Annual Spend', 'Stage'], fName: 'SaaS Vendor & Plan', fOwner: 'Department', fSlot: 'Contract Type', fAmt: 'Annual Spend (USD)', kpiVol: 'Audited Annual Spend', dupErr: 'Vendor already tracked.' },
@@ -246,7 +246,7 @@
     },
     ecometrics_suite: {
       name: 'EcoMetrics Suite', unit: 'tCO2e', unitPos: 'post', maxVal: 500000, uniqueSlot: false,
-      prices: { USA: [1190, 3490, 5290], EUR: [1095, 3210, 4865], LATAM: [835, 2445, 3705], AR: [655, 1920, 2910] },
+      prices: { USA: [1290, 4290, 6490], EUR: [1185, 3945, 5970], LATAM: [905, 3005, 4545], AR: [710, 2360, 3570] },
       owners: ['Scope 1 · Fleet & Gas', 'Scope 2 · Electricity', 'Scope 3 · Supply Chain'],
       slots: ['DEFRA 2025 Factor', 'EPA eGRID US', 'IPCC AR6 Standard'],
       en: { sub: 'Auditable Scope 1/2/3 carbon footprint accounting (177 DEFRA/IPCC factors) and QR ESG certificates.', stages: ['Data Intake', 'Calculated', 'Auditor Check', 'Certified'], cols: ['Facility / Source', 'GHG Scope', 'Factor Set', 'Emissions', 'Stage'], fName: 'Facility / Emission Source', fOwner: 'GHG Scope', fSlot: 'Emission Factor', fAmt: 'Emissions (tCO2e)', kpiVol: 'Total Footprint', dupErr: 'Source already recorded.' },
@@ -301,6 +301,7 @@
   let stageFilter = null;
   let searchQuery = '';
   let drawerId = null;
+  let pendingImportRows = [];
 
   const store = {};
   const auditStore = {};
@@ -473,15 +474,19 @@
     const t = p[lang];
     const rows = store[slug];
     const isEs = lang === 'es';
-    const total = rows.reduce((a, r) => a + Number(r.amount || 0), 0);
+    const metricRows = slug === 'voluntarios_db' ? rows.filter((r) => r.stage === 3) : rows;
+    const total = metricRows.reduce((a, r) => a + Number(r.amount || 0), 0);
     const isAvg = p.unit === '%';
-    const primaryMetric = isAvg ? (rows.length ? total / rows.length : 0) : total;
+    const primaryMetric = isAvg ? (metricRows.length ? total / metricRows.length : 0) : total;
+    const primarySub = slug === 'voluntarios_db'
+      ? (isEs ? metricRows.length + '/' + rows.length + ' registros verificados' : metricRows.length + '/' + rows.length + ' verified records')
+      : (isEs ? rows.length + ' registros activos' : rows.length + ' active records');
     const completed = rows.filter((r) => r.stage === 3).length;
     const inProg = rows.filter((r) => r.stage === 1 || r.stage === 2).length;
     const compPct = rows.length ? Math.round((completed / rows.length) * 100) : 0;
 
     const kpis = [
-      { label: t.kpiVol, val: fmtVal(primaryMetric, p), sub: isEs ? rows.length + ' registros activos' : rows.length + ' active records', cls: 'pos' },
+      { label: t.kpiVol, val: fmtVal(primaryMetric, p), sub: primarySub, cls: 'pos' },
       { label: isEs ? 'En Progreso' : 'In Progress', val: String(inProg), sub: isEs ? 'Etapas intermedias activas' : 'Mid-workflow items', cls: '' },
       { label: isEs ? 'Tasa de Cierre' : 'Completion Rate', val: compPct + '%', sub: completed + '/' + rows.length + (isEs ? ' completados' : ' completed'), cls: compPct >= 50 ? 'pos' : 'warn' },
       { label: isEs ? 'Eventos Auditados' : 'Audited Events', val: String(auditStore[slug].length), sub: 'SHA-256 hash-chained', cls: '' },
@@ -610,9 +615,12 @@
   function renderTableInto(theadEl, tbodyEl, rows) {
     const p = PRODUCTS[slug];
     const t = p[lang];
+    const colLabels = ['ID'].concat(t.cols);
+    const tbl = theadEl.closest('table');
+    if (tbl) tbl.classList.add('mobile-cards');
     theadEl.replaceChildren();
     const trH = document.createElement('tr');
-    ['ID'].concat(t.cols).forEach((c) => {
+    colLabels.forEach((c) => {
       const th = document.createElement('th'); th.textContent = c; trH.appendChild(th);
     });
     theadEl.appendChild(trH);
@@ -631,12 +639,14 @@
       const cells = [r.id, r.name, r.owner, r.slot, fmtVal(r.amount, p)];
       cells.forEach((val, i) => {
         const td = document.createElement('td');
+        td.setAttribute('data-label', colLabels[i] || '');
         if (i === 0 || i === 4) td.className = 'mono';
         if (i === 1) td.style.fontWeight = '600';
         td.textContent = val;
         tr.appendChild(td);
       });
       const tdSt = document.createElement('td');
+      tdSt.setAttribute('data-label', colLabels[5] || (lang === 'es' ? 'Estado' : 'Stage'));
       const sp = document.createElement('span');
       sp.className = 'stage-badge st-' + r.stage;
       sp.textContent = t.stages[r.stage];
@@ -1018,6 +1028,8 @@
 
     $('f-name').value = '';
     $('f-amount').value = '';
+    $('f-amount').max = String(p.maxVal);
+    $('f-amount').placeholder = '1 – ' + String(p.maxVal);
     $('f-notes').value = '';
     $('err-name').textContent = '';
     $('err-amount').textContent = '';
@@ -1073,19 +1085,20 @@
     const sheetsCost = pr[0];
     const sqlCost = pr[1];
     const hybCost = pr[2];
-    const netSql = saas36 - sqlCost;
+    const selfHost36 = 1470; // Realistic CFO TCO: $20/mo VPS ($720) + $250/yr routine DevOps ($750) over 36m
+    const netSql = saas36 - (sqlCost + selfHost36);
     const netSheets = saas36 - sheetsCost;
-    const moSql = Math.max(1, Math.ceil(sqlCost / Math.max(1, users * fee)));
+    const moSql = Math.max(1, Math.ceil((sqlCost + selfHost36) / Math.max(1, users * fee)));
     const moWord = (m) => isEs ? (m === 1 ? '1 mes' : m + ' meses') : (m === 1 ? '1 month' : m + ' months');
 
     const sumBox = $('roi-summary');
     if (netSql > 0) {
       sumBox.className = 'roi-summary positive';
-      $('roi-kicker').textContent = isEs ? 'Ahorro neto estimado en 36 meses (Portal Web + SQL)' : 'Projected 36-Month Net Savings (SQL + Web Portal)';
+      $('roi-kicker').textContent = isEs ? 'Ahorro neto real CFO en 36 meses (incluye VPS + DevOps)' : 'CFO-Grade 36-Month Net Savings (incl. VPS + DevOps)';
       $('roi-big').textContent = '$' + netSql.toLocaleString('en-US') + ' USD';
       $('roi-detail').textContent = isEs
-        ? 'Recuperación en ~' + moWord(moSql) + ' (SaaS 36m: $' + saas36.toLocaleString('en-US') + ' vs. Pago Único ' + region + ': $' + sqlCost.toLocaleString('en-US') + ').'
-        : 'Break-even in ~' + moWord(moSql) + ' (36m SaaS: $' + saas36.toLocaleString('en-US') + ' vs. ' + region + ' One-Time: $' + sqlCost.toLocaleString('en-US') + ').';
+        ? 'Recuperación en ~' + moWord(moSql) + ' (SaaS 36m: $' + saas36.toLocaleString('en-US') + ' vs. Pago Único ' + region + ': $' + sqlCost.toLocaleString('en-US') + ' + $1,470 hosting/DevOps 36m).'
+        : 'Break-even in ~' + moWord(moSql) + ' (36m SaaS: $' + saas36.toLocaleString('en-US') + ' vs. ' + region + ' One-Time: $' + sqlCost.toLocaleString('en-US') + ' + $1,470 36m VPS/DevOps).';
     } else if (netSheets > 0) {
       sumBox.className = 'roi-summary advisory';
       $('roi-kicker').textContent = isEs ? 'Recomendación honesta para un equipo chico' : 'Honest recommendation for a smaller team';
@@ -1121,7 +1134,7 @@
     $('roi-cta-prop').textContent = isEs ? 'Solicitar Propuesta Formal por Email' : 'Request Formal Proposal via Email';
     $('roi-cta-sample').href = mailLinks.sample;
     $('roi-cta-sample').textContent = isEs ? 'Solicitar 3 Ejemplos Adaptados' : 'Request 3 Tailored Sample Records';
-    $('roi-cta-copy').textContent = isEs ? 'Copiar Email (andrewkrijdjd@gmail.com)' : 'Copy Email (andrewkrijdjd@gmail.com)';
+    $('roi-cta-copy').textContent = isEs ? 'Copiar Email (hello.kretasoftware@gmail.com)' : 'Copy Email (hello.kretasoftware@gmail.com)';
   }
 
   function buildMailLinks() {
@@ -1136,8 +1149,8 @@
       ? 'Estimado equipo de Kreta Software,\n\nDeseo solicitar tres registros de ejemplo adaptados a nuestra operación en ' + p.name + ' (región ' + region + ').\n\nEmpresa:\nPaís:\n\nAtentamente,'
       : 'Dear Kreta Software Team,\n\nI would like to request three custom sample records tailored to our workflow in ' + p.name + ' (' + region + ' region).\n\nCompany:\nCountry:\n\nKind regards,';
     return {
-      prop: 'mailto:andrewkrijdjd@gmail.com?subject=' + encodeURIComponent(subjProp) + '&body=' + encodeURIComponent(bodyProp),
-      sample: 'mailto:andrewkrijdjd@gmail.com?subject=' + encodeURIComponent(subjSample) + '&body=' + encodeURIComponent(bodySample),
+      prop: 'mailto:hello.kretasoftware@gmail.com?subject=' + encodeURIComponent(subjProp) + '&body=' + encodeURIComponent(bodyProp),
+      sample: 'mailto:hello.kretasoftware@gmail.com?subject=' + encodeURIComponent(subjSample) + '&body=' + encodeURIComponent(bodySample),
     };
   }
 
@@ -1238,7 +1251,9 @@
     $('lbl-roi-btn').textContent = isEs ? 'Precios y ROI' : 'Pricing & ROI';
     $('lbl-live-pill').textContent = isEs ? 'Sandbox Interactivo' : 'Interactive Sandbox';
     $('side-prod-name').textContent = p.name;
-    $('side-prod-meta').textContent = isEs ? 'Self-hosted · SQLite + Docker' : 'Self-hosted · SQLite + Docker';
+    $('side-prod-meta').textContent = isEs
+      ? 'Sandbox en navegador · stack productivo según edición'
+      : 'Browser sandbox · production stack varies by edition';
     $('nav-v-overview').textContent = isEs ? 'Resumen' : 'Overview';
     $('nav-v-kanban').textContent = isEs ? 'Tablero Kanban' : 'Workflow Board';
     $('nav-v-records').textContent = isEs ? 'Registros' : 'Records';
@@ -1254,7 +1269,16 @@
     $('side-price-note').textContent = isEs
       ? 'Pago único o 3 cuotas s/i de ' + currSym + inst3 + ' · Migración 24h gratis'
       : 'One-time or 3 × ' + currSym + inst3 + ' (0% interest) · Free 24h migration';
-    if ($('lbl-import')) $('lbl-import').textContent = isEs ? 'Importar 3 Filas Excel' : 'Import 3 Excel Rows';
+    if ($('lbl-import')) $('lbl-import').textContent = isEs ? 'Cargar 3 registros de muestra' : 'Load 3 sample records';
+    $('lbl-open-import').textContent = isEs ? 'Importar CSV' : 'Import CSV';
+    $('modal-import-title').textContent = isEs ? 'Importar CSV con validación atómica' : 'Import CSV with atomic validation';
+    $('import-scope').textContent = isEs
+      ? 'Cabeceras obligatorias: name, owner, slot, amount, stage. Opcional: notes. Si una fila falla, no se importa ninguna.'
+      : 'Required headers: name, owner, slot, amount, stage. Optional: notes. Nothing is imported if any row fails.';
+    $('lbl-csv-file').textContent = isEs ? 'Archivo CSV (máximo 100 filas de datos)' : 'CSV file (maximum 100 data rows)';
+    $('btn-download-csv-template').textContent = isEs ? 'Descargar plantilla de este producto' : 'Download template for this product';
+    $('lbl-import-cancel').textContent = isEs ? 'Cancelar' : 'Cancel';
+    $('btn-confirm-import').textContent = isEs ? 'Importar filas válidas' : 'Import valid rows';
     const links = buildMailLinks();
     $('side-cta-mail').href = links.prop;
     $('side-cta-mail').textContent = isEs ? 'Solicitar Propuesta' : 'Request Proposal';
@@ -1263,7 +1287,7 @@
     $('ws-title').textContent = p.name;
     $('ws-subtitle').textContent = t.sub;
     $('lbl-csv').textContent = isEs ? 'Exportar CSV' : 'Export CSV';
-    $('lbl-print').textContent = isEs ? 'Imprimir PDF' : 'Print PDF';
+    $('lbl-print').textContent = isEs ? 'Imprimir / Guardar PDF' : 'Print / Save PDF';
     $('lbl-new-rec').textContent = isEs ? 'Nuevo Registro' : 'New Record';
     $('chart1-title').textContent = isEs ? t.kpiVol + ' por Etapa' : t.kpiVol + ' by Stage';
     $('chart1-sub').textContent = isEs ? 'Haga clic en cualquier barra para filtrar.' : 'Click any bar to filter records by workflow stage.';
@@ -1273,8 +1297,10 @@
     $('ov-table-sub').textContent = isEs ? 'Haga clic en una fila para inspeccionar, avanzar etapa o eliminar.' : 'Click any row to inspect, advance stage, or delete.';
     $('btn-goto-records').textContent = isEs ? 'Ver tabla completa' : 'Open full table';
     $('rec-search').placeholder = isEs ? 'Buscar por nombre, responsable o referencia...' : 'Search by name, owner, or reference...';
-    $('audit-title').textContent = isEs ? 'Registro Inmutable SHA-256' : 'Immutable SHA-256 Activity Log';
-    $('audit-sub').textContent = isEs ? 'Cada alta, cambio de etapa o exportación queda sellada.' : 'Every create, stage transition, and export is hash-chained live.';
+    $('audit-title').textContent = isEs ? 'Registro de Sesión SHA-256' : 'Session SHA-256 Activity Log';
+    $('audit-sub').textContent = isEs
+      ? 'Eventos de esta sandbox encadenados durante la sesión; la auditoría productiva se ejecuta en el servidor.'
+      : 'Sandbox events chained during this session; production audit runs server-side.';
     $('arch-title').textContent = isEs ? 'Arquitectura de Producción Propia' : 'Self-Hosted Production Architecture';
     $('arch-sub').textContent = isEs ? 'Lo que su organización recibe en propiedad total.' : 'What your organization owns upon delivery—zero vendor lock-in.';
 
@@ -1289,6 +1315,192 @@
     renderAudit();
   }
 
+  function normalizedKey(value) {
+    return String(value).toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function hasSlotConflict(candidate, rows) {
+    if (!PRODUCTS[slug].uniqueSlot) return false;
+    return rows.some((row) => {
+      const sameSlot = normalizedKey(row.slot) === normalizedKey(candidate.slot);
+      const personScoped = slug === 'shiftroster' || slug === 'voluntarios_db';
+      const samePrincipal = personScoped
+        ? normalizedKey(row.name) === normalizedKey(candidate.name)
+        : normalizedKey(row.owner) === normalizedKey(candidate.owner);
+      return sameSlot && samePrincipal;
+    });
+  }
+
+  function nextRecordId(targetSlug) {
+    const prefix = targetSlug.slice(0, 3).toUpperCase();
+    const highest = store[targetSlug].reduce((max, row) => {
+      const match = String(row.id).match(/(\d+)$/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 100);
+    return prefix + '-' + String(highest + 1).padStart(3, '0');
+  }
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let quoted = false;
+    const source = text.replace(/^\uFEFF/, '');
+    for (let i = 0; i < source.length; i += 1) {
+      const char = source[i];
+      if (quoted) {
+        if (char === '"' && source[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else if (char === '"') {
+          quoted = false;
+        } else {
+          field += char;
+        }
+      } else if (char === '"' && field === '') {
+        quoted = true;
+      } else if (char === ',') {
+        row.push(field);
+        field = '';
+      } else if (char === '\n' || char === '\r') {
+        if (char === '\r' && source[i + 1] === '\n') i += 1;
+        row.push(field);
+        field = '';
+        if (row.some((cell) => cell.trim() !== '')) rows.push(row);
+        row = [];
+      } else {
+        field += char;
+      }
+    }
+    if (quoted) throw new Error(lang === 'es' ? 'Comillas CSV sin cerrar.' : 'Unclosed CSV quote.');
+    row.push(field);
+    if (row.some((cell) => cell.trim() !== '')) rows.push(row);
+    return rows;
+  }
+
+  function validateCsv(text) {
+    const matrix = parseCsv(text);
+    const errors = [];
+    const records = [];
+    if (matrix.length < 2) {
+      return { records, errors: [lang === 'es' ? 'El CSV necesita cabeceras y al menos una fila.' : 'CSV needs headers and at least one data row.'] };
+    }
+    if (matrix.length - 1 > 100) {
+      return { records, errors: [lang === 'es' ? 'Máximo 100 filas por importación.' : 'Maximum 100 rows per import.'] };
+    }
+    const headers = matrix[0].map((value) => value.trim().toLowerCase());
+    const required = ['name', 'owner', 'slot', 'amount', 'stage'];
+    required.forEach((header) => {
+      if (!headers.includes(header)) errors.push((lang === 'es' ? 'Falta la cabecera: ' : 'Missing header: ') + header);
+    });
+    if (new Set(headers).size !== headers.length) errors.push(lang === 'es' ? 'Hay cabeceras duplicadas.' : 'Duplicate headers.');
+    if (errors.length) return { records, errors };
+
+    const p = PRODUCTS[slug];
+    const stageNames = [...p.en.stages, ...p.es.stages].map(normalizedKey);
+    const candidateRows = [...store[slug]];
+    matrix.slice(1).forEach((cells, index) => {
+      const line = index + 2;
+      const raw = {};
+      headers.forEach((header, cellIndex) => { raw[header] = (cells[cellIndex] || '').trim(); });
+      const name = (raw.name || '').slice(0, 160);
+      const owner = p.owners.find((value) => normalizedKey(value) === normalizedKey(raw.owner));
+      const slot = p.slots.find((value) => normalizedKey(value) === normalizedKey(raw.slot));
+      const amount = Number(raw.amount);
+      let stage = raw.stage === '' ? -1 : Number(raw.stage);
+      if (!Number.isInteger(stage) || stage < 0 || stage > 3) {
+        const stageIndex = stageNames.indexOf(normalizedKey(raw.stage));
+        stage = stageIndex >= 0 ? stageIndex % 4 : -1;
+      }
+      if (name.length < 2) errors.push((lang === 'es' ? 'Fila ' : 'Row ') + line + (lang === 'es' ? ': nombre inválido.' : ': invalid name.'));
+      if (!owner) errors.push((lang === 'es' ? 'Fila ' : 'Row ') + line + (lang === 'es' ? ': owner no pertenece a las opciones del producto.' : ': owner is not a valid product option.'));
+      if (!slot) errors.push((lang === 'es' ? 'Fila ' : 'Row ') + line + (lang === 'es' ? ': slot no pertenece a las opciones del producto.' : ': slot is not a valid product option.'));
+      if (!Number.isFinite(amount) || amount <= 0 || amount > p.maxVal) errors.push((lang === 'es' ? 'Fila ' : 'Row ') + line + (lang === 'es' ? ': amount fuera de rango.' : ': amount out of range.'));
+      if (stage < 0) errors.push((lang === 'es' ? 'Fila ' : 'Row ') + line + (lang === 'es' ? ': stage debe ser 0-3 o una etapa visible.' : ': stage must be 0-3 or a visible stage name.'));
+      const candidate = {
+        id: '', name, owner: owner || raw.owner, slot: slot || raw.slot,
+        amount, stage, notes: (raw.notes || '').slice(0, 1000),
+      };
+      if (name && owner && slot && hasSlotConflict(candidate, candidateRows)) {
+        errors.push((lang === 'es' ? 'Fila ' : 'Row ') + line + (lang === 'es' ? ': duplicado o solapamiento con otro registro.' : ': duplicate or overlap with another record.'));
+      }
+      if (name && owner && slot && Number.isFinite(amount) && amount > 0 && amount <= p.maxVal && stage >= 0 && !hasSlotConflict(candidate, candidateRows)) {
+        candidateRows.push(candidate);
+        records.push(candidate);
+      }
+    });
+    return { records: errors.length ? [] : records, errors };
+  }
+
+  function showImportReport(messages, isError) {
+    const report = $('import-report');
+    report.textContent = messages.join('\n');
+    report.className = 'form-banner show ' + (isError ? 'err' : 'ok');
+    report.style.whiteSpace = 'pre-wrap';
+    $('btn-confirm-import').disabled = isError || pendingImportRows.length === 0;
+  }
+
+  function typeOfError(error) {
+    return (lang === 'es' ? 'No se pudo leer el CSV: ' : 'CSV could not be read: ') + (error && error.message ? error.message : String(error));
+  }
+
+  async function handleCsvSelection() {
+    pendingImportRows = [];
+    const file = $('csv-file').files[0];
+    if (!file) {
+      showImportReport([lang === 'es' ? 'Seleccione un archivo CSV.' : 'Select a CSV file.'], true);
+      return;
+    }
+    try {
+      const result = validateCsv(await file.text());
+      pendingImportRows = result.records;
+      if (result.errors.length) {
+        showImportReport(result.errors, true);
+      } else {
+        showImportReport([
+          (lang === 'es' ? 'Vista previa válida: ' : 'Valid preview: ') + result.records.length + (lang === 'es' ? ' filas listas. ' : ' rows ready. '),
+          lang === 'es' ? 'Revise y confirme; aún no se modificó ningún dato.' : 'Review and confirm; no data has been changed yet.',
+        ], false);
+      }
+    } catch (error) {
+      showImportReport([typeOfError(error)], true);
+    }
+  }
+
+  function downloadCsvTemplate() {
+    const p = PRODUCTS[slug];
+    const quote = (value) => '"' + String(value).replace(/"/g, '""') + '"';
+    const rows = [
+      ['name', 'owner', 'slot', 'amount', 'stage', 'notes'],
+      [lang === 'es' ? 'Registro de ejemplo' : 'Example record', p.owners[0], p.slots[0], Math.max(1, Math.round(p.seed[0].amount)), 0, ''],
+    ];
+    const blob = new Blob(['\uFEFF' + rows.map((row) => row.map(quote).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = slug + '-import-template.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  function confirmCsvImport() {
+    if (!pendingImportRows.length) return;
+    const count = pendingImportRows.length;
+    const imported = [];
+    pendingImportRows.forEach((record) => {
+      const withId = { ...record, id: nextRecordId(slug) };
+      imported.push(withId);
+      store[slug].unshift(withId);
+    });
+    pendingImportRows = [];
+    persistSharedStore(slug);
+    getTourDone(slug).added = true;
+    logAudit('CSV_IMPORT', count + (lang === 'es' ? ' registros importados con validación atómica.' : ' records imported with atomic validation.'));
+    $('modal-import').hidden = true;
+    $('csv-file').value = '';
+    toast(count + (lang === 'es' ? ' filas CSV importadas; KPIs actualizados' : ' CSV rows imported; KPIs updated'));
+    renderAll();
+  }
+
   // Event wiring
   $('prod-select').addEventListener('change', (e) => switchProduct(e.target.value));
   $('region-select').addEventListener('change', (e) => { region = e.target.value; syncUrl(); renderAll(); });
@@ -1301,13 +1513,23 @@
   $('btn-clear-stage-filter').addEventListener('click', () => { stageFilter = null; renderAll(); });
   $('rec-search').addEventListener('input', (e) => { searchQuery = e.target.value; renderAll(); });
   $('btn-new-record').addEventListener('click', openNewModal);
+  $('btn-open-import').addEventListener('click', () => {
+    pendingImportRows = [];
+    $('csv-file').value = '';
+    $('import-report').textContent = '';
+    $('import-report').className = 'form-banner';
+    $('btn-confirm-import').disabled = true;
+    $('modal-import').hidden = false;
+    $('csv-file').focus();
+  });
+  $('csv-file').addEventListener('change', handleCsvSelection);
+  $('btn-confirm-import').addEventListener('click', confirmCsvImport);
+  $('btn-download-csv-template').addEventListener('click', downloadCsvTemplate);
   if ($('btn-import-sample')) {
     $('btn-import-sample').addEventListener('click', () => {
       ensureState(slug);
       const p = PRODUCTS[slug];
       const isEs = lang === 'es';
-      const prefix = slug.slice(0, 3).toUpperCase();
-      const baseNum = 500 + store[slug].length;
       const samples = [
         { name: isEs ? 'Lote Q4 — Operación Prioritaria' : 'Q4 Batch — Priority Case', stage: 0, mult: 1.0 },
         { name: isEs ? 'Lote Q4 — Seguimiento Activo' : 'Q4 Batch — Active Review', stage: 1, mult: 1.35 },
@@ -1316,19 +1538,19 @@
       const baseAmt = Math.max(10, Math.round((p.seed[0] && p.seed[0].amount) || 150));
       samples.forEach((sm, i) => {
         store[slug].unshift({
-          id: prefix + '-' + (baseNum + i),
+          id: nextRecordId(slug),
           name: sm.name,
           owner: p.owners[i % p.owners.length],
           slot: p.slots[(i + 2) % p.slots.length],
           amount: Math.min(p.maxVal, Math.max(1, Math.round(baseAmt * sm.mult))),
           stage: sm.stage,
-          notes: isEs ? 'Migrado desde planilla CSV en 1 clic sin errores.' : 'Imported cleanly from CSV spreadsheet in 1 click.',
+          notes: isEs ? 'Registro sintético cargado desde el escenario guiado.' : 'Synthetic record loaded from the guided sample scenario.',
         });
       });
       getTourDone(slug).added = true;
       persistSharedStore(slug);
-      logAudit('EXCEL_IMPORT', '3 records imported cleanly from spreadsheet simulation.');
-      toast(isEs ? '3 filas importadas desde Excel — KPIs actualizados' : '3 Excel rows imported — KPIs & charts updated');
+      logAudit('SAMPLE_DATA_LOADED', '3 synthetic sample records loaded; no file import claimed.');
+      toast(isEs ? '3 registros de muestra cargados — KPIs actualizados' : '3 sample records loaded — KPIs & charts updated');
       renderAll();
     });
   }
@@ -1354,12 +1576,65 @@
 
   const copyEmail = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText('andrewkrijdjd@gmail.com').catch(() => {});
+      navigator.clipboard.writeText('hello.kretasoftware@gmail.com').catch(() => {});
     }
-    toast(lang === 'es' ? 'Copiado: andrewkrijdjd@gmail.com' : 'Copied: andrewkrijdjd@gmail.com');
+    toast(lang === 'es' ? 'Copiado: hello.kretasoftware@gmail.com' : 'Copied: hello.kretasoftware@gmail.com');
   };
   $('side-cta-copy').addEventListener('click', copyEmail);
   $('roi-cta-copy').addEventListener('click', copyEmail);
+
+  // Explicit sidebar close button + collapsible/dismissible mobile onboarding pill
+  if ($('btn-close-sidebar')) {
+    $('btn-close-sidebar').addEventListener('click', () => $('ws-sidebar').classList.remove('open'));
+  }
+  if ($('btn-toggle-tour')) {
+    $('btn-toggle-tour').addEventListener('click', () => {
+      const tb = $('tour-banner');
+      const collapsed = tb.classList.toggle('is-collapsed-mobile');
+      $('btn-toggle-tour').setAttribute('aria-expanded', String(!collapsed));
+    });
+  }
+  if ($('btn-dismiss-tour')) {
+    $('btn-dismiss-tour').addEventListener('click', () => $('tour-banner').classList.add('is-dismissed'));
+  }
+
+  // Inline Proposal Request modal (intercepts sidebar & ROI proposal CTAs)
+  const openDemoProposal = (e) => {
+    if ($('modal-proposal')) {
+      e.preventDefault();
+      $('ws-sidebar').classList.remove('open');
+      $('modal-roi').hidden = true;
+      $('modal-proposal').hidden = false;
+      if ($('dp-name')) $('dp-name').focus();
+    }
+  };
+  if ($('side-cta-mail')) $('side-cta-mail').addEventListener('click', openDemoProposal);
+  if ($('roi-cta-prop')) $('roi-cta-prop').addEventListener('click', openDemoProposal);
+  const buildDemoProposal = () => {
+    const p = PRODUCTS[slug];
+    const name = ($('dp-name') && $('dp-name').value.trim()) || 'Operations Team';
+    const org = ($('dp-org') && $('dp-org').value.trim()) || 'Organization';
+    const ed = ($('dp-edition') && $('dp-edition').value) || 'SQL + Web Portal';
+    const dep = ($('dp-deploy') && $('dp-deploy').value) || '1-Click Docker Compose';
+    const subj = '[KRETA-PROPUESTA] ' + p.name + ' (' + region + ') - ' + org;
+    const body = 'Hello Kreta Software Team,\n\nProposal / 14-day pilot request:\n- Contact: ' + name + '\n- Organization: ' + org + '\n- System: ' + p.name + '\n- Edition: ' + ed + ' (' + region + ')\n- Deployment: ' + dep + '\n\nPlease send the fixed-scope 50/50 milestone proposal.';
+    return { subj, body, mailto: 'mailto:hello.kretasoftware@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body) };
+  };
+  if ($('dp-open-mail')) {
+    $('dp-open-mail').addEventListener('click', () => {
+      window.location.href = buildDemoProposal().mailto;
+      toast(lang === 'es' ? 'Abriendo correo pre-cargado...' : 'Opening pre-filled email...');
+    });
+  }
+  if ($('dp-copy-brief')) {
+    $('dp-copy-brief').addEventListener('click', () => {
+      const b = buildDemoProposal();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('To: hello.kretasoftware@gmail.com\nSubject: ' + b.subj + '\n\n' + b.body).catch(() => {});
+      }
+      toast(lang === 'es' ? 'Brief copiado al portapapeles' : 'Structured brief copied');
+    });
+  }
 
   document.querySelectorAll('[data-close-modal]').forEach((b) => {
     b.addEventListener('click', () => { $(b.dataset.closeModal).hidden = true; });
@@ -1375,7 +1650,8 @@
       e.preventDefault();
       $('cmd-input').value = ''; renderCmdPalette(''); $('modal-cmd').hidden = false; $('cmd-input').focus();
     } else if (e.key === 'Escape') {
-      ['modal-new', 'modal-roi', 'modal-cmd', 'detail-drawer'].forEach((id) => { $(id).hidden = true; });
+      ['modal-new', 'modal-roi', 'modal-cmd', 'modal-proposal', 'detail-drawer'].forEach((id) => { if ($(id)) $(id).hidden = true; });
+      $('ws-sidebar').classList.remove('open');
       drawerId = null;
     }
   });
@@ -1417,20 +1693,15 @@
       return;
     }
 
-    // Normalized overlap check (works regardless of punctuation/spaces)
-    if (p.uniqueSlot) {
-      const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
-      const clash = store[slug].some((r) => norm(r.owner) === norm(owner) && norm(r.slot) === norm(slot));
-      if (clash) {
-        banner.textContent = t.dupErr;
-        banner.className = 'form-banner show err';
-        return;
-      }
+    const candidate = { name, owner, slot, amount, stage, notes };
+    if (hasSlotConflict(candidate, store[slug])) {
+      banner.textContent = t.dupErr;
+      banner.className = 'form-banner show err';
+      return;
     }
 
-    const prefix = slug.slice(0, 3).toUpperCase();
-    const newId = prefix + '-' + (100 + store[slug].length + Math.floor(Math.random() * 800));
-    store[slug].unshift({ id: newId, name, owner, slot, amount, stage, notes });
+    const newId = nextRecordId(slug);
+    store[slug].unshift({ id: newId, ...candidate });
     getTourDone(slug).added = true;
     persistSharedStore(slug);
     logAudit('RECORD_CREATED', newId + ' (' + name + ' · ' + owner + ' · ' + fmtVal(amount, p) + ') saved.');
@@ -1439,8 +1710,49 @@
     renderAll();
   });
 
+  function applyLiveRbacAndAlerts() {
+    const roleSel = $('rbac-role-select');
+    const role = roleSel ? roleSel.value : 'admin';
+    const readOnly = role === 'auditor';
+    ['btn-new-record', 'btn-import-sample', 'btn-open-import'].forEach((id) => {
+      const el = $(id);
+      if (el) {
+        el.disabled = readOnly;
+        el.title = readOnly ? 'Blocked by RBAC (Auditor role is read-only)' : '';
+      }
+    });
+    const alertBar = $('kpi-alert-bar');
+    const alertTxt = $('kpi-alert-text');
+    const thInp = $('kpi-threshold-input');
+    if (alertBar && alertTxt && thInp) {
+      const th = Math.max(1, Number(thInp.value) || 4);
+      const activeCount = (store[slug] || []).filter((r) => Number(r.stage) < 3).length;
+      const breached = activeCount >= th;
+      alertBar.style.borderColor = breached ? '#d97706' : '#10b981';
+      alertTxt.textContent = breached
+        ? 'ALERT: ' + activeCount + ' open items reached SLA threshold (>= ' + th + ') · RBAC: ' + role.toUpperCase()
+        : 'OK: ' + activeCount + ' open items within SLA threshold (< ' + th + ') · RBAC: ' + role.toUpperCase();
+    }
+  }
+  if ($('rbac-role-select')) {
+    $('rbac-role-select').addEventListener('change', (ev) => {
+      const role = ev.target.value;
+      logAudit('RBAC_ROLE_SWITCH', 'Active workspace role changed to ' + role.toUpperCase());
+      toast('RBAC role active: ' + role.toUpperCase());
+      applyLiveRbacAndAlerts();
+    });
+  }
+  if ($('kpi-threshold-input')) {
+    $('kpi-threshold-input').addEventListener('input', applyLiveRbacAndAlerts);
+  }
+  const _origRenderAll = renderAll;
+  renderAll = function () { _origRenderAll(); applyLiveRbacAndAlerts(); };
+
   populateHeaderSelects();
   applyRoiDefaultsForSlug(slug);
   syncUrl();
   renderAll();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 })();

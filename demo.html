@@ -57,9 +57,20 @@
   <div class="ws-shell">
     <aside id="ws-sidebar" class="ws-sidebar" aria-label="Workspace navigation">
       <div class="ws-brand-card">
-        <div class="ws-brand-badge"><span class="dot"></span><span id="lbl-live-pill">Interactive Sandbox</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="ws-brand-badge"><span class="dot"></span><span id="lbl-live-pill">Interactive Sandbox</span></div>
+          <button type="button" id="btn-close-sidebar" class="icon-btn sidebar-close-btn" aria-label="Close navigation menu">✕</button>
+        </div>
         <h2 id="side-prod-name" class="ws-brand-name">MedFlow</h2>
-        <p id="side-prod-meta" class="ws-brand-sub">Self-hosted · SQLite + Docker</p>
+        <p id="side-prod-meta" class="ws-brand-sub">Self-hosted · SQLite WAL + PostgreSQL 16 + Docker</p>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:6px;">
+          <label for="rbac-role-select" style="font-size:11px;font-weight:600;color:var(--muted,#64748b);white-space:nowrap;">RBAC:</label>
+          <select id="rbac-role-select" aria-label="Simulate RBAC role" style="flex:1;min-width:0;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--text,#0f172a);">
+            <option value="admin">Admin (Full Access)</option>
+            <option value="operator">Operator (No Delete)</option>
+            <option value="auditor">Auditor (Read-Only)</option>
+          </select>
+        </div>
       </div>
 
       <nav class="ws-nav">
@@ -97,7 +108,7 @@
           <strong id="side-price-val" class="mono">$2,490 USD</strong>
           <span id="side-price-note">One-time ownership · 50/50 milestones · $0/mo</span>
         </div>
-        <a id="side-cta-mail" class="btn btn-primary" href="mailto:andrewkrijdjd@gmail.com">Request Proposal</a>
+        <a id="side-cta-mail" class="btn btn-primary" href="mailto:hello.kretasoftware@gmail.com">Request Proposal</a>
         <button type="button" id="side-cta-copy" class="btn btn-secondary">Copy Email</button>
       </div>
     </aside>
@@ -111,7 +122,11 @@
         <div class="ws-actions">
           <button type="button" id="btn-import-sample" class="btn btn-secondary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span id="lbl-import">Import 3 Excel Rows</span>
+            <span id="lbl-import">Load 3 sample records</span>
+          </button>
+          <button type="button" id="btn-open-import" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="lbl-open-import">Import CSV</span>
           </button>
           <button type="button" id="btn-export-csv" class="btn btn-secondary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -119,7 +134,7 @@
           </button>
           <button type="button" id="btn-print" class="btn btn-secondary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span id="lbl-print">Print PDF</span>
+            <span id="lbl-print">Print / Save PDF</span>
           </button>
           <button type="button" id="btn-new-record" class="btn btn-primary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -128,18 +143,34 @@
         </div>
       </div>
 
-      <!-- Guided 3-step Interactive Evaluation Bar -->
-      <div id="tour-banner" class="tour-banner">
-        <div class="tour-steps">
-          <span id="step-1" class="tour-step">1. Add a record</span>
-          <span id="step-2" class="tour-step">2. Advance a Kanban card</span>
-          <span id="step-3" class="tour-step">3. Export CSV or inspect Audit</span>
+      <!-- Guided 3-step Interactive Evaluation Bar (collapsible/dismissible pill on mobile) -->
+      <div id="tour-banner" class="tour-banner is-collapsed-mobile">
+        <div class="tour-bar-head">
+          <button type="button" id="btn-toggle-tour" class="tour-pill-toggle" aria-expanded="false">
+            <span id="tour-pill-label">3-Step Quickstart Checklist</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <button type="button" id="btn-dismiss-tour" class="icon-btn tour-dismiss-btn" aria-label="Dismiss checklist" title="Dismiss">✕</button>
         </div>
-        <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm">Reset sample data</button>
+        <div class="tour-body">
+          <div class="tour-steps">
+            <span id="step-1" class="tour-step">1. Add a record</span>
+            <span id="step-2" class="tour-step">2. Advance a Kanban card</span>
+            <span id="step-3" class="tour-step">3. Export CSV or inspect Audit</span>
+          </div>
+          <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm">Reset sample data</button>
+        </div>
       </div>
 
       <!-- VIEW 1: OVERVIEW -->
       <section id="view-overview" class="ws-view">
+        <div id="kpi-alert-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin-bottom:12px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#f8fafc);font-size:12px;">
+          <span id="kpi-alert-text">KPI Threshold Monitor: All active items within SLA threshold.</span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
+            <span>Alert &gt;=</span>
+            <input id="kpi-threshold-input" type="number" min="1" max="50" value="4" style="width:52px;padding:2px 6px;border-radius:6px;border:1px solid var(--border,#cbd5e1);font-size:12px;">
+          </label>
+        </div>
         <div id="kpi-grid" class="kpi-grid"></div>
         <div class="panel-grid">
           <div class="card">
@@ -206,8 +237,8 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h2 id="audit-title">Immutable SHA-256 Activity Log</h2>
-                <p id="audit-sub" class="card-sub">Every create, stage transition, edit, and export you perform is hashed in real time.</p>
+                <h2 id="audit-title">Session SHA-256 Activity Log</h2>
+                <p id="audit-sub" class="card-sub">Sandbox events are chained during this session; production audit runs server-side.</p>
               </div>
             </div>
             <div id="audit-list" class="audit-list"></div>
@@ -271,6 +302,29 @@
     </div>
   </div>
 
+  <!-- MODAL: REAL CSV IMPORT -->
+  <div id="modal-import" class="backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-import-title">Import CSV with atomic validation</h3>
+          <p id="import-scope" class="card-sub">Required headers: name, owner, slot, amount, stage. Optional: notes. Nothing is imported if any row fails.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-import" aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="csv-file" id="lbl-csv-file">CSV file (maximum 100 data rows)</label>
+        <input id="csv-file" type="file" accept=".csv,text/csv">
+      </div>
+      <button type="button" id="btn-download-csv-template" class="btn btn-ghost">Download template for this product</button>
+      <div id="import-report" class="form-banner" role="status" aria-live="polite"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-import" id="lbl-import-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-import" disabled>Import valid rows</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: HONEST PRICING & ROI -->
   <div id="modal-roi" class="backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-roi-title">
     <div class="modal modal-lg">
@@ -299,7 +353,42 @@
           <a id="roi-cta-prop" class="btn btn-primary" href="#">Request Formal Proposal</a>
           <a id="roi-cta-sample" class="btn btn-secondary" href="#">Request 3 Tailored Sample Records</a>
         </div>
-        <button type="button" id="roi-cta-copy" class="btn btn-ghost">Copy Email (andrewkrijdjd@gmail.com)</button>
+        <button type="button" id="roi-cta-copy" class="btn btn-ghost">Copy Email (hello.kretasoftware@gmail.com)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INLINE PROPOSAL REQUEST (NO MAILTO-ONLY DEAD END) -->
+  <div id="modal-proposal" class="backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="prop-m-title">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-head">
+        <h3 id="prop-m-title">Request Fixed-Scope Proposal</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-proposal" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);margin:0 0 12px">
+        Receive a written one-time license proposal &amp; 14-day pilot setup via <strong class="mono">hello.kretasoftware@gmail.com</strong>.
+      </p>
+      <div class="form-grid">
+        <div class="field"><label for="dp-name">Your Name</label><input id="dp-name" type="text" placeholder="e.g. Jordan Miller"></div>
+        <div class="field"><label for="dp-org">Organization</label><input id="dp-org" type="text" placeholder="e.g. Harbor Clinic"></div>
+        <div class="field"><label for="dp-edition">Edition</label>
+          <select id="dp-edition">
+            <option value="SQL + Web Portal">SQL + Web Portal</option>
+            <option value="Hybrid Complete">Hybrid Complete</option>
+            <option value="Google Sheets">Google Sheets</option>
+          </select>
+        </div>
+        <div class="field"><label for="dp-deploy">Deployment</label>
+          <select id="dp-deploy">
+            <option value="1-Click Docker Compose">1-Click Docker Compose</option>
+            <option value="Windows Local / LAN">Windows Local / LAN</option>
+            <option value="Linux VPS / Private Cloud">Linux VPS / Private Cloud</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <button type="button" id="dp-open-mail" class="btn btn-primary">Open Pre-Filled Email →</button>
+        <button type="button" id="dp-copy-brief" class="btn btn-secondary">Copy Structured Brief</button>
       </div>
     </div>
   </div>

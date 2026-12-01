@@ -1,14 +1,14 @@
 (function () {
   'use strict';
 
-  const EMAIL = 'andrewkrijdjd@gmail.com';
+  const EMAIL = 'hello.kretasoftware@gmail.com';
   const TAG_DEMO = '[KRETA-DEMO]';
   const TAG_PROPUESTA = '[KRETA-PROPUESTA]';
 
   const PRODUCTS = [
     {
       slug: 'medflow', img: 'medflow', cat: 'core', flagship: true, name: 'MedFlow / ClinicOps',
-      prices: { USA: [790, 2490, 4190], EUR: [725, 2290, 3855], LATAM: [555, 1745, 2935], AR: [435, 1370, 2305] },
+      prices: { USA: [890, 2990, 4890], EUR: [820, 2750, 4500], LATAM: [625, 2095, 3425], AR: [490, 1645, 2690] },
       en: { desc: 'Multi-provider clinic scheduling, role-restricted clinical records, and visit billing with zero per-practitioner subscriptions.', rule: 'Blocks double-booked provider slots automatically, isolates clinical notes by role, and links visits directly to billing.' },
       es: { desc: 'Agenda clínica multi-profesional, historia clínica con roles y facturación de consultas sin abonos mensuales por profesional.', rule: 'Bloquea turnos superpuestos automáticamente, separa notas clínicas por rol y vincula cada consulta con facturación.' },
     },
@@ -26,7 +26,7 @@
     },
     {
       slug: 'compliancevault', img: 'compliancevault', cat: 'core', flagship: false, name: 'ComplianceVault ISO/SOC2',
-      prices: { USA: [990, 3490, 5490], EUR: [910, 3210, 5050], LATAM: [695, 2445, 3845], AR: [545, 1920, 3020] },
+      prices: { USA: [1290, 4490, 6990], EUR: [1185, 4130, 6430], LATAM: [905, 3145, 4895], AR: [710, 2470, 3845] },
       en: { desc: 'Audit-ready control register, risk matrix, regulatory permits, and timestamped evidence packages for ISO 27001 / SOC 2.', rule: 'Generates SHA-256 verifiable audit reports and tracks expiring permits and control ownership.' },
       es: { desc: 'Matriz de controles y riesgos, habilitaciones regulatorias y repositorio de evidencias para auditorías ISO / SOC2.', rule: 'Emite reportes de auditoría verificables con SHA-256 y monitorea vencimientos críticos.' },
     },
@@ -74,7 +74,7 @@
     },
     {
       slug: 'subguard', img: 'subguard', cat: 'smb', flagship: false, name: 'SubGuard',
-      prices: { USA: [690, 2490, 3990], EUR: [635, 2290, 3670], LATAM: [485, 1745, 2795], AR: [380, 1370, 2195] },
+      prices: { USA: [790, 2990, 4690], EUR: [725, 2750, 4315], LATAM: [555, 2095, 3285], AR: [435, 1645, 2580] },
       en: { desc: 'Software license and vendor renewal register that exposes unused seats and 12-month recurring spend leaks.', rule: 'Validates active-vs-paid seat counts and alerts upcoming auto-renewals ahead of billing dates.' },
       es: { desc: 'Control centralizado de suscripciones, licencias ociosas y alertas tempranas de renovación anual.', rule: 'Controla licencias activas vs contratadas y anticipa renovaciones automáticas para recortar gasto.' },
     },
@@ -104,7 +104,7 @@
     },
     {
       slug: 'tradeflow', img: 'tradeflow', cat: 'enterprise', flagship: false, name: 'TradeFlow',
-      prices: { USA: [1190, 3890, 6290], EUR: [1095, 3580, 5785], LATAM: [835, 2725, 4405], AR: [655, 2140, 3460] },
+      prices: { USA: [1290, 4490, 6990], EUR: [1185, 4130, 6430], LATAM: [905, 3145, 4895], AR: [710, 2470, 3845] },
       en: { desc: 'Import/export landed-cost allocation (CIF, freight, duties, brokerage) per SKU with true net margin preview.', rule: 'Prorates shipment duties and logistics fees across every SKU before commercial pricing is locked.' },
       es: { desc: 'Prorrateo exacto de costo nacionalizado (CIF, flete, seguro, aranceles) por SKU y margen neto por embarque.', rule: 'Distribuye costos de importación por artículo antes de fijar listas de precios comerciales.' },
     },
@@ -116,7 +116,7 @@
     },
     {
       slug: 'ecometrics_suite', img: 'ecometrics', cat: 'impact', flagship: false, name: 'EcoMetrics Suite',
-      prices: { USA: [1190, 3490, 5290], EUR: [1095, 3210, 4865], LATAM: [835, 2445, 3705], AR: [655, 1920, 2910] },
+      prices: { USA: [1290, 4290, 6490], EUR: [1185, 3945, 5970], LATAM: [905, 3005, 4545], AR: [710, 2360, 3570] },
       en: { desc: 'Auditable Scope 1–3 carbon footprint, sustainability scoring, and SHA-256 environmental certificates.', rule: 'Applies documented emissions factors with open formulas and instant tamper-evident PDF certificates.' },
       es: { desc: 'Huella de carbono auditable, índice de sustentabilidad industrial y certificados ambientales con hash SHA-256.', rule: 'Aplica factores de emisión trazables con fórmulas abiertas y emisión inmediata de certificados PDF.' },
     },
@@ -361,7 +361,7 @@ c51d8a32f9e0b4a7...  docker-compose.yml
       ct_h2: 'Test a system with 3 real records from your operation.',
       ct_sub: 'Email your industry and workflow—we will configure a live preview or send a written fixed-scope proposal within 24 hours. No obligation and no forced sales call.',
       ct_email: 'Request Demo / Proposal via Email',
-      ct_copy: 'Copy Email (andrewkrijdjd@gmail.com)',
+      ct_copy: 'Copy Email (hello.kretasoftware@gmail.com)',
       ft_note: 'Self-hosted operational software · One-time ownership · Zero recurring seat fees',
       mtab_live: 'Live Interactive App',
       mtab_editions: 'Editions & 3 Installments',
@@ -477,7 +477,7 @@ c51d8a32f9e0b4a7...  docker-compose.yml
       ct_h2: 'Evalúe un sistema con 3 registros reales de su operación.',
       ct_sub: 'Escríbanos indicando su rubro y flujo actual: preparamos una vista interactiva o propuesta cerrada en 24 horas, sin compromiso ni llamadas obligatorias.',
       ct_email: 'Solicitar Demo / Propuesta por Email',
-      ct_copy: 'Copiar Email (andrewkrijdjd@gmail.com)',
+      ct_copy: 'Copiar Email (hello.kretasoftware@gmail.com)',
       ft_note: 'Software operativo autoalojado · Propiedad por pago único · Cero abonos por usuario',
       mtab_live: 'App Interactiva Viva',
       mtab_editions: 'Ediciones y 3 Cuotas',
@@ -795,8 +795,8 @@ c51d8a32f9e0b4a7...  docker-compose.yml
   }
 
   function renderCatalog() {
-    if (typeof window !== 'undefined' && window.innerWidth <= 768 && state.view === 'table' && !state.userPickedView) {
-      state.view = 'cards';
+    if (typeof window !== 'undefined' && !state.userPickedView) {
+      state.view = window.innerWidth < 1024 ? 'cards' : 'table';
     }
     document.querySelectorAll('[data-view]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
@@ -1231,10 +1231,92 @@ c51d8a32f9e0b4a7...  docker-compose.yml
 
     document.querySelectorAll('.view-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        state.userPickedView = true;
         state.view = btn.dataset.view;
         document.querySelectorAll('.view-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         renderCatalog();
       });
+    });
+    window.addEventListener('resize', () => {
+      if (!state.userPickedView) renderCatalog();
+    });
+
+    // Inline Proposal Request Modal (no mailto-only dead end)
+    const propModal = document.getElementById('proposal-modal');
+    const propSelect = document.getElementById('prop-product');
+    if (propSelect && !propSelect.options.length) {
+      PRODUCTS.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.slug;
+        opt.textContent = p.name;
+        propSelect.appendChild(opt);
+      });
+    }
+    function buildProposalBrief() {
+      const slugVal = (propSelect && propSelect.value) || 'medflow';
+      const p = getProduct(slugVal);
+      const nameVal = (document.getElementById('prop-name')?.value || '').trim() || 'Operations Team';
+      const orgVal = (document.getElementById('prop-org')?.value || '').trim() || 'Organization';
+      const edVal = document.getElementById('prop-edition')?.value || 'SQL + Web Portal';
+      const depVal = document.getElementById('prop-deploy')?.value || '1-Click Docker Compose';
+      const seatsVal = document.getElementById('prop-seats')?.value || '15';
+      const notesVal = (document.getElementById('prop-notes')?.value || '').trim();
+      const subj = `${TAG_PROPUESTA} ${p.name} (${state.region}) - ${orgVal}`;
+      const body = [
+        `Hello Kreta Software Team,`,
+        ``,
+        `I would like to request a fixed-scope one-time license proposal / 14-day pilot:`,
+        `- Contact: ${nameVal}`,
+        `- Organization: ${orgVal}`,
+        `- System: ${p.name} (${p.slug})`,
+        `- Edition: ${edVal} (${state.region} pricing)`,
+        `- Preferred Deployment: ${depVal}`,
+        `- Team Size: ${seatsVal} users`,
+        notesVal ? `- Notes / Migration: ${notesVal}` : null,
+        ``,
+        `Please share the 50/50 milestone proposal and 3-record pilot instructions.`,
+      ].filter((x) => x !== null).join('\n');
+      return { subj, body, mailto: `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}` };
+    }
+    function openProposalModal(preSlug) {
+      if (!propModal) return;
+      if (propSelect && preSlug) propSelect.value = preSlug;
+      propModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('prop-name')?.focus();
+    }
+    function closeProposalModal() {
+      if (!propModal || propModal.hidden) return;
+      propModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', (e) => {
+      const pBtn = e.target.closest('[data-open-proposal]');
+      if (pBtn && propModal) {
+        e.preventDefault();
+        const targetSlug = pBtn.id === 'modal-proposal-link'
+          ? (state.modalSlug || 'medflow')
+          : (pBtn.id === 'roi-proposal-link' ? (document.getElementById('roi-product')?.value || 'medflow') : pBtn.dataset.openProposal);
+        closeModal();
+        setDrawer(false);
+        openProposalModal(targetSlug);
+      }
+    });
+    document.getElementById('prop-modal-close')?.addEventListener('click', closeProposalModal);
+    propModal?.addEventListener('click', (e) => { if (e.target === propModal) closeProposalModal(); });
+    document.getElementById('prop-send-mailto')?.addEventListener('click', () => {
+      const { mailto } = buildProposalBrief();
+      window.location.href = mailto;
+      showToast(state.lang === 'es' ? 'Abriendo correo pre-cargado...' : 'Opening pre-filled email client...');
+    });
+    document.getElementById('prop-copy-brief')?.addEventListener('click', () => {
+      const { subj, body } = buildProposalBrief();
+      navigator.clipboard?.writeText(`To: ${EMAIL}\nSubject: ${subj}\n\n${body}`).catch(() => {});
+      showToast(state.lang === 'es' ? 'Brief de propuesta copiado al portapapeles' : 'Structured proposal brief copied');
+    });
+    document.getElementById('prop-copy-addr')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(EMAIL).catch(() => {});
+      showToast(state.lang === 'es' ? `Copiado: ${EMAIL}` : `Copied: ${EMAIL}`);
     });
 
     // Delegate modal opens
@@ -1249,6 +1331,7 @@ c51d8a32f9e0b4a7...  docker-compose.yml
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal();
+        closeProposalModal();
         setDrawer(false);
       }
     });
