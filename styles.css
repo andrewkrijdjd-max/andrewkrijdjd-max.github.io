@@ -5,44 +5,98 @@
    ========================================================================== */
 
 :root {
-  --bg: #F8FAFC;
+  --bg: #F6F5F0;
   --surface: #FFFFFF;
-  --surface-2: #F1F5F9;
-  --surface-3: #E2E8F0;
-  --ink: #0F172A;
-  --ink-2: #334155;
-  --muted: #64748B;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --surface-2: #EFECE6;
+  --surface-3: #E5E1D8;
+  --ink: #11181C;
+  --ink-2: #2D3748;
+  --muted: #5A6472;
+  --border: #E4E0D7;
+  --border-strong: #CFC9BC;
 
-  --accent: #1D4ED8;
-  --accent-hover: #1E40AF;
-  --accent-soft: #EFF6FF;
-  --accent-border: #BFDBFE;
-  --teal: #0F766E;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: #ECFDF5;
+  --accent-border: #A7F3D0;
+  --indigo: #4F46E5;
+  --indigo-soft: #EEF2FF;
+  --teal: #0D9488;
   --teal-soft: #F0FDFA;
-  --amber: #B45309;
+  --amber: #D97706;
   --amber-soft: #FFFBEB;
-  --red: #B91C1C;
+  --rose: #E11D48;
+  --red: #DC2626;
   --red-soft: #FEF2F2;
-  --code-bg: #0F172A;
-  --code-ink: #E2E8F0;
+  --code-bg: #11181C;
+  --code-ink: #F1F5F9;
 
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+  --shadow-xs: 0 1px 2px rgba(17, 24, 28, 0.05);
+  --shadow-sm: 0 4px 12px rgba(17, 24, 28, 0.06), 0 1px 2px rgba(17, 24, 28, 0.04);
+  --shadow-md: 0 14px 36px rgba(17, 24, 28, 0.09), 0 2px 8px rgba(17, 24, 28, 0.04);
+  --shadow-lg: 0 26px 60px rgba(17, 24, 28, 0.14);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+.hero {
+  background:
+    radial-gradient(620px 360px at 8% 12%, rgba(5, 150, 105, 0.13), transparent 65%),
+    radial-gradient(580px 340px at 92% 18%, rgba(79, 70, 229, 0.11), transparent 65%),
+    radial-gradient(460px 260px at 52% 95%, rgba(217, 119, 6, 0.09), transparent 65%);
+}
+.hero h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.tier-strip {
+  margin: 26px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.tier-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.tier-card.tier-solo {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(5, 150, 105, 0.05) 0%, var(--surface) 60%);
+}
+.tier-card.tier-biz {
+  border-color: rgba(79, 70, 229, 0.35);
+  background: linear-gradient(180deg, rgba(79, 70, 229, 0.05) 0%, var(--surface) 60%);
+}
+.tier-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.tier-solo .tier-pill { background: var(--accent-soft); color: var(--accent-hover); }
+.tier-biz .tier-pill { background: var(--indigo-soft); color: var(--indigo); }
+.tier-price { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--ink); margin: 4px 0 6px; }
+.tier-price small { font-size: 13px; font-weight: 600; color: var(--muted); }
 
 [data-theme="dark"] {
   --bg: #0B1120;
