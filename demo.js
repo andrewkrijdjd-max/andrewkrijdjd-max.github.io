@@ -1091,14 +1091,15 @@
     const moSql = Math.max(1, Math.ceil((sqlCost + selfHost36) / Math.max(1, users * fee)));
     const moWord = (m) => isEs ? (m === 1 ? '1 mes' : m + ' meses') : (m === 1 ? '1 month' : m + ' months');
 
+    const arsNote = region === 'AR' ? ' (≈ $' + (sqlCost * 1650).toLocaleString('es-AR') + ' ARS a MEP $1.650)' : '';
     const sumBox = $('roi-summary');
     if (netSql > 0) {
       sumBox.className = 'roi-summary positive';
       $('roi-kicker').textContent = isEs ? 'Ahorro neto real CFO en 36 meses (incluye VPS + DevOps)' : 'CFO-Grade 36-Month Net Savings (incl. VPS + DevOps)';
       $('roi-big').textContent = '$' + netSql.toLocaleString('en-US') + ' USD';
       $('roi-detail').textContent = isEs
-        ? 'Recuperación en ~' + moWord(moSql) + ' (SaaS 36m: $' + saas36.toLocaleString('en-US') + ' vs. Pago Único ' + region + ': $' + sqlCost.toLocaleString('en-US') + ' + $1,470 hosting/DevOps 36m).'
-        : 'Break-even in ~' + moWord(moSql) + ' (36m SaaS: $' + saas36.toLocaleString('en-US') + ' vs. ' + region + ' One-Time: $' + sqlCost.toLocaleString('en-US') + ' + $1,470 36m VPS/DevOps).';
+        ? 'Recuperación en ~' + moWord(moSql) + ' (SaaS 36m: $' + saas36.toLocaleString('en-US') + ' vs. Pago Único ' + region + ': $' + sqlCost.toLocaleString('en-US') + arsNote + ' + $1,470 hosting/DevOps 36m).'
+        : 'Break-even in ~' + moWord(moSql) + ' (36m SaaS: $' + saas36.toLocaleString('en-US') + ' vs. ' + region + ' One-Time: $' + sqlCost.toLocaleString('en-US') + arsNote + ' + $1,470 36m VPS/DevOps).';
     } else if (netSheets > 0) {
       sumBox.className = 'roi-summary advisory';
       $('roi-kicker').textContent = isEs ? 'Recomendación honesta para un equipo chico' : 'Honest recommendation for a smaller team';
