@@ -1,33 +1,15 @@
-# Site_Publico — Kreta Software v2 (Web Pública en GitHub Pages, USD 0)
+# Kreta Software — 20 Turnkey Self-Hosted B2B Operational Systems ($0/mo SaaS)
 
-Sitio público estático de **Kreta Software v2**, publicado gratis (USD 0/mes, cero backend propio, cero dependencias pagas) en GitHub Pages:
+Own your business software outright. Deployed on your own PC or private server in **48 hours** with full source code, SQLite WAL / PostgreSQL 16, Docker Compose, RBAC, and SHA-256 immutable audit logs.
 
-- **URL pública en vivo:** `https://andrewkrijdjd-max.github.io/`
-- **Costo operativo:** USD 0 (GitHub Pages sobre sitio estático HTML/CSS/JS autocontenido)
-- **Idiomas:** Bilingüe **EN / ES** con selector instantáneo sin recarga
-- **Catálogo único internacional (USD):** Precios de pago único sincronizados con la referencia internacional del catálogo canónico (`Sales_Studio/catalogo_productos.json`) para las **8 plataformas** (VoluntariosDB, EcoMetrics Suite, MedFlow, FleetGuard, BuildCost Pro, ComplianceVault, AgroField y EduCampus)
+- **Live Zero-Signup Interactive Demos (All 20 Systems):** https://andrewkrijdjd-max.github.io/
+- **7-Day Live Pilot Agreement (0% Upfront, 100% Paid Day 7 Upon Approval):** https://andrewkrijdjd-max.github.io/pilot-agreement.html
+- **Direct Commercial Contact:** `hello.kretasoftware@gmail.com`
 
-## Qué incluye este directorio
-
-- `index.html`, `styles.css`, `app.js`: landing pública con calculadora interactiva de ahorro a 3 años (*Own vs. Rent*) por plataforma, edición y tamaño de equipo, comparador de modalidades, FAQ y modal de detalle por producto.
-- `robots.txt`: configuración básica de indexación.
-- `assets/screens/`: **8 capturas reales** generadas desde las aplicaciones locales de cada producto:
-  - `voluntariosdb.png`
-  - `ecometrics.png`
-  - `medflow.png`
-  - `fleetguard.png`
-  - `buildcost.png`
-  - `compliancevault.png`
-  - `agrofield.png`
-  - `educampus.png`
-
-## Flujo de contacto y alcance operativo
-
-- Los CTAs públicos canalizan el 100% de las solicitudes de demo, propuesta y ejemplos adaptados por correo estructurado a **Gmail** (`mailto:andrewkrijdjd@gmail.com` con asuntos `[KRETA-DEMO]`, `[KRETA-PROPUESTA]` y `[KRETA-3EJEMPLOS]`), atendidos por el flujo comercial automatizado de Hermes.
-- El sitio no procesa pagos automáticos, no almacena datos personales en servidor ni dispara envíos de correo automatizados.
-- Toda cotización formal posterior y cualquier operación de outreach permanecen separadas y bajo control humano explícito (`enviar=false` y `BLOQUEO_ENVIO` activos en el CRM local).
-
-## Deploy gratuito (USD 0)
-
-- **GitHub Pages (actual, activo):** publicar el contenido de `Site_Publico/` en la rama `main` del repositorio `andrewkrijdjd-max.github.io` → disponible en `https://andrewkrijdjd-max.github.io/`.
-- **Alternativa de respaldo (USD 0):** Cloudflare Pages (Direct Upload) si en algún momento se requiere un espejo adicional.
+## Self-Hosted Alternatives to Per-Seat SaaS
+- [Self-Hosted Procore Alternative — BuildCost](https://andrewkrijdjd-max.github.io/alternatives/procore-alternative.html)
+- [Self-Hosted Clio Alternative — CaseLedger](https://andrewkrijdjd-max.github.io/alternatives/clio-alternative.html)
+- [Self-Hosted AppFolio Alternative — PropLedger](https://andrewkrijdjd-max.github.io/alternatives/appfolio-alternative.html)
+- [Self-Hosted ServiceTitan Alternative — FieldOps](https://andrewkrijdjd-max.github.io/alternatives/servicetitan-alternative.html)
+- [Self-Hosted SimplePractice Alternative — MedFlow](https://andrewkrijdjd-max.github.io/alternatives/simplepractice-alternative.html)
+- [Self-Hosted Benchling Alternative — LabLIMS](https://andrewkrijdjd-max.github.io/alternatives/benchling-alternative.html)
