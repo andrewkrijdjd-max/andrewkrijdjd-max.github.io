@@ -1235,8 +1235,45 @@
     document.documentElement.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
   }
 
+  const VERTICAL_PALETTES = {
+    medflow: ['#059669', '#047857', '#ecfdf5', '#0d9488'],
+    caseledger: ['#4338ca', '#3730a3', '#eef2ff', '#7c3aed'],
+    buildcost: ['#d97706', '#b45309', '#fffbeb', '#ea580c'],
+    propledger: ['#0d9488', '#0f766e', '#f0fdfa', '#0284c7'],
+    fieldops: ['#2563eb', '#1d4ed8', '#eff6ff', '#0891b2'],
+    fleetguard: ['#ea580c', '#c2410c', '#fff7ed', '#d97706'],
+    lablims: ['#7c3aed', '#6d28d9', '#f5f3ff', '#db2777'],
+    lottrace: ['#0f766e', '#115e59', '#f0fdfa', '#059669'],
+    tradeflow: ['#0284c7', '#0369a1', '#f0f9ff', '#2563eb'],
+    rentvault: ['#b45309', '#92400e', '#fffbeb', '#0d9488'],
+    shiftroster: ['#6366f1', '#4f46e5', '#eef2ff', '#ec4899'],
+    quoteflow: ['#059669', '#047857', '#ecfdf5', '#4f46e5'],
+    clientpulse: ['#db2777', '#be185d', '#fdf2f8', '#7c3aed'],
+    subguard: ['#e11d48', '#be123c', '#fff1f2', '#4f46e5'],
+    fixflow: ['#0891b2', '#0e7490', '#ecfeff', '#d97706'],
+    agrofield: ['#15803d', '#166534', '#f0fdf4', '#ca8a04'],
+    educampus: ['#4f46e5', '#4338ca', '#eef2ff', '#0891b2'],
+    compliancevault: ['#1e3a8a', '#1e40af', '#eff6ff', '#0f766e'],
+    ecometrics_suite: ['#16a34a', '#15803d', '#f0fdf4', '#0d9488'],
+    voluntarios_db: ['#9333ea', '#7e22ce', '#faf5ff', '#059669'],
+  };
+
+  function applyVerticalPalette(s) {
+    const pal = VERTICAL_PALETTES[s] || VERTICAL_PALETTES.medflow;
+    const r = document.documentElement.style;
+    r.setProperty('--primary', pal[0]);
+    r.setProperty('--primary-hover', pal[1]);
+    r.setProperty('--primary-soft', pal[2]);
+    r.setProperty('--accent', pal[3]);
+    r.setProperty('--chart-1', pal[0]);
+    r.setProperty('--chart-2', pal[3]);
+    const pilotLink = $('btn-solo-pilot');
+    if (pilotLink) pilotLink.href = 'pilot-agreement.html?tier=solo&p=' + encodeURIComponent(s);
+  }
+
   function renderAll() {
     ensureState(slug);
+    applyVerticalPalette(slug);
     const p = PRODUCTS[slug];
     const t = p[lang];
     const isEs = lang === 'es';
