@@ -36,6 +36,13 @@
       <h2>2. Request Pilot Deployment (Pre-fills Email to Kreta Software)</h2>
       <div class="field-grid">
         <div>
+          <label for="tier">Edition / License Tier</label>
+          <select id="tier">
+            <option value="Solo / Micro-Team (1-5 users) — $249 one-time (24h deploy)">Solo / Micro-Team (1–5 users) — $249 one-time (24h)</option>
+            <option value="Business / Enterprise (6-500 users) — $1,490–$2,990 one-time (7-Day Pilot)">Business / Enterprise — 7-Day Paid Live Pilot ($1,490–$2,990)</option>
+          </select>
+        </div>
+        <div>
           <label for="company">Company Name</label>
           <input id="company" placeholder="e.g. Summit Dental Group">
         </div>
@@ -72,24 +79,30 @@
   </div>
   <script>
     const btn = document.getElementById('btn-send');
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('tier') === 'business') {
+      document.getElementById('tier').selectedIndex = 1;
+    }
     function updateMailto() {
+      const tier = document.getElementById('tier').value;
       const co = document.getElementById('company').value || '[Company Name]';
       const ct = document.getElementById('contact').value || '[Your Name]';
       const sys = document.getElementById('system').value;
       const host = document.getElementById('host').value;
-      const subj = encodeURIComponent('7-Day Live Pilot Request — ' + sys + ' (' + co + ')');
+      const subj = encodeURIComponent('Kreta Order / Pilot Request — ' + sys + ' (' + co + ')');
       const body = encodeURIComponent(
         'Hi Kreta Software team,\n\n' +
-        'We agree to the 7-Day Live Pilot Commercial Terms ($0 upfront, 100% one-time license paid on Day 7 upon approval) and would like to schedule our 48-hour deployment:\n\n' +
+        'We would like to proceed with the following Kreta Software self-hosted deployment ($0/mo recurring SaaS):\n\n' +
+        '- Edition: ' + tier + '\n' +
         '- Company: ' + co + '\n' +
         '- Contact: ' + ct + '\n' +
         '- System: ' + sys + '\n' +
         '- Hosting: ' + host + '\n\n' +
-        'Please reply with deployment onboarding steps.'
+        'Please reply with deployment onboarding & payment/escrow steps.'
       );
       btn.href = 'mailto:hello.kretasoftware@gmail.com?subject=' + subj + '&body=' + body;
     }
-    ['company','contact','system','host'].forEach(id => document.getElementById(id).addEventListener('input', updateMailto));
+    ['tier','company','contact','system','host'].forEach(id => document.getElementById(id).addEventListener('input', updateMailto));
     updateMailto();
   </script>
 </body>
