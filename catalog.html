@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All 20 Self-Hosted B2B Systems — Kreta Software</title>
+  <meta name="description" content="Browse all 20 turnkey self-hosted B2B operational systems. Filter by industry, test any live sandbox with zero signup, and deploy in 24–48h.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kreta-v7.css">
+</head>
+<body>
+  <header class="k-header">
+    <div class="container k-nav">
+      <a class="k-brand" href="index.html">
+        <img src="assets/kreta_logo.png" alt="Kreta Software">
+        <span>Kreta Software</span>
+      </a>
+      <nav class="k-tabs" aria-label="Main pages">
+        <a class="k-tab" href="index.html">Overview</a>
+        <a class="k-tab active" href="catalog.html">20 Systems</a>
+        <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
+        <a class="k-tab" href="pricing.html">Pricing &amp; ROI</a>
+        <a class="k-tab" href="architecture.html">Architecture</a>
+      </nav>
+      <div class="k-nav-cta">
+        <a class="btn btn-primary btn-sm" href="pilot-agreement.html">Start 7-Day Pilot →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-v7">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h1 class="display-h1" style="font-size:clamp(28px,3.6vw,42px)">All 20 Self-Hosted <em>Systems</em></h1>
+          <p>Every system includes full source code, SQLite WAL + PostgreSQL 16 Docker setup, RBAC roles, and zero recurring SaaS fees. Solo (1–5 users): <strong>$199–$249</strong> · Business (6–500 users): <strong>$1,490+</strong>.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="cat-pills">
+          <button type="button" class="f-pill active" data-cat="all">All 20</button>
+          <button type="button" class="f-pill" data-cat="health">Healthcare &amp; Labs</button>
+          <button type="button" class="f-pill" data-cat="legal">Legal &amp; Compliance</button>
+          <button type="button" class="f-pill" data-cat="field">Construction &amp; Field</button>
+          <button type="button" class="f-pill" data-cat="assets">Property, Fleet &amp; Trade</button>
+          <button type="button" class="f-pill" data-cat="ops">Business, Agency &amp; Edu</button>
+        </div>
+        <input id="cat-search" class="search-in" type="search" placeholder="Search vertical (clinic, legal, fleet...)">
+      </div>
+
+      <div class="grid-3" id="catalog-grid"></div>
+    </div>
+  </main>
+
+  <footer class="k-footer">
+    <div class="container k-footer-inner">
+      <span>© 2026 Kreta Software · <a href="mailto:hello.kretasoftware@gmail.com">hello.kretasoftware@gmail.com</a></span>
+      <div class="k-footer-links">
+        <a href="index.html">Overview</a>
+        <a href="pricing.html">Pricing &amp; ROI</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="pilot-agreement.html">7-Day Pilot</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SYSTEMS = [
+      {slug:'medflow',name:'MedFlow',cat:'health',tag:'Healthcare',color:'#059669',soft:'#ECFDF5',desc:'Private clinic appointments, double-booking guardrails, patient records & billing.'},
+      {slug:'lablims',name:'LabLIMS',cat:'health',tag:'Laboratory',color:'#7C3AED',soft:'#F5F3FF',desc:'Sample chain-of-custody, QA runs & Out-Of-Spec Certificate of Analysis hard-blocks.'},
+      {slug:'lottrace',name:'LotTrace',cat:'health',tag:'Manufacturing',color:'#0F766E',soft:'#F0FDFA',desc:'Batch & lot traceability, recall readiness & food/pharma quality ledger.'},
+      {slug:'caseledger',name:'CaseLedger',cat:'legal',tag:'Legal',color:'#4F46E5',soft:'#EEF2FF',desc:'Law firm case pipelines, court deadlines & IOLTA trust overdraft guardrails.'},
+      {slug:'compliancevault',name:'ComplianceVault',cat:'legal',tag:'Compliance',color:'#1E3A8A',soft:'#EFF6FF',desc:'ISO, GDPR & SOC2 control register, evidence vault & audit-ready PDF reports.'},
+      {slug:'ecometrics_suite',name:'EcoMetrics Suite',cat:'legal',tag:'ESG & Carbon',color:'#16A34A',soft:'#F0FDF4',desc:'Auditable Scope 1–3 carbon accounting & SHA-256 sustainability certificates.'},
+      {slug:'buildcost',name:'BuildCost',cat:'field',tag:'Construction',color:'#D97706',soft:'#FFFBEB',desc:'Contractor job costing, change orders & hard margin-floor protection.'},
+      {slug:'fieldops',name:'FieldOps',cat:'field',tag:'Field Service',color:'#2563EB',soft:'#EFF6FF',desc:'HVAC, plumbing & electrical technician dispatch, work orders & parts tracking.'},
+      {slug:'fixflow',name:'FixFlow',cat:'field',tag:'Repair & RMA',color:'#0891B2',soft:'#ECFEFF',desc:'Service center work orders, diagnostics, RMA tickets & technician sign-off.'},
+      {slug:'agrofield',name:'AgroField',cat:'field',tag:'Agriculture',color:'#15803D',soft:'#F0FDF4',desc:'Farm plots, crop cycles, input inventory & harvest yield tracking.'},
+      {slug:'propledger',name:'PropLedger',cat:'assets',tag:'Real Estate',color:'#0D9488',soft:'#F0FDFA',desc:'Units, lease renewals, tenant ledger & maintenance queues with $0/door fees.'},
+      {slug:'fleetguard',name:'FleetGuard',cat:'assets',tag:'Fleet & Logistics',color:'#EA580C',soft:'#FFF7ED',desc:'Vehicle maintenance, odometer logs, driver assignments & compliance alerts.'},
+      {slug:'rentvault',name:'RentVault',cat:'assets',tag:'Equipment Rental',color:'#B45309',soft:'#FFFBEB',desc:'Conflict-free equipment rental bookings, warehouse stock & asset return checks.'},
+      {slug:'tradeflow',name:'TradeFlow',cat:'assets',tag:'Import / Export',color:'#0284C7',soft:'#F0F9FF',desc:'Customs clearance, container shipments, freight milestones & landed cost ledger.'},
+      {slug:'quoteflow',name:'QuoteFlow',cat:'ops',tag:'CPQ & Sales',color:'#059669',soft:'#ECFDF5',desc:'Fast B2B quoting, approval workflows, margin checks & invoice handoff.'},
+      {slug:'clientpulse',name:'ClientPulse',cat:'ops',tag:'Agencies',color:'#DB2777',soft:'#FDF2F8',desc:'Client portal, retainer hours, deliverable approvals & project milestones.'},
+      {slug:'shiftroster',name:'ShiftRoster',cat:'ops',tag:'Workforce',color:'#6366F1',soft:'#EEF2FF',desc:'Staff shift scheduling, conflict prevention, timesheets & payroll export.'},
+      {slug:'subguard',name:'SubGuard',cat:'ops',tag:'IT & SaaS Spend',color:'#E11D48',soft:'#FFF1F2',desc:'Track vendor contracts, software licenses & renewal deadlines before auto-charge.'},
+      {slug:'educampus',name:'EduCampus',cat:'ops',tag:'Education',color:'#4F46E5',soft:'#EEF2FF',desc:'Academy enrollment, student cohorts, tuition ledger & verifiable certificates.'},
+      {slug:'voluntarios_db',name:'VoluntariosDB',cat:'ops',tag:'Nonprofits',color:'#9333EA',soft:'#FAF5FF',desc:'Volunteer shifts, verified participation hours, donor records & certificates.'}
+    ];
+    let curCat = 'all', curQ = '';
+    function renderGrid() {
+      const grid = document.getElementById('catalog-grid');
+      const items = SYSTEMS.filter(s =>
+        (curCat === 'all' || s.cat === curCat) &&
+        (!curQ || (s.name + ' ' + s.tag + ' ' + s.desc).toLowerCase().includes(curQ))
+      );
+      grid.innerHTML = items.map(s =>
+        '<article class="v-card" style="--card-accent:' + s.color + '">' +
+          '<span class="badge" style="background:' + s.soft + ';color:' + s.color + ';width:fit-content">' + s.tag + '</span>' +
+          '<h3>' + s.name + '</h3>' +
+          '<p>' + s.desc + '</p>' +
+          '<div class="v-card-foot">' +
+            '<a class="btn btn-sm" style="background:' + s.color + ';color:#fff" href="demo.html?p=' + s.slug + '">Live Demo →</a>' +
+            '<a class="btn btn-outline btn-sm" href="pilot-agreement.html?tier=solo&p=' + s.slug + '">Solo $249</a>' +
+          '</div>' +
+        '</article>'
+      ).join('');
+    }
+    document.querySelectorAll('.f-pill').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.f-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        curCat = b.dataset.cat;
+        renderGrid();
+      });
+    });
+    document.getElementById('cat-search').addEventListener('input', e => {
+      curQ = e.target.value.trim().toLowerCase();
+      renderGrid();
+    });
+    renderGrid();
+  </script>
+</body>
+</html>
