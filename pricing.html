@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing &amp; 3-Year ROI Calculator — Kreta Software</title>
-  <meta name="description" content="Compare 3-year SaaS rent vs. one-time ownership. Solo/Micro-Team (1–5 users) $199–$249 in 24h, Business $1,490, Enterprise $2,990 with 7-day paid live pilot.">
+  <meta name="description" content="Unlimited users, priced strictly by product and edition. Compare 3-year SaaS rent vs. permanent ownership with CFO-grade hosting math.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v7.css">
+  <link rel="stylesheet" href="kreta-v8.css">
 </head>
 <body>
   <header class="k-header">
@@ -24,84 +24,72 @@
         <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
         <a class="k-tab active" href="pricing.html">Pricing &amp; ROI</a>
         <a class="k-tab" href="architecture.html">Architecture</a>
-        <a class="k-tab" href="paychase.html" style="color:#047857;font-weight:800">PayChase $39</a>
+        <a class="k-tab hot" href="paychase.html">PayChase $39</a>
       </nav>
-      <div class="k-nav-cta">
-        <a class="btn btn-primary btn-sm" href="pilot-agreement.html">Start 7-Day Pilot →</a>
+      <div class="k-nav-right">
+        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html">7-Day Pilot →</a>
       </div>
     </div>
   </header>
 
-  <main class="section-v7">
+  <main class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <h1 class="display-h1" style="font-size:clamp(28px,3.6vw,42px)">Unlimited users. <em>Own forever.</em></h1>
-          <p>Pricing depends strictly on the product &amp; edition — never per-seat caps. Start with our $39 PayChase micro-tool or deploy a full vertical suite with a signed 7-Day Live Pilot.</p>
+          <h2>Unlimited users. <em>Own your stack forever.</em></h2>
+          <p>Pricing depends on the system &amp; edition—never arbitrary per-seat taxes. Test live on your server for 7 days at $0 upfront, or grab PayChase ($39) for instant cash-flow recovery.</p>
         </div>
       </div>
 
       <div class="grid-3" style="margin-bottom:32px">
         <div class="v-card" style="--card-accent:#059669">
-          <span class="badge" style="background:#ECFDF5;color:#047857;width:fit-content">Micro-Tool · Instant ROI</span>
-          <div class="tier-num" style="margin-top:10px">$39 <small>USD · $64.900 ARS</small></div>
-          <p>Self-hosted overdue invoice chaser with Day 3 / 7 / 14 Email &amp; WhatsApp escalation.</p>
-          <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--ink-2)">
-            <li>Unlimited invoices &amp; unlimited clients</li>
-            <li>1-click CSV import + WhatsApp/Email nudges</li>
-            <li>Runs locally on Windows/Mac/Linux (SQLite)</li>
-            <li>Recovering 1 overdue invoice pays for it 10×</li>
-          </ul>
+          <span class="badge" style="background:#ECFDF5;color:#047857">Standalone Micro-Tool</span>
+          <h3>Kreta PayChase</h3>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin:4px 0 8px">$39 <small style="font-size:13px;color:var(--muted)">USD · $64.900 ARS</small></div>
+          <p>Self-hosted overdue invoice chaser with Day 3 / 7 / 14+ Email &amp; WhatsApp nudges.</p>
+          <div class="v-hook">Recovering 1 overdue $350 invoice pays for it 9× on Day 1</div>
           <div class="v-card-foot">
-            <a class="btn btn-primary" style="width:100%" href="paychase.html">Try PayChase Live ($39) →</a>
+            <a class="btn btn-emerald" style="width:100%" href="paychase.html">Try PayChase Live ($39) →</a>
           </div>
         </div>
 
         <div class="v-card" style="--card-accent:#4F46E5">
-          <span class="badge" style="background:#EEF2FF;color:#3730A3;width:fit-content">Standard Vertical Suite · Unlimited Users</span>
-          <div class="tier-num" style="margin-top:10px">$1,490 – $1,990 <small>by product</small></div>
-          <p>Complete self-hosted vertical system with PostgreSQL 16, Docker TLS &amp; role security.</p>
-          <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--ink-2)">
-            <li>48-hour deployment + custom branding/fields</li>
-            <li>PostgreSQL 16 + Docker Compose + RBAC</li>
-            <li>SHA-256 immutable audit logs &amp; DR backups</li>
-            <li><strong>$0 upfront 7-Day Live Pilot</strong> + 90-day bug warranty</li>
-          </ul>
+          <span class="badge" style="background:#EEF2FF;color:#3730A3">Standard Vertical Suite · Unlimited Users</span>
+          <h3>Full Operational System</h3>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin:4px 0 8px">$1,490 – $1,990 <small style="font-size:13px;color:var(--muted)">by product</small></div>
+          <p>PostgreSQL 16 + Docker Compose + RBAC + SHA-256 audit chain + automated WAL backups + 90-day bug warranty.</p>
+          <div class="v-hook">$0 upfront 7-Day Live Pilot on your own server</div>
           <div class="v-card-foot">
             <a class="btn btn-dark" style="width:100%" href="pilot-agreement.html">Start 7-Day Live Pilot →</a>
           </div>
         </div>
 
         <div class="v-card" style="--card-accent:#D97706">
-          <span class="badge" style="background:#FFFBEB;color:#B45309;width:fit-content">Enterprise &amp; Partners · Unlimited</span>
-          <div class="tier-num" style="margin-top:10px">$2,990 <small>one-time</small></div>
-          <p>Multi-site deployments, OIDC SSO, webhook alerts &amp; white-label MSP reseller rights.</p>
-          <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--ink-2)">
-            <li>OIDC SSO + HMAC-SHA256 webhooks</li>
-            <li>Dedicated onboarding &amp; data migration</li>
-            <li>Full GDPR / Compliance documentation pack</li>
-            <li>IT/MSP Partners: <strong>25% referral/reseller margin</strong></li>
-          </ul>
+          <span class="badge" style="background:#FFFBEB;color:#B45309">Enterprise &amp; MSP Partners</span>
+          <h3>Multi-Site + White-Label</h3>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin:4px 0 8px">$2,990 <small style="font-size:13px;color:var(--muted)">unlimited sites</small></div>
+          <p>OIDC SSO, HMAC-SHA256 webhooks, custom data migration, full GDPR pack, and IT/MSP 25% partner margin.</p>
+          <div class="v-hook">25% reseller margin for IT MSPs &amp; advisory firms</div>
           <div class="v-card-foot">
             <a class="btn btn-outline" style="width:100%" href="mailto:hello.kretasoftware@gmail.com?subject=Enterprise%20%2F%20MSP%20Partner%20Inquiry">Contact Enterprise / Partners</a>
           </div>
         </div>
       </div>
 
-      <div class="v-card" style="--card-accent:#059669;padding:26px">
-        <h2 style="font-family:var(--font-display);margin:0 0 6px">Interactive 3-Year Own vs. Rent Calculator</h2>
-        <p style="margin:0 0 18px">Includes realistic ~$1,470 3-year private VPS/backup cost for Business self-hosting so your CFO numbers are 100% honest.</p>
+      <div class="v-card" style="--card-accent:#059669;padding:28px">
+        <h3 style="margin-top:0;font-size:22px">CFO-Grade 3-Year Own vs. Rent Calculator</h3>
+        <p style="margin-bottom:18px">Includes realistic ~$1,470 3-year private VPS &amp; backup overhead so your numbers hold up in front of any finance team.</p>
         <div class="grid-2" style="align-items:center">
           <div>
-            <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px">Team Size: <span id="lbl-seats" class="mono">10</span> users</label>
-            <input id="in-seats" type="range" min="1" max="80" value="10" style="width:100%;margin-bottom:16px">
-            <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px">Current SaaS Fee: $<span id="lbl-fee" class="mono">79</span> / user / month</label>
-            <input id="in-fee" type="range" min="19" max="250" value="79" style="width:100%">
+            <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px">Team Size: <span id="lbl-seats" class="mono">12</span> users</label>
+            <input id="in-seats" type="range" min="2" max="80" value="12" style="width:100%;margin-bottom:16px">
+            <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px">Current SaaS Fee: $<span id="lbl-fee" class="mono">85</span> / user / month</label>
+            <input id="in-fee" type="range" min="19" max="250" value="85" style="width:100%">
           </div>
-          <div class="preview-kpis" style="margin:0">
-            <div class="pkpi"><span>3-Yr Cloud SaaS</span><strong id="out-saas" style="color:#E11D48">$28,440</strong></div>
-            <div class="pkpi"><span>3-Yr Kreta TCO</span><strong id="out-kreta" style="color:#059669">$3,460</strong></div>
-            <div class="pkpi"><span>Net 3-Yr Savings</span><strong id="out-save" style="color:#4F46E5">$24,980</strong></div>
+          <div class="bento-4" style="grid-template-columns:repeat(3,1fr);margin:0">
+            <div class="bento-tile"><strong id="out-saas" style="color:#E11D48">$36,720</strong><span>3-Yr Cloud SaaS</span></div>
+            <div class="bento-tile"><strong id="out-kreta" style="color:#059669">$3,460</strong><span>3-Yr Kreta TCO</span></div>
+            <div class="bento-tile"><strong id="out-save" style="color:#4F46E5">$33,260</strong><span>Net 3-Yr Savings</span></div>
           </div>
         </div>
       </div>
@@ -115,7 +103,7 @@
         <a href="index.html">Overview</a>
         <a href="catalog.html">20 Systems</a>
         <a href="architecture.html">Architecture</a>
-        <a href="pilot-agreement.html">7-Day Pilot</a>
+        <a href="paychase.html">PayChase $39</a>
       </div>
     </div>
   </footer>

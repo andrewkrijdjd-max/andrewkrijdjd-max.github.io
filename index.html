@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kreta Software — Turnkey Self-Hosted B2B Software You Own Outright</title>
-  <meta name="description" content="20 production-ready self-hosted B2B systems delivered in 24–48h under a single one-time license. Solo (1–5 users) from $199 or Enterprise 7-day paid live pilot. $0/mo SaaS.">
+  <title>Kreta Software — Stop Renting Your Own Business Software</title>
+  <meta name="description" content="20 battle-tested self-hosted operational systems deployed in 48 hours. Unlimited users, full source code, $0/month SaaS rent, and a 7-day live pilot on your own server.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v7.css">
+  <link rel="stylesheet" href="kreta-v8.css">
 </head>
 <body>
   <header class="k-header">
@@ -19,139 +19,154 @@
         <span>Kreta Software</span>
       </a>
       <nav class="k-tabs" aria-label="Main pages">
-        <a class="k-tab active" href="index.html">Overview</a>
-        <a class="k-tab" href="catalog.html">20 Systems</a>
-        <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
-        <a class="k-tab" href="pricing.html">Pricing &amp; ROI</a>
-        <a class="k-tab" href="architecture.html">Architecture</a>
-        <a class="k-tab" href="paychase.html" style="color:#047857;font-weight:800">PayChase $39</a>
+        <a class="k-tab active" href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a class="k-tab" href="catalog.html" data-en="20 Systems" data-es="20 Sistemas">20 Systems</a>
+        <a class="k-tab" href="demo.html?p=medflow" data-en="Live Demos" data-es="Demos Vivas">Live Demos</a>
+        <a class="k-tab" href="pricing.html" data-en="Pricing & ROI" data-es="Precios y ROI">Pricing &amp; ROI</a>
+        <a class="k-tab" href="architecture.html" data-en="Architecture" data-es="Arquitectura">Architecture</a>
+        <a class="k-tab hot" href="paychase.html">PayChase $39</a>
       </nav>
-      <div class="k-nav-cta">
-        <a class="btn btn-primary btn-sm" href="pilot-agreement.html">Start 7-Day Pilot →</a>
+      <div class="k-nav-right">
+        <button type="button" class="lang-toggle" id="btn-lang">ES</button>
+        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html" data-en="7-Day Pilot →" data-es="Piloto 7 Días →">7-Day Pilot →</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero-v7">
-      <div class="container hero-grid-v7">
+    <section class="hero-dark">
+      <div class="container hero-grid">
         <div>
-          <span class="eyebrow-v7"><span class="eyebrow-dot"></span>20 Self-Hosted Vertical Systems · Deployed in 24–48h</span>
-          <h1 class="display-h1">Own your operational software <em>outright.</em> Zero SaaS rent.</h1>
-          <p class="lead-v7">Stop paying per-seat monthly rent for clinics, law firms, construction crews, property portfolios, and labs. Deploy battle-tested SQL + Docker workspaces on your own PC or VPS with 100% source code ownership.</p>
+          <span class="eyebrow-dark"><span class="eyebrow-dot"></span><span data-en="20 Sovereign B2B Systems · Deployed in 48 Hours" data-es="20 Sistemas B2B Propios · Desplegados en 48 Horas">20 Sovereign B2B Systems · Deployed in 48 Hours</span></span>
+          <h1 class="hero-h1" data-en="Stop renting the software that <em>runs your company.</em>" data-es="Dejá de alquilar el software que <em>mueve tu empresa.</em>">Stop renting the software that <em>runs your company.</em></h1>
+          <p class="hero-sub" data-en="Per-seat cloud SaaS drains $15,000–$60,000 every three years and holds your database hostage. Deploy a proven, self-hosted SQL + Docker system on your own server in 48 hours—unlimited users, full source code, $0/month forever." data-es="El SaaS por usuario te drena $15.000–$60.000 cada tres años y retiene tu base de datos. Desplegá un sistema probado SQL + Docker en tu propio servidor en 48 horas: usuarios ilimitados, código fuente completo y $0/mes para siempre.">Per-seat cloud SaaS drains $15,000–$60,000 every three years and holds your database hostage. Deploy a proven, self-hosted SQL + Docker system on your own server in 48 hours—unlimited users, full source code, $0/month forever.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="demo.html?p=medflow">Launch Live Sandbox (Zero Signup)</a>
-            <a class="btn btn-outline" href="catalog.html">Explore All 20 Systems</a>
+            <a class="btn btn-emerald" href="demo.html?p=medflow" data-en="Launch Interactive Sandbox →" data-es="Abrir Sandbox Interactivo →">Launch Interactive Sandbox →</a>
+            <a class="btn btn-ghost-dark" href="catalog.html" data-en="Explore All 20 Systems" data-es="Explorar los 20 Sistemas">Explore All 20 Systems</a>
           </div>
-          <div class="tier-duo">
-            <div class="tier-box solo">
-              <span class="tier-tag">Instant-ROI Micro-Tool · $39</span>
-              <div class="tier-num">Kreta PayChase <small>$39 once</small></div>
-              <p>Stop chasing late invoices awkwardly. Automated Day 3 / 7 / 14 Email &amp; WhatsApp nudges. Recovering 1 invoice pays for it 10×.</p>
-              <a class="btn btn-primary btn-sm" href="paychase.html">Try PayChase Live →</a>
-            </div>
-            <div class="tier-box biz">
-              <span class="tier-tag">20 Vertical Suites · Unlimited Users</span>
-              <div class="tier-num">By Product <small>no seat limits</small></div>
-              <p>PostgreSQL 16 + Docker TLS + RBAC + SHA-256 Audit Logs. <strong>$0 upfront 7-Day Live Pilot</strong> on your own server.</p>
-              <a class="btn btn-dark btn-sm" href="pilot-agreement.html">Start 7-Day Pilot →</a>
-            </div>
+          <div class="hero-metrics">
+            <div class="h-stat"><strong>$0 / mo</strong><span data-en="Zero per-seat SaaS rent" data-es="Cero abono por usuario">Zero per-seat SaaS rent</span></div>
+            <div class="h-stat"><strong>48 Hours</strong><span data-en="Live on your PC or VPS" data-es="Activo en tu PC o VPS">Live on your PC or VPS</span></div>
+            <div class="h-stat"><strong>608 Tests</strong><span data-en="Verified across 20 suites" data-es="Verificados en 20 suites">Verified across 20 suites</span></div>
           </div>
         </div>
 
-        <div class="preview-shell" aria-label="Interactive vertical preview">
-          <div class="preview-bar">
-            <div class="preview-pills" role="tablist">
-              <button type="button" class="p-pill active" data-prev="medflow">MedFlow</button>
-              <button type="button" class="p-pill" data-prev="caseledger">CaseLedger</button>
-              <button type="button" class="p-pill" data-prev="buildcost">BuildCost</button>
-              <button type="button" class="p-pill" data-prev="propledger">PropLedger</button>
+        <div class="live-frame" aria-label="Interactive clickable preview">
+          <div class="live-frame-top">
+            <div class="frame-pills" role="tablist">
+              <button type="button" class="fpill active" data-prev="medflow">MedFlow</button>
+              <button type="button" class="fpill" data-prev="caseledger">CaseLedger</button>
+              <button type="button" class="fpill" data-prev="buildcost">BuildCost</button>
+              <button type="button" class="fpill" data-prev="propledger">PropLedger</button>
             </div>
-            <span class="mono" style="font-size:11px;color:#94a3b8">LIVE PREVIEW</span>
+            <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-hero-add" style="padding:4px 10px;font-size:11.5px">+ Add Live Row</button>
           </div>
-          <div class="preview-body" id="hero-preview"></div>
+          <div class="live-frame-body" id="hero-preview"></div>
         </div>
       </div>
     </section>
 
-    <section class="section-v7">
+    <section class="section" style="padding-bottom:24px">
+      <div class="container">
+        <div class="bento-4">
+          <div class="bento-tile"><strong>100% Yours</strong><span data-en="Full source code & SQLite/PostgreSQL 16 database on your own hardware." data-es="Código fuente completo y base SQLite/PostgreSQL 16 en tu propio hardware.">Full source code &amp; SQLite/PostgreSQL 16 database on your own hardware.</span></div>
+          <div class="bento-tile"><strong>SHA-256 Chain</strong><span data-en="Tamper-evident audit logs & RBAC permissions built into every vertical." data-es="Auditoría inmutable SHA-256 y permisos RBAC integrados en cada vertical.">Tamper-evident audit logs &amp; RBAC permissions built into every vertical.</span></div>
+          <div class="bento-tile"><strong>7-Day Pilot</strong><span data-en="$0 upfront to test live on your server. Pay on Day 7 only if you approve." data-es="$0 de adelanto para probar en tu servidor. Pagás al Día 7 solo si aprobás.">$0 upfront to test live on your server. Pay on Day 7 only if you approve.</span></div>
+          <div class="bento-tile"><strong style="color:var(--emerald-dark)">PayChase $39</strong><span data-en="Need cash flow today? Grab our standalone overdue invoice chaser for $39." data-es="¿Querés cobrar facturas vencidas hoy? Llevá PayChase por $39 único.">Need cash flow today? Grab our standalone overdue invoice chaser for $39.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>6 Flagship Verticals Ready Today</h2>
-            <p>Each system ships with its own domain guardrails, live interactive sandbox, and zero recurring seat fees.</p>
+            <h2 data-en="6 Flagship Systems Built to <em>Replace Per-Seat Giants</em>" data-es="6 Sistemas Insignia para <em>Reemplazar SaaS Carísimos</em>">6 Flagship Systems Built to <em>Replace Per-Seat Giants</em></h2>
+            <p data-en="Each vertical enforces real operational hard-blocks—not generic spreadsheets—and runs with unlimited users." data-es="Cada vertical aplica bloqueos operativos reales (no planillas genéricas) y corre con usuarios ilimitados.">Each vertical enforces real operational hard-blocks—not generic spreadsheets—and runs with unlimited users.</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="catalog.html">View all 20 systems →</a>
+          <a class="btn btn-outline btn-sm" href="catalog.html" data-en="See all 20 systems →" data-es="Ver los 20 sistemas →">See all 20 systems →</a>
         </div>
+
         <div class="grid-3">
           <article class="v-card" style="--card-accent:#059669">
-            <span class="badge" style="background:#ECFDF5;color:#047857;width:fit-content">Healthcare · MedFlow</span>
-            <h3>Private Clinic &amp; Patient Ops</h3>
-            <p>Appointment scheduling with double-booking hard-blocks, patient ledger, billing, and sovereign clinic database.</p>
+            <span class="badge" style="background:#ECFDF5;color:#047857">Healthcare · MedFlow Clinical OS</span>
+            <h3>Zero double-booked chairs. Zero per-doctor tax.</h3>
+            <p>Unifies patient records, clinical scheduling with overlap hard-blocks, and billing inside a private database your clinic owns.</p>
+            <div class="v-hook">Replaces SimplePractice &amp; Jane App · Unlimited clinicians</div>
             <div class="v-card-foot">
-              <a class="btn btn-primary btn-sm" href="demo.html?p=medflow">Open Demo</a>
-              <a href="alternatives/simplepractice-alternative.html" style="font-size:12.5px;font-weight:700;color:#047857">vs. SimplePractice →</a>
+              <a class="btn btn-emerald btn-sm" href="demo.html?p=medflow">Open Demo →</a>
+              <a href="alternatives/simplepractice-alternative.html" style="font-size:12.5px;font-weight:700;color:#047857">Compare TCO →</a>
             </div>
           </article>
+
           <article class="v-card" style="--card-accent:#4F46E5">
-            <span class="badge" style="background:#EEF2FF;color:#3730A3;width:fit-content">Legal · CaseLedger</span>
-            <h3>Law Firm Matters &amp; Trust</h3>
-            <p>Matter pipelines, court deadlines, IOLTA trust overdraft hard-blocks, and immutable SHA-256 audit trails.</p>
+            <span class="badge" style="background:#EEF2FF;color:#3730A3">Legal · CaseLedger Legal Core</span>
+            <h3>Matters, court deadlines &amp; IOLTA trust protection.</h3>
+            <p>Hard-blocks trust account overdrafts, tracks billable WIP, and keeps privileged client files off third-party clouds.</p>
+            <div class="v-hook">Replaces Clio &amp; MyCase · Unlimited attorneys</div>
             <div class="v-card-foot">
-              <a class="btn btn-dark btn-sm" href="demo.html?p=caseledger">Open Demo</a>
-              <a href="alternatives/clio-alternative.html" style="font-size:12.5px;font-weight:700;color:#4F46E5">vs. Clio →</a>
+              <a class="btn btn-dark btn-sm" href="demo.html?p=caseledger">Open Demo →</a>
+              <a href="alternatives/clio-alternative.html" style="font-size:12.5px;font-weight:700;color:#4F46E5">Compare TCO →</a>
             </div>
           </article>
+
           <article class="v-card" style="--card-accent:#D97706">
-            <span class="badge" style="background:#FFFBEB;color:#B45309;width:fit-content">Construction · BuildCost</span>
-            <h3>Job Costing &amp; Margin Control</h3>
-            <p>Estimate-to-actual tracking, subcontractor draws, change orders, and hard margin-floor guardrails.</p>
+            <span class="badge" style="background:#FFFBEB;color:#B45309">Construction · BuildCost Contractor ERP</span>
+            <h3>Catch margin bleed before concrete pours.</h3>
+            <p>Live estimate-to-actual costing, change-order tracking, and hard margin-floor guardrails without revenue-percentage SaaS lock-in.</p>
+            <div class="v-hook">Replaces Procore &amp; Buildertrend · Unlimited crews</div>
             <div class="v-card-foot">
-              <a class="btn btn-dark btn-sm" href="demo.html?p=buildcost">Open Demo</a>
-              <a href="alternatives/procore-alternative.html" style="font-size:12.5px;font-weight:700;color:#B45309">vs. Procore →</a>
+              <a class="btn btn-dark btn-sm" href="demo.html?p=buildcost">Open Demo →</a>
+              <a href="alternatives/procore-alternative.html" style="font-size:12.5px;font-weight:700;color:#B45309">Compare TCO →</a>
             </div>
           </article>
+
           <article class="v-card" style="--card-accent:#0D9488">
-            <span class="badge" style="background:#F0FDFA;color:#0F766E;width:fit-content">Real Estate · PropLedger</span>
-            <h3>Units, Leases &amp; Rent Ledger</h3>
-            <p>Scale from 10 to 2,000 units with zero per-door monthly fees, lease alerts, and maintenance queues.</p>
+            <span class="badge" style="background:#F0FDFA;color:#0F766E">Real Estate · PropLedger Portfolio Engine</span>
+            <h3>Scale from 20 to 2,000 doors at $0 per door.</h3>
+            <p>Lease renewal tracking, rent ledgers, and maintenance queues that never penalize you with monthly per-unit surcharges.</p>
+            <div class="v-hook">Replaces AppFolio &amp; Buildium · Unlimited units</div>
             <div class="v-card-foot">
-              <a class="btn btn-dark btn-sm" href="demo.html?p=propledger">Open Demo</a>
-              <a href="alternatives/appfolio-alternative.html" style="font-size:12.5px;font-weight:700;color:#0F766E">vs. AppFolio →</a>
+              <a class="btn btn-dark btn-sm" href="demo.html?p=propledger">Open Demo →</a>
+              <a href="alternatives/appfolio-alternative.html" style="font-size:12.5px;font-weight:700;color:#0F766E">Compare TCO →</a>
             </div>
           </article>
+
           <article class="v-card" style="--card-accent:#2563EB">
-            <span class="badge" style="background:#EFF6FF;color:#1D4ED8;width:fit-content">Field Service · FieldOps</span>
-            <h3>HVAC &amp; Technician Dispatch</h3>
-            <p>Mobile-ready dispatch board, work orders, parts ledger, and unlimited technicians at $0/tech/mo.</p>
+            <span class="badge" style="background:#EFF6FF;color:#1D4ED8">Field Service · FieldOps Dispatch Command</span>
+            <h3>Route every truck without paying $300/tech/mo.</h3>
+            <p>Technician dispatch board, offline-resilient mobile PWA, parts ledger, and double-booking prevention built for HVAC &amp; trades.</p>
+            <div class="v-hook">Replaces ServiceTitan &amp; Jobber · Unlimited techs</div>
             <div class="v-card-foot">
-              <a class="btn btn-dark btn-sm" href="demo.html?p=fieldops">Open Demo</a>
-              <a href="alternatives/servicetitan-alternative.html" style="font-size:12.5px;font-weight:700;color:#1D4ED8">vs. ServiceTitan →</a>
+              <a class="btn btn-dark btn-sm" href="demo.html?p=fieldops">Open Demo →</a>
+              <a href="alternatives/servicetitan-alternative.html" style="font-size:12.5px;font-weight:700;color:#1D4ED8">Compare TCO →</a>
             </div>
           </article>
+
           <article class="v-card" style="--card-accent:#7C3AED">
-            <span class="badge" style="background:#F5F3FF;color:#6D28D9;width:fit-content">Laboratory · LabLIMS</span>
-            <h3>Samples, QA &amp; OOS Guardrails</h3>
-            <p>Chain-of-custody tracking, Out-Of-Spec COA hard-blocks, and sovereign PostgreSQL audit records.</p>
+            <span class="badge" style="background:#F5F3FF;color:#6D28D9">Laboratory · LabLIMS Quality Vault</span>
+            <h3>Chain-of-custody &amp; OOS COA hard-blocks.</h3>
+            <p>Prevents out-of-spec certificates from ever being issued, backed by serialized SHA-256 audit logs on your own laboratory server.</p>
+            <div class="v-hook">Replaces Benchling · Unlimited scientists</div>
             <div class="v-card-foot">
-              <a class="btn btn-dark btn-sm" href="demo.html?p=lablims">Open Demo</a>
-              <a href="alternatives/benchling-alternative.html" style="font-size:12.5px;font-weight:700;color:#6D28D9">vs. Benchling →</a>
+              <a class="btn btn-dark btn-sm" href="demo.html?p=lablims">Open Demo →</a>
+              <a href="alternatives/benchling-alternative.html" style="font-size:12.5px;font-weight:700;color:#6D28D9">Compare TCO →</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section-v7" style="padding-top:0">
+    <section class="section" style="padding-top:0">
       <div class="container">
         <div class="cta-band">
           <div>
-            <h2>Test on your own server before paying a cent.</h2>
-            <p>Every vertical system includes unlimited users and a signed 7-day live pilot ($0 upfront, paid Day 7 only upon approval). Or grab Kreta PayChase for $39 today to recover overdue invoices immediately.</p>
+            <h2 data-en="Run it on your own server for 7 days before paying a cent." data-es="Probalo 7 días en tu propio servidor antes de pagar un centavo.">Run it on your own server for 7 days before paying a cent.</h2>
+            <p data-en="Every vertical suite includes unlimited users, 48h turnkey deployment, and a 90-day bug warranty. Or start today with Kreta PayChase ($39) to recover overdue invoices immediately." data-es="Cada sistema incluye usuarios ilimitados, despliegue en 48h y garantía de 90 días. O arrancá hoy con Kreta PayChase ($39) para recuperar facturas vencidas al instante.">Every vertical suite includes unlimited users, 48h turnkey deployment, and a 90-day bug warranty. Or start today with Kreta PayChase ($39) to recover overdue invoices immediately.</p>
           </div>
           <div class="cta-row" style="margin:0">
-            <a class="btn btn-primary" href="pilot-agreement.html">Open 1-Click Pilot Agreement</a>
-            <a class="btn btn-outline" href="pricing.html" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)">Calculate 3-Yr Savings</a>
+            <a class="btn btn-emerald" href="pilot-agreement.html" data-en="Start 7-Day Live Pilot →" data-es="Iniciar Piloto 7 Días →">Start 7-Day Live Pilot →</a>
+            <a class="btn btn-ghost-dark" href="paychase.html">Try PayChase ($39)</a>
           </div>
         </div>
       </div>
@@ -165,73 +180,100 @@
         <a href="catalog.html">20 Systems</a>
         <a href="pricing.html">Pricing &amp; ROI</a>
         <a href="architecture.html">Architecture</a>
+        <a href="paychase.html">PayChase $39</a>
         <a href="pilot-agreement.html">7-Day Pilot</a>
       </div>
     </div>
   </footer>
 
   <script>
+    const STAGES = ['Queued', 'In Progress', 'Approved'];
     const PREVIEWS = {
       medflow: {
-        color: '#059669', soft: '#ECFDF5', title: 'MedFlow · Private Clinic Workspace',
-        kpis: [['Active Patients','148'],['Today Slots','24 / 26'],['Double-Bookings','0 Blocked']],
+        color: '#10B981', title: 'MedFlow Clinical OS', kpis: [['Active Patients','148'],['Today Slots','24 / 26'],['Overlaps','0 Blocked']],
         rows: [
-          ['PT-104 · Elena Morales — Dental Implant Consult','Confirmed','#ECFDF5','#047857'],
-          ['PT-105 · Marcus Vance — Follow-up & Billing','Checked In','#EFF6FF','#1D4ED8'],
-          ['PT-106 · Sofia Alvarez — Lab Results Review','Ready','#FFFBEB','#B45309']
+          {txt:'PT-104 · Elena Morales — Implant Consult', st:1},
+          {txt:'PT-105 · Marcus Vance — Follow-Up & Billing', st:2},
+          {txt:'PT-106 · Sofia Alvarez — Lab Review', st:0}
         ]
       },
       caseledger: {
-        color: '#4F46E5', soft: '#EEF2FF', title: 'CaseLedger · Law Firm Matter & Trust',
-        kpis: [['Billable WIP','$48,600'],['Active Matters','19'],['Trust Guardrail','Active']],
+        color: '#818CF8', title: 'CaseLedger Legal Core', kpis: [['Billable WIP','$48,600'],['Active Matters','19'],['IOLTA Guard','Active']],
         rows: [
-          ['CL-401 · Acme Logistics v. Port Authority','Discovery','#EEF2FF','#4338CA'],
-          ['CL-402 · Horizon Realty — Commercial Lease','Review','#ECFDF5','#047857'],
-          ['CL-403 · Estate of R. Bennett — IOLTA Trust','Audited','#F5F3FF','#6D28D9']
+          {txt:'CL-401 · Acme Logistics v. Port Authority', st:1},
+          {txt:'CL-402 · Horizon Realty — Commercial Lease', st:2},
+          {txt:'CL-403 · Estate of R. Bennett — Trust Audit', st:0}
         ]
       },
       buildcost: {
-        color: '#D97706', soft: '#FFFBEB', title: 'BuildCost · Job Costing & Margin Control',
-        kpis: [['Active Jobs','$412K'],['Avg Margin','24.8%'],['Floor Guardrail','18% Min']],
+        color: '#F59E0B', title: 'BuildCost Contractor ERP', kpis: [['Active Jobs','$412K'],['Avg Margin','24.8%'],['Floor Guard','18% Min']],
         rows: [
-          ['BC-201 · Oakridge Medical Fit-Out','On Budget','#ECFDF5','#047857'],
-          ['BC-202 · Harbor Warehouse HVAC Retrofit','Change Order','#FFFBEB','#B45309'],
-          ['BC-203 · Westside Retail Remodel','Approved','#EFF6FF','#1D4ED8']
+          {txt:'BC-201 · Oakridge Medical Fit-Out', st:2},
+          {txt:'BC-202 · Harbor Warehouse HVAC Retrofit', st:1},
+          {txt:'BC-203 · Westside Retail Remodel', st:0}
         ]
       },
       propledger: {
-        color: '#0D9488', soft: '#F0FDFA', title: 'PropLedger · Units & Lease Ledger',
-        kpis: [['Managed Units','164'],['Occupancy','96.3%'],['Monthly SaaS','$0 / mo']],
+        color: '#2DD4BF', title: 'PropLedger Portfolio Engine', kpis: [['Managed Units','164'],['Occupancy','96.3%'],['Per-Door Fee','$0 / mo']],
         rows: [
-          ['PL-301 · Unit 4B — Lease Renewal Q3','Signed','#ECFDF5','#047857'],
-          ['PL-302 · Maple Plaza #12 — Rent Ledger','Paid','#F0FDFA','#0F766E'],
-          ['PL-303 · Cedar Apt 2A — HVAC Ticket','Assigned','#FFFBEB','#B45309']
+          {txt:'PL-301 · Unit 4B — Lease Renewal Q3', st:2},
+          {txt:'PL-302 · Maple Plaza #12 — Rent Ledger', st:1},
+          {txt:'PL-303 · Cedar Apt 2A — HVAC Dispatch', st:0}
         ]
       }
     };
-    function renderPrev(key) {
-      const d = PREVIEWS[key];
+    let curKey = 'medflow';
+    function renderPrev() {
+      const d = PREVIEWS[curKey];
       const el = document.getElementById('hero-preview');
       el.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
-          '<strong style="font-family:var(--font-display);font-size:15px">' + d.title + '</strong>' +
-          '<span class="badge" style="background:' + d.soft + ';color:' + d.color + '">Self-Hosted SQL</span>' +
+          '<strong style="font-family:var(--font-display);font-size:15px;color:#fff">' + d.title + '</strong>' +
+          '<span class="mono" style="font-size:11px;color:' + d.color + '">CLICK STATUS TO ADVANCE →</span>' +
         '</div>' +
-        '<div class="preview-kpis">' + d.kpis.map(k => '<div class="pkpi"><span>' + k[0] + '</span><strong>' + k[1] + '</strong></div>').join('') + '</div>' +
-        '<div class="preview-rows">' + d.rows.map(r => '<div class="prow"><span>' + r[0] + '</span><span class="badge" style="background:' + r[2] + ';color:' + r[3] + '">' + r[1] + '</span></div>').join('') + '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">' +
-          '<span style="font-size:12px;color:var(--muted)">Try Kanban, CSV export &amp; RBAC live</span>' +
-          '<a class="btn btn-sm" style="background:' + d.color + ';color:#fff" href="demo.html?p=' + key + '">Open Full ' + key.charAt(0).toUpperCase() + key.slice(1) + ' →</a>' +
+        '<div class="fkpis">' + d.kpis.map(k => '<div class="fkpi"><span>' + k[0] + '</span><strong>' + k[1] + '</strong></div>').join('') + '</div>' +
+        '<div class="frows">' + d.rows.map((r,i) => {
+          const stName = STAGES[r.st];
+          const bg = r.st===2 ? 'rgba(16,185,129,.22)' : (r.st===1 ? 'rgba(99,102,241,.25)' : 'rgba(245,158,11,.22)');
+          const fg = r.st===2 ? '#6EE7B7' : (r.st===1 ? '#A5B4FC' : '#FCD34D');
+          return '<div class="frow"><span>' + r.txt + '</span><button type="button" class="fbadge" style="background:' + bg + ';color:' + fg + '" onclick="advRow(' + i + ')">' + stName + ' ↻</button></div>';
+        }).join('') + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px">' +
+          '<span style="font-size:12px;color:#94A3B8">Real interactive UI · Zero signup</span>' +
+          '<a class="btn btn-emerald btn-sm" href="demo.html?p=' + curKey + '">Open Full Workspace →</a>' +
         '</div>';
     }
-    document.querySelectorAll('.p-pill').forEach(b => {
+    window.advRow = idx => { PREVIEWS[curKey].rows[idx].st = (PREVIEWS[curKey].rows[idx].st + 1) % 3; renderPrev(); };
+    document.getElementById('btn-hero-add').addEventListener('click', () => {
+      PREVIEWS[curKey].rows.unshift({txt: curKey.toUpperCase() + '-' + (500 + PREVIEWS[curKey].rows.length) + ' · New Live Operational Record', st: 0});
+      if (PREVIEWS[curKey].rows.length > 4) PREVIEWS[curKey].rows.pop();
+      renderPrev();
+    });
+    document.querySelectorAll('.fpill').forEach(b => {
       b.addEventListener('click', () => {
-        document.querySelectorAll('.p-pill').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.fpill').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        renderPrev(b.dataset.prev);
+        curKey = b.dataset.prev;
+        renderPrev();
       });
     });
-    renderPrev('medflow');
+    renderPrev();
+
+    // Bilingual EN/ES toggle persisted across pages
+    let lang = localStorage.getItem('kreta_lang') || 'en';
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-lang').textContent = lang === 'en' ? 'ES' : 'EN';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      lang = lang === 'en' ? 'es' : 'en';
+      localStorage.setItem('kreta_lang', lang);
+      applyLang();
+    });
+    applyLang();
   </script>
 </body>
 </html>

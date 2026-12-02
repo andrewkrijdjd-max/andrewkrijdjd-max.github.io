@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All 20 Self-Hosted B2B Systems — Kreta Software</title>
-  <meta name="description" content="Browse all 20 turnkey self-hosted B2B operational systems. Filter by industry, test any live sandbox with zero signup, and deploy in 24–48h.">
+  <title>All 20 Sovereign B2B Systems — Kreta Software</title>
+  <meta name="description" content="Explore all 20 turnkey self-hosted operational systems. Unlimited users, full source code, $0/month SaaS rent, deployed in 48 hours.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v7.css">
+  <link rel="stylesheet" href="kreta-v8.css">
 </head>
 <body>
   <header class="k-header">
@@ -24,25 +24,25 @@
         <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
         <a class="k-tab" href="pricing.html">Pricing &amp; ROI</a>
         <a class="k-tab" href="architecture.html">Architecture</a>
-        <a class="k-tab" href="paychase.html" style="color:#047857;font-weight:800">PayChase $39</a>
+        <a class="k-tab hot" href="paychase.html">PayChase $39</a>
       </nav>
-      <div class="k-nav-cta">
-        <a class="btn btn-primary btn-sm" href="pilot-agreement.html">Start 7-Day Pilot →</a>
+      <div class="k-nav-right">
+        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html">7-Day Pilot →</a>
       </div>
     </div>
   </header>
 
-  <main class="section-v7">
+  <main class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <h1 class="display-h1" style="font-size:clamp(28px,3.6vw,42px)">All 20 Self-Hosted <em>Systems</em></h1>
-          <p>Every system includes full source code, SQLite WAL + PostgreSQL 16 Docker setup, RBAC roles, <strong>unlimited users</strong>, and zero recurring SaaS fees. Pricing depends on the product &amp; edition.</p>
+          <h2>All 20 Sovereign <em>B2B Systems</em></h2>
+          <p>Every platform ships with unlimited users, full source code, SQLite WAL + PostgreSQL 16 Docker deployment, RBAC roles, and SHA-256 immutable audit logs.</p>
         </div>
       </div>
 
       <div class="filter-bar">
-        <div class="filter-pills" id="cat-pills">
+        <div class="filter-pills">
           <button type="button" class="f-pill active" data-cat="all">All 20</button>
           <button type="button" class="f-pill" data-cat="health">Healthcare &amp; Labs</button>
           <button type="button" class="f-pill" data-cat="legal">Legal &amp; Compliance</button>
@@ -50,7 +50,7 @@
           <button type="button" class="f-pill" data-cat="assets">Property, Fleet &amp; Trade</button>
           <button type="button" class="f-pill" data-cat="ops">Business, Agency &amp; Edu</button>
         </div>
-        <input id="cat-search" class="search-in" type="search" placeholder="Search vertical (clinic, legal, fleet...)">
+        <input id="cat-search" class="search-in" type="search" placeholder="Search vertical (clinic, legal, fleet, lab...)">
       </div>
 
       <div class="grid-3" id="catalog-grid"></div>
@@ -64,48 +64,49 @@
         <a href="index.html">Overview</a>
         <a href="pricing.html">Pricing &amp; ROI</a>
         <a href="architecture.html">Architecture</a>
-        <a href="pilot-agreement.html">7-Day Pilot</a>
+        <a href="paychase.html">PayChase $39</a>
       </div>
     </div>
   </footer>
 
   <script>
     const SYSTEMS = [
-      {slug:'medflow',name:'MedFlow',cat:'health',tag:'Healthcare',color:'#059669',soft:'#ECFDF5',desc:'Private clinic appointments, double-booking guardrails, patient records & billing.'},
-      {slug:'lablims',name:'LabLIMS',cat:'health',tag:'Laboratory',color:'#7C3AED',soft:'#F5F3FF',desc:'Sample chain-of-custody, QA runs & Out-Of-Spec Certificate of Analysis hard-blocks.'},
-      {slug:'lottrace',name:'LotTrace',cat:'health',tag:'Manufacturing',color:'#0F766E',soft:'#F0FDFA',desc:'Batch & lot traceability, recall readiness & food/pharma quality ledger.'},
-      {slug:'caseledger',name:'CaseLedger',cat:'legal',tag:'Legal',color:'#4F46E5',soft:'#EEF2FF',desc:'Law firm case pipelines, court deadlines & IOLTA trust overdraft guardrails.'},
-      {slug:'compliancevault',name:'ComplianceVault',cat:'legal',tag:'Compliance',color:'#1E3A8A',soft:'#EFF6FF',desc:'ISO, GDPR & SOC2 control register, evidence vault & audit-ready PDF reports.'},
-      {slug:'ecometrics_suite',name:'EcoMetrics Suite',cat:'legal',tag:'ESG & Carbon',color:'#16A34A',soft:'#F0FDF4',desc:'Auditable Scope 1–3 carbon accounting & SHA-256 sustainability certificates.'},
-      {slug:'buildcost',name:'BuildCost',cat:'field',tag:'Construction',color:'#D97706',soft:'#FFFBEB',desc:'Contractor job costing, change orders & hard margin-floor protection.'},
-      {slug:'fieldops',name:'FieldOps',cat:'field',tag:'Field Service',color:'#2563EB',soft:'#EFF6FF',desc:'HVAC, plumbing & electrical technician dispatch, work orders & parts tracking.'},
-      {slug:'fixflow',name:'FixFlow',cat:'field',tag:'Repair & RMA',color:'#0891B2',soft:'#ECFEFF',desc:'Service center work orders, diagnostics, RMA tickets & technician sign-off.'},
-      {slug:'agrofield',name:'AgroField',cat:'field',tag:'Agriculture',color:'#15803D',soft:'#F0FDF4',desc:'Farm plots, crop cycles, input inventory & harvest yield tracking.'},
-      {slug:'propledger',name:'PropLedger',cat:'assets',tag:'Real Estate',color:'#0D9488',soft:'#F0FDFA',desc:'Units, lease renewals, tenant ledger & maintenance queues with $0/door fees.'},
-      {slug:'fleetguard',name:'FleetGuard',cat:'assets',tag:'Fleet & Logistics',color:'#EA580C',soft:'#FFF7ED',desc:'Vehicle maintenance, odometer logs, driver assignments & compliance alerts.'},
-      {slug:'rentvault',name:'RentVault',cat:'assets',tag:'Equipment Rental',color:'#B45309',soft:'#FFFBEB',desc:'Conflict-free equipment rental bookings, warehouse stock & asset return checks.'},
-      {slug:'tradeflow',name:'TradeFlow',cat:'assets',tag:'Import / Export',color:'#0284C7',soft:'#F0F9FF',desc:'Customs clearance, container shipments, freight milestones & landed cost ledger.'},
-      {slug:'quoteflow',name:'QuoteFlow',cat:'ops',tag:'CPQ & Sales',color:'#059669',soft:'#ECFDF5',desc:'Fast B2B quoting, approval workflows, margin checks & invoice handoff.'},
-      {slug:'clientpulse',name:'ClientPulse',cat:'ops',tag:'Agencies',color:'#DB2777',soft:'#FDF2F8',desc:'Client portal, retainer hours, deliverable approvals & project milestones.'},
-      {slug:'shiftroster',name:'ShiftRoster',cat:'ops',tag:'Workforce',color:'#6366F1',soft:'#EEF2FF',desc:'Staff shift scheduling, conflict prevention, timesheets & payroll export.'},
-      {slug:'subguard',name:'SubGuard',cat:'ops',tag:'IT & SaaS Spend',color:'#E11D48',soft:'#FFF1F2',desc:'Track vendor contracts, software licenses & renewal deadlines before auto-charge.'},
-      {slug:'educampus',name:'EduCampus',cat:'ops',tag:'Education',color:'#4F46E5',soft:'#EEF2FF',desc:'Academy enrollment, student cohorts, tuition ledger & verifiable certificates.'},
-      {slug:'voluntarios_db',name:'VoluntariosDB',cat:'ops',tag:'Nonprofits',color:'#9333EA',soft:'#FAF5FF',desc:'Volunteer shifts, verified participation hours, donor records & certificates.'}
+      {slug:'medflow',name:'MedFlow Clinical OS',cat:'health',tag:'Healthcare',color:'#059669',soft:'#ECFDF5',hook:'Zero double-booked chairs · Unlimited doctors',desc:'Private clinic scheduling with overlap hard-blocks, patient histories, and billing under full clinic ownership.'},
+      {slug:'lablims',name:'LabLIMS Quality Vault',cat:'health',tag:'Laboratory',color:'#7C3AED',soft:'#F5F3FF',hook:'Hard-blocks out-of-spec COA releases',desc:'Sample chain-of-custody, QA runs, and tamper-evident SHA-256 certificates hosted on your own lab iron.'},
+      {slug:'lottrace',name:'LotTrace Batch Control',cat:'health',tag:'Manufacturing',color:'#0F766E',soft:'#F0FDFA',hook:'1-click recall traceability across every lot',desc:'End-to-end batch genealogy, ingredient stock guardrails, and food/pharma quality audit trails.'},
+      {slug:'caseledger',name:'CaseLedger Legal Core',cat:'legal',tag:'Legal',color:'#4F46E5',soft:'#EEF2FF',hook:'Hard-blocks IOLTA trust overdrafts',desc:'Law firm matter pipelines, statutory deadlines, and billable WIP without storing privileged files on third-party clouds.'},
+      {slug:'compliancevault',name:'ComplianceVault ISO/GDPR',cat:'legal',tag:'Compliance',color:'#1E3A8A',soft:'#EFF6FF',hook:'Audit-ready PDF evidence packs in 1 click',desc:'Centralized ISO 27001, GDPR, and SOC2 control register with cryptographic evidence verification.'},
+      {slug:'ecometrics_suite',name:'EcoMetrics Carbon Engine',cat:'legal',tag:'ESG & Carbon',color:'#16A34A',soft:'#F0FDF4',hook:'Auditable Scope 1–3 emissions & certificates',desc:'Replace brittle ESG spreadsheets with traceable emission factors and SHA-256 verified client reports.'},
+      {slug:'buildcost',name:'BuildCost Contractor ERP',cat:'field',tag:'Construction',color:'#D97706',soft:'#FFFBEB',hook:'Stops margin bleed before concrete pours',desc:'Real-time estimate-to-actual job costing, change orders, and hard margin-floor alerts without Procore lock-in.'},
+      {slug:'fieldops',name:'FieldOps Dispatch Command',cat:'field',tag:'Field Service',color:'#2563EB',soft:'#EFF6FF',hook:'Unlimited trucks & techs · $0/tech/mo',desc:'HVAC, plumbing, and electrical dispatch board with offline mobile PWA and zero per-technician SaaS tax.'},
+      {slug:'fixflow',name:'FixFlow Service Center',cat:'field',tag:'Repair & RMA',color:'#0891B2',soft:'#ECFEFF',hook:'Zero lost work orders or untracked parts',desc:'Workshop diagnostics, RMA ticket queues, technician sign-off, and parts stock hard-blocks.'},
+      {slug:'agrofield',name:'AgroField Farm Ops',cat:'field',tag:'Agriculture',color:'#15803D',soft:'#F0FDF4',hook:'Field-to-harvest margin & input control',desc:'Plot management, crop cycles, agro-input inventory, and harvest yield analytics on your own hardware.'},
+      {slug:'propledger',name:'PropLedger Portfolio Engine',cat:'assets',tag:'Real Estate',color:'#0D9488',soft:'#F0FDFA',hook:'Scale to 2,000+ doors at $0 per door',desc:'Lease renewals, tenant rent ledgers, and maintenance workflows without per-unit monthly surcharges.'},
+      {slug:'fleetguard',name:'FleetGuard Logistics Core',cat:'assets',tag:'Fleet & Trucking',color:'#EA580C',soft:'#FFF7ED',hook:'Monotonic odometer & preventive PM alerts',desc:'Vehicle maintenance schedules, driver assignments, fuel/cost tracking, and DOT compliance logs.'},
+      {slug:'rentvault',name:'RentVault Asset Rental',cat:'assets',tag:'Equipment Rental',color:'#B45309',soft:'#FFFBEB',hook:'Zero double-booked serialized kits',desc:'Equipment & AV rental calendars with QR/barcode tracking, security deposits, and return QC checklists.'},
+      {slug:'tradeflow',name:'TradeFlow Customs & Freight',cat:'assets',tag:'Import / Export',color:'#0284C7',soft:'#F0F9FF',hook:'Exact landed cost per container & shipment',desc:'Customs clearance milestones, freight forwarder coordination, and landed cost calculation.'},
+      {slug:'quoteflow',name:'QuoteFlow B2B CPQ',cat:'ops',tag:'Sales & Quoting',color:'#059669',soft:'#ECFDF5',hook:'Close deals faster with margin-safe quotes',desc:'Instant branded B2B proposals, approval guardrails, and clean handoff into billing without per-rep fees.'},
+      {slug:'clientpulse',name:'ClientPulse Agency Portal',cat:'ops',tag:'Agencies',color:'#DB2777',soft:'#FDF2F8',hook:'Stop retainer scope creep & email chaos',desc:'White-label client portal with deliverable approvals, retainer hour caps, and milestone tracking.'},
+      {slug:'shiftroster',name:'ShiftRoster Workforce Ops',cat:'ops',tag:'Scheduling',color:'#6366F1',soft:'#EEF2FF',hook:'Zero double-booked shifts or payroll errors',desc:'Staff scheduling, overtime alerts, verified timesheets, and 1-click payroll CSV export.'},
+      {slug:'subguard',name:'SubGuard Vendor Radar',cat:'ops',tag:'IT & Procurement',color:'#E11D48',soft:'#FFF1F2',hook:'Kill zombie SaaS before auto-renewal hits',desc:'Centralized software license register, renewal countdown alerts, and vendor contract governance.'},
+      {slug:'educampus',name:'EduCampus Academy OS',cat:'ops',tag:'Education',color:'#4F46E5',soft:'#EEF2FF',hook:'Cohorts, tuition & verifiable certificates',desc:'Student enrollment, attendance ledgers, tuition billing, and tamper-evident PDF completion certificates.'},
+      {slug:'voluntarios_db',name:'VoluntariosDB Nonprofit Core',cat:'ops',tag:'Nonprofits',color:'#9333EA',soft:'#FAF5FF',hook:'Audit-ready volunteer hours for grant reporting',desc:'Volunteer shift scheduling, verified participation hours, donor records, and downloadable certificates.'}
     ];
     let curCat = 'all', curQ = '';
     function renderGrid() {
       const grid = document.getElementById('catalog-grid');
       const items = SYSTEMS.filter(s =>
         (curCat === 'all' || s.cat === curCat) &&
-        (!curQ || (s.name + ' ' + s.tag + ' ' + s.desc).toLowerCase().includes(curQ))
+        (!curQ || (s.name + ' ' + s.tag + ' ' + s.desc + ' ' + s.hook).toLowerCase().includes(curQ))
       );
       grid.innerHTML = items.map(s =>
         '<article class="v-card" style="--card-accent:' + s.color + '">' +
-          '<span class="badge" style="background:' + s.soft + ';color:' + s.color + ';width:fit-content">' + s.tag + '</span>' +
+          '<span class="badge" style="background:' + s.soft + ';color:' + s.color + '">' + s.tag + '</span>' +
           '<h3>' + s.name + '</h3>' +
           '<p>' + s.desc + '</p>' +
+          '<div class="v-hook">' + s.hook + '</div>' +
           '<div class="v-card-foot">' +
-            '<a class="btn btn-sm" style="background:' + s.color + ';color:#fff" href="demo.html?p=' + s.slug + '">Live Demo →</a>' +
+            '<a class="btn btn-sm" style="background:' + s.color + ';color:#fff" href="demo.html?p=' + s.slug + '">Launch Live Demo →</a>' +
             '<a class="btn btn-outline btn-sm" href="pilot-agreement.html?p=' + s.slug + '">7-Day Pilot</a>' +
           '</div>' +
         '</article>'
