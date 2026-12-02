@@ -24,6 +24,7 @@
         <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
         <a class="k-tab active" href="pricing.html">Pricing &amp; ROI</a>
         <a class="k-tab" href="architecture.html">Architecture</a>
+        <a class="k-tab" href="paychase.html" style="color:#047857;font-weight:800">PayChase $39</a>
       </nav>
       <div class="k-nav-cta">
         <a class="btn btn-primary btn-sm" href="pilot-agreement.html">Start 7-Day Pilot →</a>
@@ -35,31 +36,31 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h1 class="display-h1" style="font-size:clamp(28px,3.6vw,42px)">Pay once. <em>Own forever.</em></h1>
-          <p>Transparent one-time licensing with zero per-seat monthly rent. Start fast with Solo (1–5 people) or run a signed 7-Day Live Pilot for your team.</p>
+          <h1 class="display-h1" style="font-size:clamp(28px,3.6vw,42px)">Unlimited users. <em>Own forever.</em></h1>
+          <p>Pricing depends strictly on the product &amp; edition — never per-seat caps. Start with our $39 PayChase micro-tool or deploy a full vertical suite with a signed 7-Day Live Pilot.</p>
         </div>
       </div>
 
       <div class="grid-3" style="margin-bottom:32px">
         <div class="v-card" style="--card-accent:#059669">
-          <span class="badge" style="background:#ECFDF5;color:#047857;width:fit-content">Solo &amp; Micro-Team · 1–5 Users</span>
-          <div class="tier-num" style="margin-top:10px">$199 – $249 <small>one-time</small></div>
-          <p>Ideal for solo lawyers, small clinics, contractors &amp; local offices replacing Excel today.</p>
+          <span class="badge" style="background:#ECFDF5;color:#047857;width:fit-content">Micro-Tool · Instant ROI</span>
+          <div class="tier-num" style="margin-top:10px">$39 <small>Kreta PayChase</small></div>
+          <p>Self-hosted overdue invoice chaser with Day 3 / 7 / 14 Email &amp; WhatsApp escalation.</p>
           <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--ink-2)">
-            <li>24-hour turnkey setup on your PC or VPS</li>
-            <li>Full source code + SQLite WAL database</li>
-            <li>CSV import/export &amp; PDF reports</li>
-            <li>$0/month recurring SaaS fees forever</li>
+            <li>Unlimited invoices &amp; unlimited clients</li>
+            <li>1-click CSV import + WhatsApp/Email nudges</li>
+            <li>Runs locally on Windows/Mac/Linux (SQLite)</li>
+            <li>Recovering 1 overdue invoice pays for it 10×</li>
           </ul>
           <div class="v-card-foot">
-            <a class="btn btn-primary" style="width:100%" href="pilot-agreement.html?tier=solo">Get Solo Edition (24h) →</a>
+            <a class="btn btn-primary" style="width:100%" href="paychase.html">Try PayChase Live ($39) →</a>
           </div>
         </div>
 
         <div class="v-card" style="--card-accent:#4F46E5">
-          <span class="badge" style="background:#EEF2FF;color:#3730A3;width:fit-content">Business · 6–50 Users</span>
-          <div class="tier-num" style="margin-top:10px">$1,490 – $1,990 <small>one-time</small></div>
-          <p>Complete self-hosted vertical suite with PostgreSQL 16, Docker TLS &amp; role security.</p>
+          <span class="badge" style="background:#EEF2FF;color:#3730A3;width:fit-content">Standard Vertical Suite · Unlimited Users</span>
+          <div class="tier-num" style="margin-top:10px">$1,490 – $1,990 <small>by product</small></div>
+          <p>Complete self-hosted vertical system with PostgreSQL 16, Docker TLS &amp; role security.</p>
           <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--ink-2)">
             <li>48-hour deployment + custom branding/fields</li>
             <li>PostgreSQL 16 + Docker Compose + RBAC</li>
@@ -67,7 +68,7 @@
             <li><strong>$0 upfront 7-Day Live Pilot</strong> + 90-day bug warranty</li>
           </ul>
           <div class="v-card-foot">
-            <a class="btn btn-dark" style="width:100%" href="pilot-agreement.html?tier=business">Start 7-Day Live Pilot →</a>
+            <a class="btn btn-dark" style="width:100%" href="pilot-agreement.html">Start 7-Day Live Pilot →</a>
           </div>
         </div>
 
@@ -126,7 +127,7 @@
       document.getElementById('lbl-seats').textContent = seats;
       document.getElementById('lbl-fee').textContent = fee;
       const saas = seats * fee * 36;
-      const kreta = seats <= 5 ? 249 : (1990 + 1470);
+      const kreta = 1990 + 1470;
       const save = Math.max(0, saas - kreta);
       const fmt = n => '$' + n.toLocaleString('en-US');
       document.getElementById('out-saas').textContent = fmt(saas);
