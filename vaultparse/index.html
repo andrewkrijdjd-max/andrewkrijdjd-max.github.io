@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kreta VaultParse — PDF Invoices to Excel 100% Offline (Zero Cloud Upload)</title>
+  <link rel="stylesheet" href="../shared/kreta_flagship.css" />
+  <style>
+    .lang-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+    .lang-toggle button { border: 0; background: var(--bg-elevated); padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .lang-toggle button.active { background: var(--ink); color: #fff; }
+    .cell-input { border: 1px solid transparent; background: transparent; font: inherit; color: inherit; width: 100%; padding: 4px 6px; border-radius: 6px; }
+    .cell-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+    .cur-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .cur-pill { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .paste-box { width: 100%; min-height: 82px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 9px; font-family: inherit; font-size: 12.5px; resize: vertical; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <span>Kreta VaultParse</span>
+        <span class="brand-sub" data-i18n="brandSub">OFFLINE PARSER</span>
+      </div>
+      <div class="topbar-right">
+        <span class="pill safe" data-i18n="privacy">0 bytes enviados a la nube · 100% Offline</span>
+        <span class="pill" id="planBadge">Gratis (5 archivos/lote)</span>
+        <div class="lang-toggle">
+          <button id="btnEs" class="active">ES (ARS)</button>
+          <button id="btnEn">EN (USD)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel">
+      <div>
+        <span class="hero-eyebrow" data-i18n="eyebrow">Privacidad Total · Funciona incluso sin internet</span>
+        <h1 data-i18n="heroTitle">Pasá facturas y recibos PDF a Excel sin subir nada a la nube.</h1>
+        <p data-i18n="heroSub">Procesamiento 100% local en memoria. Extrae Proveedor, CUIT/VAT/EIN, Fecha, Nº Comprobante, Moneda, Impuestos y Total. Exportá directo a Excel, CSV, QuickBooks o JSON.</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn primary" id="btnDemo" data-i18n="btnDemo">Cargar 6 facturas de ejemplo</button>
+        <button class="btn dark" id="btnExportXls" disabled data-i18n="btnXls">Excel (.xls)</button>
+        <button class="btn" id="btnExportQb" disabled data-i18n="btnQb">QuickBooks CSV</button>
+        <button class="btn" id="btnExportCsv" disabled>CSV</button>
+        <button class="btn" id="btnExportJson" disabled>JSON</button>
+      </div>
+    </section>
+
+    <div class="banner-limit no-print" id="limitBanner">
+      <span id="limitText"></span>
+      <a href="#planes" class="btn primary sm" data-i18n="btnUpgrade">Activar Pro</a>
+    </div>
+
+    <section class="grid-2-eq upload-zone-wrap">
+      <div class="dropzone" id="dropArea">
+        <h3 data-i18n="dropTitle">1. Arrastrá facturas (.pdf o .txt) desde tu PC</h3>
+        <p data-i18n="dropSub">Tus archivos nunca salen de tu equipo. Soporta múltiples monedas (ARS, USD, EUR, GBP) en un mismo lote.</p>
+        <input type="file" id="fileInput" accept=".pdf,.txt" multiple />
+        <div class="file-status" id="fileStatus">0 archivos cargados</div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:14px;" data-i18n="pasteTitle">2. O pegá texto de una factura / mail y extraé al instante</strong>
+        <textarea id="pasteInput" class="paste-box" placeholder="Vendor: Acme Studio LLC&#10;Invoice # INV-2026-441&#10;Date: 2026-12-08&#10;Subtotal: $450.00&#10;Tax: $36.00&#10;Total: $486.00 USD"></textarea>
+        <div><button class="btn primary sm" id="btnParsePaste" data-i18n="btnPaste">Extraer y sumar a la tabla</button></div>
+      </div>
+    </section>
+
+    <section class="grid-4">
+      <div class="card">
+        <div class="kpi-label" data-i18n="lblFiles">Documentos procesados</div>
+        <div class="kpi-val mono" id="kpiCount">0</div>
+        <div class="kpi-sub" data-i18n="subZero">0 bytes subidos</div>
+      </div>
+      <div class="card" style="grid-column: span 2;">
+        <div class="kpi-label" data-i18n="lblTotals">Totales separados por moneda (sin mezclar)</div>
+        <div class="cur-pills mono" id="kpiCurrencies"><span style="color:var(--muted);font-size:13px;">—</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="lblConf">Confianza promedio</div>
+        <div class="kpi-val mono accent" id="kpiConf">—</div>
+        <div class="kpi-sub" data-i18n="subEdit">100% editable en tabla</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr">
+        <h2 data-i18n="tableTitle">Tabla de Extracción Editable</h2>
+        <div class="toolbar no-print" style="margin:0;">
+          <div class="filter-pills" id="curFilters">
+            <button class="fpill active" data-cur="ALL" data-i18n="fAll">Todas</button>
+            <button class="fpill" data-cur="ARS">ARS</button>
+            <button class="fpill" data-cur="USD">USD</button>
+            <button class="fpill" data-cur="EUR">EUR</button>
+            <button class="fpill" data-cur="GBP">GBP</button>
+          </div>
+          <button class="btn sm" id="btnClear" data-i18n="btnClear">Limpiar</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thFile">Archivo</th>
+              <th data-i18n="thVendor">Proveedor</th>
+              <th data-i18n="thTaxId">CUIT / Tax ID</th>
+              <th data-i18n="thDate">Fecha</th>
+              <th data-i18n="thNum">Nº Comp.</th>
+              <th data-i18n="thCur">Moneda</th>
+              <th class="num" data-i18n="thSub">Subtotal</th>
+              <th class="num" data-i18n="thTax">Impuesto</th>
+              <th class="num" data-i18n="thTot">Total</th>
+              <th>Conf.</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody">
+            <tr><td colspan="11" class="empty-state" data-i18n="emptyTable">Cargá facturas o hacé clic en el botón de ejemplo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="planes" class="pricing-section no-print">
+      <h2 style="font-size:21px;margin:0 0 6px;letter-spacing:-0.02em;" data-i18n="pricingTitle">Suscripción simple — ARS (Mercado Pago) o USD (Lemon Squeezy)</h2>
+      <p style="margin:0 0 20px;color:var(--muted);font-size:14px;" data-i18n="pricingSub">Validado con 100 contadores y freelancers. Sin cobro por usuario ni letras chicas.</p>
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <strong data-i18n="p1Name">Gratis</strong>
+          <div class="plan-price mono">$0 <span data-i18n="perMo">/ mes</span></div>
+          <ul>
+            <li data-i18n="p1f1">Hasta 5 facturas por lote</li>
+            <li data-i18n="p1f2">Procesamiento 100% local sin registro</li>
+            <li data-i18n="p1f3">Exportación CSV y JSON</li>
+          </ul>
+        </div>
+        <div class="plan-card featured">
+          <span class="plan-badge" data-i18n="badgePop">Mejor relación valor</span>
+          <strong data-i18n="p2Name">Pro Mensual</strong>
+          <div class="plan-price mono" id="pMonth">$8.900 <span>ARS / mes</span></div>
+          <ul>
+            <li data-i18n="p2f1">Lotes ilimitados de facturas PDF/TXT</li>
+            <li data-i18n="p2f2">Excel (.xls) + QuickBooks CSV + JSON</li>
+            <li data-i18n="p2f3">Multi-moneda automática (ARS, USD, EUR, GBP)</li>
+          </ul>
+          <a class="btn primary" id="ctaMonth" href="mailto:hello@kretasoftware.com?subject=Suscripcion%20VaultParse%20Pro">Suscribirme por Mercado Pago</a>
+        </div>
+        <div class="plan-card">
+          <strong data-i18n="p3Name">Pro Anual (Ahorrá 30%)</strong>
+          <div class="plan-price mono" id="pYear">$69.000 <span>ARS / año</span></div>
+          <ul>
+            <li data-i18n="p3f1">Todo lo de Pro Mensual sin límites</li>
+            <li data-i18n="p3f2">Precio congelado por 12 meses</li>
+            <li data-i18n="p3f3">Prioridad para nuevos templates contables</li>
+          </ul>
+          <a class="btn dark" id="ctaYear" href="mailto:hello@kretasoftware.com?subject=Suscripcion%20VaultParse%20Anual">Elegir Plan Anual</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <strong data-i18n="licTitle">¿Ya tenés tu clave de licencia?</strong>
+        <div class="license-bar">
+          <input type="text" id="licenseInput" class="text-input mono" placeholder="KRETA-VP-PRO-2712-XXXXXX" />
+          <button class="btn primary" id="btnActivate" data-i18n="btnAct">Activar</button>
+          <span id="licenseMsg" style="font-size:13px;font-weight:600;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

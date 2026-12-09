@@ -8,8 +8,8 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v8.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kreta-v14.css">
 </head>
 <body>
   <header class="k-header">
@@ -18,16 +18,17 @@
         <img src="assets/kreta_logo.png" alt="Kreta Software">
         <span>Kreta Software</span>
       </a>
-      <nav class="k-tabs" aria-label="Main pages">
-        <a class="k-tab" href="index.html">Overview</a>
-        <a class="k-tab" href="catalog.html">20 Systems</a>
-        <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
-        <a class="k-tab" href="pricing.html">Pricing &amp; ROI</a>
-        <a class="k-tab active" href="architecture.html">Architecture</a>
-        <a class="k-tab hot" href="paychase.html">PayChase $39</a>
+      <nav class="k-tabs" aria-label="Main navigation">
+        <a class="k-tab" href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a class="k-tab" href="catalog.html" data-en="20 Systems" data-es="20 Sistemas">20 Systems</a>
+        <a class="k-tab" href="demo.html?p=medflow" data-en="Live Demos" data-es="Demos Vivas">Live Demos</a>
+        <a class="k-tab" href="pricing.html" data-en="Pricing" data-es="Precios">Pricing</a>
+        <a class="k-tab active" href="architecture.html" data-en="Security" data-es="Seguridad">Security</a>
+        <a class="k-tab hot" href="paychase.html" data-en="#21 PayChase" data-es="#21 PayChase">#21 PayChase</a>
       </nav>
       <div class="k-nav-right">
-        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html">7-Day Pilot →</a>
+        <button type="button" class="lang-toggle" id="btn-lang">ES</button>
+        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html" data-en="7-Day Free Pilot →" data-es="Piloto Gratis 7 Días →">7-Day Free Pilot →</a>
       </div>
     </div>
   </header>
@@ -36,8 +37,8 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Sovereign <em>Engineering</em> &amp; Security</h2>
-          <p>Zero external sub-processors, 608 automated tests across 20/20 packages, serialized SHA-256 audit chains, and 1-command Docker/Windows deployment.</p>
+          <h1 class="page-h1" data-en="Security &amp; Self-Hosted Architecture" data-es="Seguridad y Arquitectura Propia">Security &amp; Self-Hosted Architecture</h1>
+          <p class="page-sub" data-en="Your database runs on your own hardware with zero third-party lock-in, encrypted passwords, role permissions, and verifiable backups." data-es="Tu base de datos corre en tu propio equipo o servidor sin depender de terceros, con contraseñas cifradas, permisos por rol y backups verificables.">Your database runs on your own hardware with zero third-party lock-in, encrypted passwords, role permissions, and verifiable backups.</p>
         </div>
       </div>
 
@@ -88,12 +89,12 @@
 
   <footer class="k-footer">
     <div class="container k-footer-inner">
-      <span>© 2026 Kreta Software · Legal Impressum: Andrés Francisco Mazzuferi (Córdoba, Argentina) · <a href="mailto:hello.kretasoftware@gmail.com">hello.kretasoftware@gmail.com</a></span>
+      <span>© 2026 Kreta Software · Legal Impressum: Andrés Francisco Mazzuferi (Córdoba, Argentina) · <a href="mailto:hello@kretasoftware.com">hello@kretasoftware.com</a></span>
       <div class="k-footer-links">
         <a href="index.html">Overview</a>
         <a href="catalog.html">20 Systems</a>
         <a href="pricing.html">Pricing &amp; ROI</a>
-        <a href="paychase.html">PayChase $39</a>
+        <a href="paychase.html">PayChase $12/mo</a>
       </div>
     </div>
   </footer>
@@ -102,7 +103,7 @@
     const SNIPPETS = {
       docker: `services:\n  app:\n    build: .\n    ports: ["8000:8000"]\n    environment:\n      - DATABASE_URL=postgresql://kreta:change_me@postgres:5432/kreta\n      - KRETA_RBAC_ENABLED=true\n  postgres:\n    image: postgres:16-alpine\n    profiles: ["postgres"]\n    volumes: ["pgdata:/var/lib/postgresql/data"]\n  caddy:\n    image: caddy:2-alpine\n    profiles: ["tls"]`,
       mig: `# Serialized SHA-256 immutable audit chain + SQLite WAL / Postgres 16 DDL\nwith conn.execute("BEGIN IMMEDIATE"):\n    prev_hash = fetch_latest_chain_hash(conn)\n    entry_hash = sha256(f"{prev_hash}|{actor}|{action}|{payload_json}")\n    conn.execute("INSERT INTO audit_log_immutable (...) VALUES (...)")`,
-      dr: `# WAL-safe online backup & verified disaster recovery\ndef backup_sqlite_wal(db_path: Path, out_zip: Path) -> str:\n    # Uses sqlite3 backup API (zero lock corruption) + SHA-256 checksum\n    return verify_archive_checksum(out_zip)`,
+      dr: `# WAL-safe online backup & verified disaster recovery (live API + CLI)\n# Endpoints on all 21 products: POST /api/admin/backup & GET /api/admin/backup/verify\n# CLI: python backup_restore_dr.py backup --db data/app.db --out backups/\ndef backup_sqlite(db_path: Path, out_dir: Path) -> dict:\n    # Uses sqlite3.Connection.backup() + PRAGMA integrity_check + SHA-256 manifest\n    return {"backup_file": dest.name, "sha256": digest, "integrity": "ok"}`,
       gdpr: `# Security & GDPR Compliance Pack\n- Data Residency: 100% Client-Owned PC or Private Cloud VPS\n- External Sub-Processors: 0 (zero telemetry, zero cloud phone-home)\n- Access Control: Admin / Operator / Auditor RBAC + optional OIDC SSO\n- Warranty: 90-Day Bug-Fix SLA included on all licenses`,
       sha: `# Every deliverable ZIP includes a verified SHA-256 manifest\n608 passed automated tests across 20/20 vertical suites\n0 hardcoded secrets · 0 external trackers · reproducible Docker build`
     };
@@ -124,5 +125,6 @@
     });
     showCode('docker');
   </script>
+  <script src="kreta-i18n.js"></script>
 </body>
 </html>

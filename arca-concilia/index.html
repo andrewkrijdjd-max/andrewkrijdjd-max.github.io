@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kreta ARCA-Concilia — Conciliador ARCA + Mercado Pago + SIRCUPA (100% Local)</title>
+  <link rel="stylesheet" href="../shared/kreta_flagship.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <span>Kreta ARCA-Concilia</span>
+        <span class="brand-sub">ARGENTINA · ARS</span>
+      </div>
+      <div class="topbar-right">
+        <select id="cuitProfile" class="select-input" aria-label="Perfil CUIT" style="padding:5px 10px;font-size:12px;font-weight:600;">
+          <option value="Mi PyME (CUIT 30-71620411-8)">Mi PyME · CUIT 30-71620411-8</option>
+          <option value="Estudio Cliente: Distribuidora Centro SRL">Estudio: Distribuidora Centro SRL</option>
+          <option value="Estudio Cliente: Ferretería San Martín SA">Estudio: Ferretería San Martín SA</option>
+        </select>
+        <span class="pill safe">0 bytes enviados a la nube</span>
+        <span class="pill" id="planBadge">Gratis (15 operaciones)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel">
+      <div>
+        <span class="hero-eyebrow">Conciliación Fiscal Automática · ARCA + Mercado Pago + SIRCUPA</span>
+        <h1>Descubrí cuánta plata se te va en comisiones y retenciones en 30 segundos.</h1>
+        <p>Cruzá <strong>Mis Comprobantes (ARCA)</strong> con <strong>Mercado Pago / Mercado Libre</strong> y facturas de proveedores. Detectamos cobros sin facturar, alícuotas SIRCUPA/IIBB excesivas y generamos el <strong>Excel de 3 hojas listo para tu contador</strong> sin subir tu CUIT a ningún servidor.</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn primary" id="btnLoadDemo">Cargar mes real de ejemplo</button>
+        <button class="btn dark" id="btnExportXls" disabled>Excel 3 Hojas (.xls)</button>
+        <button class="btn" id="btnExportCsv" disabled>CSV</button>
+        <button class="btn" id="btnPrintPdf" disabled>PDF Ejecutivo</button>
+      </div>
+    </section>
+
+    <div class="banner-limit no-print" id="limitBanner">
+      <span id="limitBannerText"></span>
+      <a href="#planes" class="btn primary sm">Pasar a Plan PyME ($16.500/mes)</a>
+    </div>
+
+    <section class="grid-3 upload-zone-wrap">
+      <div class="dropzone" id="dzArca">
+        <h3>1. Mis Comprobantes (ARCA)</h3>
+        <p>CSV exportado desde el portal de ARCA (Emitidos o Recibidos).</p>
+        <input type="file" id="fileArca" accept=".csv,.txt" />
+        <div class="file-status" id="statusArca">Esperando CSV de ARCA</div>
+      </div>
+      <div class="dropzone" id="dzMp">
+        <h3>2. Movimientos Mercado Pago / ML</h3>
+        <p>CSV de cobros, comisiones, SIRCUPA, ARBA/AGIP e IVA retenido.</p>
+        <input type="file" id="fileMp" accept=".csv,.txt" />
+        <div class="file-status" id="statusMp">Esperando CSV de Mercado Pago</div>
+      </div>
+      <div class="dropzone" id="dzProv">
+        <h3>3. Facturas de Proveedores (Opcional)</h3>
+        <p>Archivos de compras A/B/C para calcular IVA Crédito Fiscal real.</p>
+        <input type="file" id="fileProv" accept=".txt,.csv" multiple />
+        <div class="file-status" id="statusProv">Opcional (0 cargadas)</div>
+      </div>
+    </section>
+
+    <section class="grid-4">
+      <div class="card">
+        <div class="kpi-label">Facturado ARCA</div>
+        <div class="kpi-val mono" id="kpiArca">$ 0,00</div>
+        <div class="kpi-sub" id="kpiArcaSub">0 comprobantes</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Neto Real en tu Cuenta</div>
+        <div class="kpi-val mono accent" id="kpiNeto">$ 0,00</div>
+        <div class="kpi-sub" id="kpiBrutoSub">Bruto MP: $ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Drenaje Comisiones + Ret.</div>
+        <div class="kpi-val mono danger" id="kpiCosto">$ 0,00</div>
+        <div class="kpi-sub" id="kpiTasaSub">0% de descuento efectivo</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Saldo IVA Estimado</div>
+        <div class="kpi-val mono" id="kpiIva">$ 0,00</div>
+        <div class="kpi-sub" id="kpiConcSub">0 conciliados · 0 alertas</div>
+      </div>
+    </section>
+
+    <section class="grid-2-eq">
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Radiografía del Drenaje de Caja</h2>
+          <span class="pill mono" id="chartEffRate">0% costo total</span>
+        </div>
+        <div id="drainChart">
+          <div class="empty-state">Cargá tus CSV o usá el ejemplo para ver exactamente cuánto te retienen por concepto.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Simulador de Recupero Anual</h2>
+          <span class="tag ok">Impacto real en ARS</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">¿Cuánto recuperás al año si corregís tu padrón SIRCUPA y optimizás el plazo de acreditación de Mercado Pago?</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;">
+            <span>Reducción estimada de comisión + SIRCUPA:</span>
+            <strong class="mono" id="simPctLabel">2.5%</strong>
+          </label>
+          <input type="range" id="simRange" min="0.5" max="6" step="0.5" value="2.5" style="accent-color:var(--accent);" />
+          <div style="background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;">Ahorro anual proyectado</div>
+              <div class="mono" id="simAnnual" style="font-size:24px;font-weight:800;color:var(--accent);">$ 0,00</div>
+            </div>
+            <div style="text-align:right;font-size:12px;color:var(--ink-2);">
+              <div>Mensual: <strong class="mono" id="simMonthly">$ 0,00</strong></div>
+              <div id="simRoi">Se paga solo en el 1.º mes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Alertas Fiscales y Riesgos ARCA</h2>
+          <span class="pill" id="alertCountPill">0 alertas</span>
+        </div>
+        <div class="stack" id="alertsList">
+          <div class="empty-state">Hacé clic en <strong>Cargar mes real de ejemplo</strong> para ver alertas de cobros sin facturar y SIRCUPA elevado.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Retenciones por Jurisdicción</h2>
+          <span class="pill mono">SIRCUPA + IIBB + IVA</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jurisdicción</th>
+                <th class="num">SIRCUPA</th>
+                <th class="num">IIBB</th>
+                <th class="num">IVA Ret.</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="jurisBody">
+              <tr><td colspan="5" class="empty-state">Sin retenciones cargadas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr">
+        <h2>Detalle de Operaciones Conciliadas y Discrepancias</h2>
+        <span class="pill mono" id="opsCountPill">0 filas</span>
+      </div>
+      <div class="toolbar no-print">
+        <div class="filter-pills" id="filterPills">
+          <button class="fpill active" data-filter="ALL">Todas</button>
+          <button class="fpill" data-filter="CONCILIADO">Conciliadas</button>
+          <button class="fpill" data-filter="SIN_FACTURA">Sin Factura ARCA</button>
+          <button class="fpill" data-filter="SIN_COBRO">Sin Cobro MP</button>
+        </div>
+        <input type="search" id="searchOps" class="search-input" placeholder="Buscar cliente, comprobante o ID MP..." style="min-width:250px;" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Comprobante / ID</th>
+              <th>Cliente / Concepto</th>
+              <th class="num">Bruto ARS</th>
+              <th class="num">Comisión MP</th>
+              <th class="num">Retenciones</th>
+              <th class="num">Neto ARS</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="opsBody">
+            <tr><td colspan="8" class="empty-state">Todavía no se procesaron operaciones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="planes" class="pricing-section no-print">
+      <h2 style="font-size:21px;margin:0 0 6px;letter-spacing:-0.02em;">Precios transparentes en Pesos Argentinos (Mercado Pago)</h2>
+      <p style="margin:0 0 20px;color:var(--muted);font-size:14px;">Validado con 100 PyMEs y estudios contables de Argentina. Suscripción mensual plana o ahorro anual con 2 meses gratis.</p>
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <strong>Gratis</strong>
+          <div class="plan-price mono">$0 <span>/ mes</span></div>
+          <ul>
+            <li>Hasta 15 operaciones por corrida</li>
+            <li>Radiografía de comisiones y alertas SIRCUPA</li>
+            <li>100% local sin registro ni tarjeta</li>
+          </ul>
+        </div>
+        <div class="plan-card featured">
+          <span class="plan-badge">Más elegido PyMEs</span>
+          <strong>Plan PyME</strong>
+          <div class="plan-price mono">$16.500 <span>ARS / mes</span></div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">USD 9,99/mes · Anual $148.500 ARS (-25%)</div>
+          <ul>
+            <li>Operaciones y facturas ilimitadas (1 CUIT)</li>
+            <li>Excel de 3 hojas listo para tu contador + PDF</li>
+            <li>Simulador de recupero y soporte en español</li>
+          </ul>
+          <a class="btn primary" href="mailto:hello@kretasoftware.com?subject=Activar%20Plan%20PyME%20ARCA-Concilia&body=Hola%20Andres%2C%20quiero%20el%20link%20de%20Mercado%20Pago%20para%20Plan%20PyME%20ARCA-Concilia%20(%2416.500%2Fmes).">Suscribirme por Mercado Pago</a>
+        </div>
+        <div class="plan-card">
+          <strong>Estudio Contable</strong>
+          <div class="plan-price mono">$49.500 <span>ARS / mes</span></div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">USD 29,99/mes · Anual $445.500 ARS (-25%)</div>
+          <ul>
+            <li>Multi-CUIT ilimitado para todos tus clientes</li>
+            <li>Exportación separada por cliente y jurisdicción</li>
+            <li>Prioridad para sumar bancos y billeteras</li>
+          </ul>
+          <a class="btn dark" href="mailto:hello@kretasoftware.com?subject=Activar%20Plan%20Estudio%20ARCA-Concilia&body=Hola%20Andres%2C%20quiero%20el%20link%20de%20Mercado%20Pago%20para%20Plan%20Estudio%20Contable%20(%2449.500%2Fmes).">Activar Plan Estudio</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <strong>¿Ya tenés tu clave de suscripción?</strong>
+        <div class="license-bar">
+          <input type="text" id="licenseInput" class="text-input mono" placeholder="Ej: KRETA-ARCA-PYME-2712-XXXXXX" />
+          <button class="btn primary" id="btnActivateLicense">Activar Licencia</button>
+          <span id="licenseMsg" style="font-size:13px;font-weight:600;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

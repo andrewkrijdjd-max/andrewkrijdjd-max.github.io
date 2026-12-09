@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const EMAIL = 'hello.kretasoftware@gmail.com';
+  const EMAIL = 'hello@kretasoftware.com';
   const TAG_DEMO = '[KRETA-DEMO]';
   const TAG_PROPUESTA = '[KRETA-PROPUESTA]';
 
@@ -125,6 +125,12 @@
       prices: { USA: [590, 1790, 2690], EUR: [545, 1645, 2475], LATAM: [415, 1255, 1885], AR: [325, 985, 1480] },
       en: { desc: 'Nonprofit volunteer roster, verified shift hours, donor impact reports, and verifiable service certificates.', rule: 'Centralizes volunteer participation logs and exports donor-ready hours and signed attendance records.' },
       es: { desc: 'Gestión integral de voluntariado, horas verificadas por programa, reportes a donantes y constancias oficiales.', rule: 'Centraliza turnos y horas servidas con trazabilidad completa para rendición de cuentas.' },
+    },
+    {
+      slug: 'paychase', img: 'paychase', cat: 'smb', flagship: false, name: 'PayChase',
+      prices: { USA: [12, 99, 169], EUR: [12, 99, 169], LATAM: [12, 99, 169], AR: [12, 99, 169] },
+      en: { desc: 'Self-hosted overdue invoice chasing with Day 3, Day 7 and Day 14 follow-up drafts, ready for one-click email dispatch.', rule: 'Keeps every invoice, reminder wave and client contact on your own machine, with no per-seat subscription.' },
+      es: { desc: 'Cobranza autohospedada de facturas vencidas con borradores de seguimiento Día 3, Día 7 y Día 14, listos para enviar en un clic.', rule: 'Mantiene cada factura, ola de recordatorio y contacto en su propia máquina, sin suscripción por usuario.' },
     },
   ];
 
@@ -361,7 +367,7 @@ c51d8a32f9e0b4a7...  docker-compose.yml
       ct_h2: 'Test a system with 3 real records from your operation.',
       ct_sub: 'Email your industry and workflow—we will configure a live preview or send a written fixed-scope proposal within 24 hours. No obligation and no forced sales call.',
       ct_email: 'Request Demo / Proposal via Email',
-      ct_copy: 'Copy Email (hello.kretasoftware@gmail.com)',
+      ct_copy: 'Copy Email (hello@kretasoftware.com)',
       ft_note: 'Self-hosted operational software · One-time ownership · Zero recurring seat fees',
       mtab_live: 'Live Interactive App',
       mtab_editions: 'Editions & 3 Installments',
@@ -477,7 +483,7 @@ c51d8a32f9e0b4a7...  docker-compose.yml
       ct_h2: 'Evalúe un sistema con 3 registros reales de su operación.',
       ct_sub: 'Escríbanos indicando su rubro y flujo actual: preparamos una vista interactiva o propuesta cerrada en 24 horas, sin compromiso ni llamadas obligatorias.',
       ct_email: 'Solicitar Demo / Propuesta por Email',
-      ct_copy: 'Copiar Email (hello.kretasoftware@gmail.com)',
+      ct_copy: 'Copiar Email (hello@kretasoftware.com)',
       ft_note: 'Software operativo autoalojado · Propiedad por pago único · Cero abonos por usuario',
       mtab_live: 'App Interactiva Viva',
       mtab_editions: 'Ediciones y 3 Cuotas',

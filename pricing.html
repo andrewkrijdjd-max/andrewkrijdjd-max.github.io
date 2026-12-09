@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pricing &amp; 3-Year ROI Calculator — Kreta Software</title>
-  <meta name="description" content="Unlimited users, priced strictly by product and edition. Compare 3-year SaaS rent vs. permanent ownership with CFO-grade hosting math.">
+  <title>Pricing (24 Products) — Kreta Software</title>
+  <meta name="description" content="Simple, transparent monthly or annual (-25%) pricing across all 24 Kreta Software products. Unlimited users, 14 days free with 5 real records, exact USD/ARS conversion.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v8.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kreta-v14.css">
 </head>
 <body>
   <header class="k-header">
@@ -18,16 +18,16 @@
         <img src="assets/kreta_logo.png" alt="Kreta Software">
         <span>Kreta Software</span>
       </a>
-      <nav class="k-tabs" aria-label="Main pages">
-        <a class="k-tab" href="index.html">Overview</a>
-        <a class="k-tab" href="catalog.html">20 Systems</a>
-        <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
-        <a class="k-tab active" href="pricing.html">Pricing &amp; ROI</a>
-        <a class="k-tab" href="architecture.html">Architecture</a>
-        <a class="k-tab hot" href="paychase.html">PayChase $39</a>
+      <nav class="k-tabs" aria-label="Main navigation">
+        <a class="k-tab" href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a class="k-tab" href="catalog.html" data-en="24 Products" data-es="24 Productos">24 Products</a>
+        <a class="k-tab" href="demo.html?p=medflow" data-en="Live Demos" data-es="Demos Vivas">Live Demos</a>
+        <a class="k-tab active" href="pricing.html" data-en="Pricing" data-es="Precios">Pricing</a>
+        <a class="k-tab" href="architecture.html" data-en="Security" data-es="Seguridad">Security</a>
       </nav>
       <div class="k-nav-right">
-        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html">7-Day Pilot →</a>
+        <button type="button" class="lang-toggle" id="btn-lang">ES</button>
+        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html" data-en="14-Day Free Trial →" data-es="14 Días Gratis →">14-Day Free Trial →</a>
       </div>
     </div>
   </header>
@@ -36,60 +36,101 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Unlimited users. <em>Own your stack forever.</em></h2>
-          <p>Pricing depends on the system &amp; edition—never arbitrary per-seat taxes. Test live on your server for 7 days at $0 upfront, or grab PayChase ($39) for instant cash-flow recovery.</p>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom:32px">
-        <div class="v-card" style="--card-accent:#059669">
-          <span class="badge" style="background:#ECFDF5;color:#047857">Standalone Micro-Tool</span>
-          <h3>Kreta PayChase</h3>
-          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin:4px 0 8px">$39 <small style="font-size:13px;color:var(--muted)">USD · $64.900 ARS</small></div>
-          <p>Self-hosted overdue invoice chaser with Day 3 / 7 / 14+ Email &amp; WhatsApp nudges.</p>
-          <div class="v-hook">Recovering 1 overdue $350 invoice pays for it 9× on Day 1</div>
-          <div class="v-card-foot">
-            <a class="btn btn-emerald" style="width:100%" href="paychase.html">Try PayChase Live ($39) →</a>
-          </div>
-        </div>
-
-        <div class="v-card" style="--card-accent:#4F46E5">
-          <span class="badge" style="background:#EEF2FF;color:#3730A3">Standard Vertical Suite · Unlimited Users</span>
-          <h3>Full Operational System</h3>
-          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin:4px 0 8px">$1,490 – $1,990 <small style="font-size:13px;color:var(--muted)">by product</small></div>
-          <p>PostgreSQL 16 + Docker Compose + RBAC + SHA-256 audit chain + automated WAL backups + 90-day bug warranty.</p>
-          <div class="v-hook">$0 upfront 7-Day Live Pilot on your own server</div>
-          <div class="v-card-foot">
-            <a class="btn btn-dark" style="width:100%" href="pilot-agreement.html">Start 7-Day Live Pilot →</a>
-          </div>
-        </div>
-
-        <div class="v-card" style="--card-accent:#D97706">
-          <span class="badge" style="background:#FFFBEB;color:#B45309">Enterprise &amp; MSP Partners</span>
-          <h3>Multi-Site + White-Label</h3>
-          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin:4px 0 8px">$2,990 <small style="font-size:13px;color:var(--muted)">unlimited sites</small></div>
-          <p>OIDC SSO, HMAC-SHA256 webhooks, custom data migration, full GDPR pack, and IT/MSP 25% partner margin.</p>
-          <div class="v-hook">25% reseller margin for IT MSPs &amp; advisory firms</div>
-          <div class="v-card-foot">
-            <a class="btn btn-outline" style="width:100%" href="mailto:hello.kretasoftware@gmail.com?subject=Enterprise%20%2F%20MSP%20Partner%20Inquiry">Contact Enterprise / Partners</a>
+          <h1 class="page-h1" data-en="Simple flat pricing across all 24 products." data-es="Precios claros y sin trucos en los 24 productos.">Simple flat pricing across all 24 products.</h1>
+          <p class="page-sub" data-en="Unlimited users on every plan. Pay monthly with zero contracts, or save 25% annually (3 months free). ARS converted transparently at BNA official rate ($1.650/USD)." data-es="Usuarios ilimitados en todos los planes. Pagá por mes sin contrato o ahorrá 25% en el plan anual (3 meses gratis). Conversión exacta USD/ARS a tipo de cambio oficial BNA ($1.650/USD).">Unlimited users on every plan. Pay monthly with zero contracts, or save 25% annually (3 months free). ARS converted transparently at BNA official rate ($1.650/USD).</p>
+          <div class="price-switch" role="group" aria-label="Billing cycle">
+            <button type="button" id="mode-mo" class="p-mode-btn active" data-en="Monthly (No Contract)" data-es="Mensual (Sin Contrato)">Monthly (No Contract)</button>
+            <button type="button" id="mode-yr" class="p-mode-btn" data-en="Annual (Save 25% · 3 Months Free)" data-es="Anual (Ahorrá 25% · 3 Meses Gratis)">Annual (Save 25% · 3 Months Free)</button>
           </div>
         </div>
       </div>
 
-      <div class="v-card" style="--card-accent:#059669;padding:28px">
-        <h3 style="margin-top:0;font-size:22px">CFO-Grade 3-Year Own vs. Rent Calculator</h3>
-        <p style="margin-bottom:18px">Includes realistic ~$1,470 3-year private VPS &amp; backup overhead so your numbers hold up in front of any finance team.</p>
-        <div class="grid-2" style="align-items:center">
+      <div class="v-card" style="--card-accent:#059669;background:linear-gradient(135deg,#ECFDF5 0%,#FFFFFF 65%);margin-bottom:22px;padding:18px 22px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
           <div>
-            <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px">Team Size: <span id="lbl-seats" class="mono">12</span> users</label>
-            <input id="in-seats" type="range" min="2" max="80" value="12" style="width:100%;margin-bottom:16px">
-            <label style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px">Current SaaS Fee: $<span id="lbl-fee" class="mono">85</span> / user / month</label>
-            <input id="in-fee" type="range" min="19" max="250" value="85" style="width:100%">
+            <span class="badge" style="background:#059669;color:#fff" data-en="Zero-Risk Guarantee · All 24 Products" data-es="Garantía Sin Riesgo · Los 24 Productos">Zero-Risk Guarantee · All 24 Products</span>
+            <strong style="display:block;font-size:16px;margin-top:6px;color:#0F172A" data-en="14 days free installed with 5 real records from your business — if it doesn't save you hours, you pay $0." data-es="Te lo dejo andando gratis 14 días con 5 datos reales de tu negocio — si no te ahorra horas, no pagás nada.">14 days free installed with 5 real records from your business — if it doesn't save you hours, you pay $0.</strong>
+            <span style="font-size:13.5px;color:#334155" data-en="Cancel anytime with 1 click. Instant local browser tools run at $0 server cost; vertical suites install on your PC or our managed private VPS." data-es="Cancelás cuando quieras en 1 clic. Las 4 herramientas rápidas corren en tu navegador al instante; los 20 sistemas se instalan en tu PC o en servidor privado administrado.">Cancel anytime with 1 click. Instant local browser tools run at $0 server cost; vertical suites install on your PC or our managed private VPS.</span>
           </div>
-          <div class="bento-4" style="grid-template-columns:repeat(3,1fr);margin:0">
-            <div class="bento-tile"><strong id="out-saas" style="color:#E11D48">$36,720</strong><span>3-Yr Cloud SaaS</span></div>
-            <div class="bento-tile"><strong id="out-kreta" style="color:#059669">$3,460</strong><span>3-Yr Kreta TCO</span></div>
-            <div class="bento-tile"><strong id="out-save" style="color:#4F46E5">$33,260</strong><span>Net 3-Yr Savings</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-emerald btn-sm" onclick="window.KRETA_CHECKOUT.open('instant_ars')" data-en="Pay in ARS (Mercado Pago) →" data-es="Pagar en ARS (Mercado Pago) →">Pay in ARS (Mercado Pago) →</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="window.KRETA_CHECKOUT.open('std_usd')" data-en="Pay in USD (Card / Lemon Squeezy) →" data-es="Pagar en USD (Tarjeta) →">Pay in USD (Card / Lemon Squeezy) →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:28px">
+        <!-- Tier 1: 4 Instant Tools -->
+        <div class="v-card" style="--card-accent:#0D6E6E">
+          <span class="badge" style="background:#E6F4F1;color:#0D6E6E" data-en="4 Instant Tools · Zero Setup" data-es="4 Herramientas Rápidas · Uso Inmediato">4 Instant Tools · Zero Setup</span>
+          <h3 data-en="Instant Local Tools" data-es="Herramientas Rápidas">Instant Local Tools</h3>
+          <div>
+            <div id="p-inst-val" class="price-big mono">$9.99</div>
+            <span id="p-inst-unit" class="price-unit">per month · unlimited use</span>
+            <span id="p-inst-ars" class="price-ars">$16.500 ARS / mes</span>
+          </div>
+          <p data-en="ARCA-Concilia (PyME), VaultParse (Offline PDF→Excel), AuditSnap (Chrome SEO/WCAG), and PayChase (Overdue Invoice Chaser). 100% browser-local privacy." data-es="ARCA-Concilia (PyME), VaultParse (PDF→Excel Offline), AuditSnap (Chrome SEO/WCAG) y PayChase (Cobranza de facturas). 100% locales en tu navegador.">ARCA-Concilia (PyME), VaultParse (Offline PDF→Excel), AuditSnap (Chrome SEO/WCAG), and PayChase (Overdue Invoice Chaser). 100% browser-local privacy.</p>
+          <div class="v-hook" data-en="Free tier included · Cancel anytime · 0% commission" data-es="Plan gratis incluido · Cancelás cuando quieras · 0% comisión">Free tier included · Cancel anytime · 0% commission</div>
+          <div class="v-card-foot">
+            <a class="btn btn-emerald btn-sm" style="flex:1" href="catalog.html" data-en="Try Free Now →" data-es="Probar Gratis →">Try Free Now →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.KRETA_CHECKOUT.open('instant_ars')" data-en="ARS (MP)" data-es="ARS (MP)">ARS (MP)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.KRETA_CHECKOUT.open('instant_usd')" data-en="USD" data-es="USD">USD</button>
+          </div>
+        </div>
+
+        <!-- Tier 2: 16 Standard Operational Suites -->
+        <div class="v-card" style="--card-accent:#1D4ED8">
+          <span class="badge" style="background:#EFF6FF;color:#1D4ED8" data-en="16 Industry Systems · Unlimited Team" data-es="16 Sistemas por Rubro · Equipo Ilimitado">16 Industry Systems · Unlimited Team</span>
+          <h3 data-en="Industry Operational Suite" data-es="Sistema Operativo por Rubro">Industry Operational Suite</h3>
+          <div>
+            <div id="p-std-val" class="price-big mono">$19.99</div>
+            <span id="p-std-unit" class="price-unit">per month · unlimited users</span>
+            <span id="p-std-ars" class="price-ars">$32.990 ARS / mes</span>
+          </div>
+          <p data-en="FieldOps, BuildCost, AgroField, FleetGuard, FixFlow, RentVault, PropLedger, TradeFlow, QuoteFlow, ClientPulse, ShiftRoster, SubGuard, EduCampus, LotTrace, EcoMetrics, VoluntariosDB." data-es="FieldOps, BuildCost, AgroField, FleetGuard, FixFlow, RentVault, PropLedger, TradeFlow, QuoteFlow, ClientPulse, ShiftRoster, SubGuard, EduCampus, LotTrace, EcoMetrics y VoluntariosDB.">FieldOps, BuildCost, AgroField, FleetGuard, FixFlow, RentVault, PropLedger, TradeFlow, QuoteFlow, ClientPulse, ShiftRoster, SubGuard, EduCampus, LotTrace, EcoMetrics, VoluntariosDB.</p>
+          <div class="v-hook" data-en="14-day free setup with 5 real records · Unlimited seats" data-es="14 días gratis con 5 datos reales · Usuarios ilimitados">14-day free setup with 5 real records · Unlimited seats</div>
+          <div class="v-card-foot">
+            <button type="button" class="btn btn-dark btn-sm" style="flex:1" onclick="window.KRETA_CHECKOUT.open('std_usd')" data-en="Start 14-Day Free →" data-es="14 Días Gratis →">Start 14-Day Free →</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.KRETA_CHECKOUT.open('std_ars')" data-en="ARS (MP)" data-es="ARS (MP)">ARS (MP)</button>
+          </div>
+        </div>
+
+        <!-- Tier 3: 4 Regulated / Clinical + Accounting Firm Multi-CUIT -->
+        <div class="v-card" style="--card-accent:#B45309">
+          <span class="badge" style="background:#FEF9E7;color:#B45309" data-en="4 Regulated Suites + Multi-CUIT" data-es="4 Sistemas Regulados + Multi-CUIT">4 Regulated Suites + Multi-CUIT</span>
+          <h3 data-en="Clinical, Legal &amp; Accounting Firm" data-es="Clínico, Legal y Estudio Contable">Clinical, Legal &amp; Accounting Firm</h3>
+          <div>
+            <div id="p-reg-val" class="price-big mono">$29.99</div>
+            <span id="p-reg-unit" class="price-unit">per month · unlimited users</span>
+            <span id="p-reg-ars" class="price-ars">$49.500 ARS / mes</span>
+          </div>
+          <p data-en="MedFlow (Clinics), CaseLedger (Law Firms), LabLIMS (Laboratories), ComplianceVault (ISO/GDPR), plus ARCA-Concilia Multi-CUIT for Accounting Firms." data-es="MedFlow (Clínicas), CaseLedger (Estudios Jurídicos), LabLIMS (Laboratorios), ComplianceVault (ISO/Auditoría) y ARCA-Concilia Multi-CUIT para Estudios Contables.">MedFlow (Clinics), CaseLedger (Law Firms), LabLIMS (Laboratories), ComplianceVault (ISO/GDPR), plus ARCA-Concilia Multi-CUIT for Accounting Firms.</p>
+          <div class="v-hook" data-en="Role permissions, audit trail &amp; private database" data-es="Permisos por rol, historial auditable y base privada">Role permissions, audit trail &amp; private database</div>
+          <div class="v-card-foot">
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1" onclick="window.KRETA_CHECKOUT.open('reg_usd')" data-en="Start 14-Day Free →" data-es="14 Días Gratis →">Start 14-Day Free →</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.KRETA_CHECKOUT.open('reg_ars')" data-en="ARS (MP)" data-es="ARS (MP)">ARS (MP)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-card" style="--card-accent:#0F172A">
+        <h3 data-en="How Deployment &amp; Billing Work — Zero Friction" data-es="Cómo Funciona la Instalación y el Cobro — Cero Fricción">How Deployment &amp; Billing Work — Zero Friction</h3>
+        <div class="bento-4" style="margin-top:6px">
+          <div>
+            <strong style="display:block;margin-bottom:4px" data-en="1. Instant Tools = 0 Install" data-es="1. Herramientas Rápidas = 0 Instalación">1. Instant Tools = 0 Install</strong>
+            <span style="font-size:13.5px;color:var(--ink-2)" data-en="ARCA-Concilia, VaultParse, AuditSnap &amp; PayChase run right in your browser with instant license activation." data-es="ARCA-Concilia, VaultParse, AuditSnap y PayChase corren en tu navegador y se activan al instante con tu clave.">ARCA-Concilia, VaultParse, AuditSnap &amp; PayChase run right in your browser with instant license activation.</span>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:4px" data-en="2. Suites: Your PC or Managed VPS" data-es="2. Sistemas: Tu PC o Servidor Privado">2. Suites: Your PC or Managed VPS</strong>
+            <span style="font-size:13.5px;color:var(--ink-2)" data-en="We install it on your own computer in 15 minutes, or host a private isolated instance for your team." data-es="Te lo dejamos instalado en tu propia computadora en 15 minutos, o en un servidor privado listo para usar desde el celular.">We install it on your own computer in 15 minutes, or host a private isolated instance for your team.</span>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:4px" data-en="3. 14-Day Free Real Trial" data-es="3. 14 Días Gratis Reales">3. 14-Day Free Real Trial</strong>
+            <span style="font-size:13.5px;color:var(--ink-2)" data-en="$0 upfront loaded with 5 real records. Subscribe on Day 14 only if it saves your team hours." data-es="$0 de adelanto cargado con 5 datos reales. Te suscribís al Día 14 solo si te ahorra horas.">$0 upfront loaded with 5 real records. Subscribe on Day 14 only if it saves your team hours.</span>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:4px" data-en="4. Local ARS &amp; Global USD" data-es="4. Cobro ARS y USD">4. Local ARS &amp; Global USD</strong>
+            <span style="font-size:13.5px;color:var(--ink-2)" data-en="Mercado Pago / CVU in Argentina (ARS) · Card / Lemon Squeezy globally (USD)." data-es="Mercado Pago / CVU en Argentina (ARS) · Tarjeta / Lemon Squeezy en USD global.">Mercado Pago / CVU in Argentina (ARS) · Card / Lemon Squeezy globally (USD).</span>
           </div>
         </div>
       </div>
@@ -98,33 +139,48 @@
 
   <footer class="k-footer">
     <div class="container k-footer-inner">
-      <span>© 2026 Kreta Software · <a href="mailto:hello.kretasoftware@gmail.com">hello.kretasoftware@gmail.com</a></span>
+      <span>© 2026 Kreta Software · <a href="mailto:hello@kretasoftware.com">hello@kretasoftware.com</a></span>
       <div class="k-footer-links">
-        <a href="index.html">Overview</a>
-        <a href="catalog.html">20 Systems</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="paychase.html">PayChase $39</a>
+        <a href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a href="catalog.html" data-en="24 Products" data-es="24 Productos">24 Products</a>
+        <a href="architecture.html" data-en="Security" data-es="Seguridad">Security</a>
+        <a href="pilot-agreement.html" data-en="14-Day Trial" data-es="14 Días Gratis">14-Day Trial</a>
       </div>
     </div>
   </footer>
 
+  <script src="kreta-i18n.js"></script>
+  <script src="checkout-config.js"></script>
   <script>
-    const sEl = document.getElementById('in-seats'), fEl = document.getElementById('in-fee');
-    function calc() {
-      const seats = +sEl.value, fee = +fEl.value;
-      document.getElementById('lbl-seats').textContent = seats;
-      document.getElementById('lbl-fee').textContent = fee;
-      const saas = seats * fee * 36;
-      const kreta = 1990 + 1470;
-      const save = Math.max(0, saas - kreta);
-      const fmt = n => '$' + n.toLocaleString('en-US');
-      document.getElementById('out-saas').textContent = fmt(saas);
-      document.getElementById('out-kreta').textContent = fmt(kreta);
-      document.getElementById('out-save').textContent = fmt(save);
+    let mode = 'mo';
+    function renderPrices() {
+      const isEs = window.KretaLang && window.KretaLang.get() === 'es';
+      ['mo','yr'].forEach(m => document.getElementById('mode-' + m).classList.toggle('active', m === mode));
+      if (mode === 'mo') {
+        document.getElementById('p-inst-val').textContent = '$9.99';
+        document.getElementById('p-inst-unit').textContent = isEs ? 'por mes · uso ilimitado' : 'per month · unlimited use';
+        document.getElementById('p-inst-ars').textContent = '$16.500 ARS / mes';
+        document.getElementById('p-std-val').textContent = '$19.99';
+        document.getElementById('p-std-unit').textContent = isEs ? 'por mes · usuarios ilimitados' : 'per month · unlimited users';
+        document.getElementById('p-std-ars').textContent = '$32.990 ARS / mes';
+        document.getElementById('p-reg-val').textContent = '$29.99';
+        document.getElementById('p-reg-unit').textContent = isEs ? 'por mes · usuarios ilimitados' : 'per month · unlimited users';
+        document.getElementById('p-reg-ars').textContent = '$49.500 ARS / mes';
+      } else {
+        document.getElementById('p-inst-val').textContent = '$89.90';
+        document.getElementById('p-inst-unit').textContent = isEs ? 'por año · 3 meses gratis (-25%)' : 'per year · 3 months free (-25%)';
+        document.getElementById('p-inst-ars').textContent = '$148.500 ARS / año';
+        document.getElementById('p-std-val').textContent = '$179.90';
+        document.getElementById('p-std-unit').textContent = isEs ? 'por año · 3 meses gratis (-25%)' : 'per year · 3 months free (-25%)';
+        document.getElementById('p-std-ars').textContent = '$296.900 ARS / año';
+        document.getElementById('p-reg-val').textContent = '$269.90';
+        document.getElementById('p-reg-unit').textContent = isEs ? 'por año · 3 meses gratis (-25%)' : 'per year · 3 months free (-25%)';
+        document.getElementById('p-reg-ars').textContent = '$445.500 ARS / año';
+      }
     }
-    sEl.addEventListener('input', calc);
-    fEl.addEventListener('input', calc);
-    calc();
+    ['mo','yr'].forEach(m => document.getElementById('mode-' + m).addEventListener('click', () => { mode = m; renderPrices(); }));
+    window.addEventListener('kreta:lang', () => renderPrices());
+    document.addEventListener('DOMContentLoaded', () => renderPrices());
   </script>
 </body>
 </html>

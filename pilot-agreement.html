@@ -38,9 +38,9 @@
         <div>
           <label for="tier">Edition / License Tier</label>
           <select id="tier">
-            <option value="Standard Vertical Suite (Unlimited Users) — 7-Day Live Pilot ($1,490–$1,990)">Standard Vertical Suite (Unlimited Users) — 7-Day Live Pilot</option>
-            <option value="Enterprise / Multi-Site (Unlimited Users) — 7-Day Live Pilot ($2,990)">Enterprise / Multi-Site (Unlimited Users) — 7-Day Live Pilot</option>
-            <option value="Kreta PayChase Micro-Tool — Instant Purchase ($39)">Kreta PayChase Micro-Tool — Instant Purchase ($39)</option>
+            <option value="Standard Suite — $29/mo · $260/yr (-25%) · $440 One-Time (7-Day Free Pilot)">Standard Suite — $29/mo · $260/yr (-25%) · $440 One-Time (7-Day Free Pilot)</option>
+            <option value="Regulated Suite (MedFlow, CaseLedger, LabLIMS, Compliance) — $49/mo · $440/yr · $740 One-Time">Regulated Suite (MedFlow, CaseLedger, LabLIMS, Compliance) — $49/mo · $440/yr · $740 One-Time</option>
+            <option value="Product #21 Kreta PayChase — $12/mo · $99/yr (-31%) · $169 One-Time">Product #21 Kreta PayChase — $12/mo · $99/yr (-31%) · $169 One-Time</option>
           </select>
         </div>
         <div>
@@ -73,7 +73,7 @@
       </div>
 
       <div class="actions">
-        <a id="btn-send" class="btn-primary" href="mailto:hello.kretasoftware@gmail.com">Confirm &amp; Request 7-Day Pilot by Email</a>
+        <a id="btn-send" class="btn-primary" href="mailto:hello@kretasoftware.com">Confirm &amp; Request 7-Day Pilot by Email</a>
         <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF Copy</button>
       </div>
     </div>
@@ -101,7 +101,7 @@
         '- Hosting: ' + host + '\n\n' +
         'Please reply with deployment onboarding & payment/escrow steps.'
       );
-      btn.href = 'mailto:hello.kretasoftware@gmail.com?subject=' + subj + '&body=' + body;
+      btn.href = 'mailto:hello@kretasoftware.com?subject=' + subj + '&body=' + body;
     }
     ['tier','company','contact','system','host'].forEach(id => document.getElementById(id).addEventListener('input', updateMailto));
     updateMailto();

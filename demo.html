@@ -20,33 +20,26 @@
       <button type="button" id="btn-mobile-nav" class="icon-btn mobile-menu-btn" aria-label="Toggle workspace menu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <a id="nav-back" class="back-link" href="index.html">
+      <a id="nav-back" class="back-link" href="catalog.html">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        <span id="nav-back-txt">All 20 Systems</span>
+        <span id="nav-back-txt">All 24 Products</span>
       </a>
       <label class="sr-only" for="prod-select">Select product</label>
       <select id="prod-select" class="tb-select" aria-label="Select product"></select>
-      <label class="sr-only" for="region-select">Pricing region</label>
-      <select id="region-select" class="tb-select" aria-label="Pricing region">
-        <option value="USA">USA · USD</option>
-        <option value="EUR">EUR · EUR</option>
-        <option value="LATAM">LATAM · USD</option>
-        <option value="AR">AR · USD/ARS</option>
-      </select>
     </div>
 
     <div class="ws-top-right">
-      <button type="button" id="btn-cmd" class="icon-btn" title="Command Palette (Ctrl+K)">
+      <button type="button" id="btn-cmd" class="icon-btn" title="Quick Search (Ctrl+K)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <span id="lbl-cmd">Search</span>
         <span class="kbd-hint">Ctrl K</span>
       </button>
       <button type="button" id="btn-roi" class="btn btn-secondary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        <span id="lbl-roi-btn">Pricing &amp; ROI</span>
+        <span id="lbl-roi-btn">Pricing</span>
       </button>
       <a id="btn-solo-pilot" class="btn btn-primary" href="pilot-agreement.html" style="text-decoration:none">
-        <span>Start 7-Day Live Pilot</span>
+        <span id="lbl-solo-pilot">14-Day Free Setup</span>
       </a>
       <button type="button" id="btn-theme" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -62,46 +55,38 @@
     <aside id="ws-sidebar" class="ws-sidebar" aria-label="Workspace navigation">
       <div class="ws-brand-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div class="ws-brand-badge"><span class="dot"></span><span id="lbl-live-pill">Interactive Sandbox</span></div>
+          <div class="ws-brand-badge"><span class="dot"></span><span id="lbl-live-pill">Live Demo</span></div>
           <button type="button" id="btn-close-sidebar" class="icon-btn sidebar-close-btn" aria-label="Close navigation menu">✕</button>
         </div>
         <h2 id="side-prod-name" class="ws-brand-name">MedFlow</h2>
-        <p id="side-prod-meta" class="ws-brand-sub">Self-hosted · SQLite WAL + PostgreSQL 16 + Docker</p>
-        <div style="margin-top:8px;display:flex;align-items:center;gap:6px;">
-          <label for="rbac-role-select" style="font-size:11px;font-weight:600;color:var(--muted,#64748b);white-space:nowrap;">RBAC:</label>
-          <select id="rbac-role-select" aria-label="Simulate RBAC role" style="flex:1;min-width:0;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--text,#0f172a);">
-            <option value="admin">Admin (Full Access)</option>
-            <option value="operator">Operator (No Delete)</option>
-            <option value="auditor">Auditor (Read-Only)</option>
-          </select>
-        </div>
+        <p id="side-prod-meta" class="ws-brand-sub">Interactive demo · Unlimited users</p>
       </div>
 
       <nav class="ws-nav">
         <button type="button" class="nav-item" data-view="overview" aria-current="page">
           <span class="nav-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-            <span id="nav-v-overview">Overview</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span id="nav-v-overview">Daily Operations</span>
           </span>
+          <span id="badge-records" class="nav-pill mono">0</span>
         </button>
         <button type="button" class="nav-item" data-view="kanban">
           <span class="nav-item-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
-            <span id="nav-v-kanban">Workflow Board</span>
+            <span id="nav-v-kanban">Stage Board</span>
           </span>
           <span id="badge-kanban" class="nav-pill mono">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="records">
+        <button type="button" class="nav-item" data-view="reports">
           <span class="nav-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-            <span id="nav-v-records">Records</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            <span id="nav-v-reports">Reports &amp; Charts</span>
           </span>
-          <span id="badge-records" class="nav-pill mono">0</span>
         </button>
         <button type="button" class="nav-item" data-view="audit">
           <span class="nav-item-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span id="nav-v-audit">Audit &amp; Specs</span>
+            <span id="nav-v-audit">Technical &amp; Audit</span>
           </span>
           <span id="badge-audit" class="nav-pill mono">0</span>
         </button>
@@ -109,10 +94,10 @@
 
       <div class="ws-side-footer">
         <div class="own-chip">
-          <strong id="side-price-val" class="mono">$2,490 USD</strong>
-          <span id="side-price-note">One-time ownership · 50/50 milestones · $0/mo</span>
+          <strong id="side-price-val" class="mono">$49/mo</strong>
+          <span id="side-price-note">Annual $440/yr (-25%) · Own forever $740</span>
         </div>
-        <a id="side-cta-mail" class="btn btn-primary" href="mailto:hello.kretasoftware@gmail.com">Request Proposal</a>
+        <a id="side-cta-mail" class="btn btn-primary" href="mailto:hello@kretasoftware.com">Request Setup</a>
         <button type="button" id="side-cta-copy" class="btn btn-secondary">Copy Email</button>
       </div>
     </aside>
@@ -124,86 +109,59 @@
           <p id="ws-subtitle">Multi-provider scheduling, clinical workflow stages, and billing controls—running live in your browser.</p>
         </div>
         <div class="ws-actions">
-          <button type="button" id="btn-import-sample" class="btn btn-secondary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span id="lbl-import">Load 3 sample records</span>
-          </button>
-          <button type="button" id="btn-open-import" class="btn btn-secondary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span id="lbl-open-import">Import CSV</span>
-          </button>
-          <button type="button" id="btn-export-csv" class="btn btn-secondary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="lbl-csv">Export CSV</span>
-          </button>
-          <button type="button" id="btn-print" class="btn btn-secondary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span id="lbl-print">Print / Save PDF</span>
-          </button>
+          <div class="tools-wrap">
+            <button type="button" id="btn-tools-menu" class="btn btn-secondary" aria-haspopup="true" aria-expanded="false">
+              <span id="lbl-tools-menu">⋯ Tools</span>
+            </button>
+            <div id="tools-menu" class="tools-menu" role="menu" hidden>
+              <button type="button" id="btn-open-import" class="tools-item" role="menuitem"><span id="lbl-open-import">Import CSV</span></button>
+              <button type="button" id="btn-export-csv" class="tools-item" role="menuitem"><span id="lbl-csv">Export CSV</span></button>
+              <button type="button" id="btn-print" class="tools-item" role="menuitem"><span id="lbl-print">Print / Save PDF</span></button>
+              <button type="button" id="btn-backup-snap" class="tools-item" role="menuitem"><span id="lbl-backup">Download Backup (JSON + SQL)</span></button>
+              <div class="tools-divider"></div>
+              <button type="button" id="btn-import-sample" class="tools-item" role="menuitem"><span id="lbl-import">Load 3 sample items</span></button>
+              <button type="button" id="btn-reset-demo" class="tools-item" role="menuitem"><span id="lbl-reset">Reset demo data</span></button>
+              <button type="button" id="btn-help-30s" class="tools-item" role="menuitem"><span id="lbl-help-30s">? Quick Guide &amp; Shortcuts</span></button>
+            </div>
+          </div>
           <button type="button" id="btn-new-record" class="btn btn-primary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span id="lbl-new-rec">New Record</span>
+            <span id="lbl-new-rec">New Item</span>
           </button>
         </div>
       </div>
 
-      <!-- Guided 3-step Interactive Evaluation Bar (collapsible/dismissible pill on mobile) -->
-      <div id="tour-banner" class="tour-banner is-collapsed-mobile">
-        <div class="tour-bar-head">
-          <button type="button" id="btn-toggle-tour" class="tour-pill-toggle" aria-expanded="false">
-            <span id="tour-pill-label">3-Step Quickstart Checklist</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <button type="button" id="btn-dismiss-tour" class="icon-btn tour-dismiss-btn" aria-label="Dismiss checklist" title="Dismiss">✕</button>
-        </div>
-        <div class="tour-body">
-          <div class="tour-steps">
-            <span id="step-1" class="tour-step">1. Add a record</span>
-            <span id="step-2" class="tour-step">2. Advance a Kanban card</span>
-            <span id="step-3" class="tour-step">3. Export CSV or inspect Audit</span>
-          </div>
-          <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm">Reset sample data</button>
-        </div>
-      </div>
-
-      <!-- VIEW 1: OVERVIEW -->
+      <!-- VIEW 1: DAILY OPERATIONS (ABOVE-THE-FOLD REAL WORK + 3-STEP GUIDED DEMO) -->
       <section id="view-overview" class="ws-view">
-        <div id="kpi-alert-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin-bottom:12px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#f8fafc);font-size:12px;">
-          <span id="kpi-alert-text">KPI Threshold Monitor: All active items within SLA threshold.</span>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
-            <span>Alert &gt;=</span>
-            <input id="kpi-threshold-input" type="number" min="1" max="50" value="4" style="width:52px;padding:2px 6px;border-radius:6px;border:1px solid var(--border,#cbd5e1);font-size:12px;">
-          </label>
-        </div>
-        <div id="kpi-grid" class="kpi-grid"></div>
-        <div class="panel-grid">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h2 id="chart1-title">Volume by Stage</h2>
-                <p id="chart1-sub" class="card-sub">Click any bar to filter records by workflow stage.</p>
-              </div>
-              <button type="button" id="btn-clear-stage-filter" class="btn btn-ghost btn-sm" hidden>Clear filter</button>
-            </div>
-            <div id="chart-bar-box" class="chart-box"></div>
+        <div class="guide-strip" id="guide-strip">
+          <div class="guide-head">
+            <span class="guide-pill" id="guide-pill">Guided Demo</span>
+            <span class="guide-desc" id="guide-desc">Pre-loaded realistic example — try it in 3 clicks:</span>
           </div>
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h2 id="chart2-title">Distribution</h2>
-                <p id="chart2-sub" class="card-sub">Updates live as cards move or records are added.</p>
-              </div>
-            </div>
-            <div id="chart-donut-box" class="chart-box"></div>
+          <div class="guide-steps">
+            <button type="button" id="btn-guide-1" class="guide-step-btn">1. Inspect a real item</button>
+            <button type="button" id="btn-guide-2" class="guide-step-btn">2. Advance 1 stage</button>
+            <button type="button" id="btn-guide-3" class="guide-step-btn">3. Add your own</button>
           </div>
         </div>
+
+        <div id="kpi-grid" class="kpi-grid kpi-grid-3"></div>
+
         <div class="card">
-          <div class="card-head">
+          <div class="card-head" style="margin-bottom:10px">
             <div>
-              <h2 id="ov-table-title">Active Operational Queue</h2>
-              <p id="ov-table-sub" class="card-sub">Click any row to inspect, edit stage, or remove.</p>
+              <h2 id="ov-table-title">Active Schedule &amp; Items</h2>
+              <p id="ov-table-sub" class="card-sub">Click any row to inspect or edit, or click any status badge to move it forward.</p>
             </div>
-            <button type="button" id="btn-goto-records" class="btn btn-secondary btn-sm">Open full table</button>
+            <button type="button" id="btn-goto-records" class="btn btn-secondary btn-sm">Open Stage Board →</button>
+          </div>
+          <div class="table-toolbar" style="flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <input id="rec-search" class="search-input" type="search" placeholder="Search by name, owner, or reference...">
+            <select id="rec-owner-filter" class="search-input" style="max-width:200px;padding:6px 10px" aria-label="Filter by owner">
+              <option value="">All Owners</option>
+            </select>
+            <input id="rec-min-amt" class="search-input" type="number" min="0" placeholder="Min $" style="max-width:100px">
+            <div id="stage-pills" class="filter-pills"></div>
           </div>
           <div class="table-wrap">
             <table>
@@ -214,50 +172,124 @@
         </div>
       </section>
 
-      <!-- VIEW 2: KANBAN -->
+      <!-- VIEW 2: STAGE BOARD (KANBAN) -->
       <section id="view-kanban" class="ws-view" hidden>
         <div id="kanban-grid" class="kanban-grid"></div>
       </section>
 
-      <!-- VIEW 3: RECORDS -->
-      <section id="view-records" class="ws-view" hidden>
-        <div class="card">
-          <div class="table-toolbar">
-            <input id="rec-search" class="search-input" type="search" placeholder="Search records...">
-            <div id="stage-pills" class="filter-pills"></div>
+      <!-- VIEW 3: REPORTS & CHARTS (CLEAN SEPARATE ANALYTICS VIEW) -->
+      <section id="view-reports" class="ws-view" hidden>
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="chart1-title">Volume by Stage</h2>
+                <p id="chart1-sub" class="card-sub">Click any bar to filter by stage.</p>
+              </div>
+              <button type="button" id="btn-clear-stage-filter" class="btn btn-ghost btn-sm" hidden>Clear filter</button>
+            </div>
+            <div id="chart-bar-box" class="chart-box"></div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead id="rec-thead"></thead>
-              <tbody id="rec-tbody"></tbody>
-            </table>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="chart2-title">Stage Breakdown</h2>
+                <p id="chart2-sub" class="card-sub">Updates live as items move or are added.</p>
+              </div>
+            </div>
+            <div id="chart-donut-box" class="chart-box"></div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 4: AUDIT & ARCHITECTURE -->
+      <!-- VIEW 4: TECHNICAL & AUDIT -->
       <section id="view-audit" class="ws-view" hidden>
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <label for="rbac-role-select" style="font-size:12.5px;font-weight:700">Simulate User Role (RBAC):</label>
+              <select id="rbac-role-select" aria-label="Simulate RBAC role" style="font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--ink,#0f172a);">
+                <option value="admin">Admin (Full Access)</option>
+                <option value="operator">Operator (No Delete)</option>
+                <option value="auditor">Auditor (Read-Only)</option>
+              </select>
+            </div>
+            <div id="kpi-alert-bar" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 12px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--surface-2,#f8fafc);font-size:12px;">
+              <span id="kpi-alert-text">SLA Queue Monitor: All active items within threshold.</span>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
+                <span>Alert &gt;=</span>
+                <input id="kpi-threshold-input" type="number" min="1" max="50" value="4" style="width:52px;padding:2px 6px;border-radius:6px;border:1px solid var(--border,#cbd5e1);font-size:12px;">
+              </label>
+            </div>
+          </div>
+        </div>
         <div class="audit-grid">
           <div class="card">
-            <div class="card-head">
+            <div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <div>
                 <h2 id="audit-title">Session SHA-256 Activity Log</h2>
                 <p id="audit-sub" class="card-sub">Sandbox events are chained during this session; production audit runs server-side.</p>
               </div>
+              <button type="button" id="btn-verify-sha" class="btn btn-secondary" style="font-size:12px">Verify SHA-256 Chain ✓</button>
             </div>
+            <div id="sha-verify-banner" style="display:none;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.12);border:1px solid #10B981;font-size:12.5px;font-weight:600;color:#047857"></div>
             <div id="audit-list" class="audit-list"></div>
           </div>
           <div class="card">
             <div class="card-head">
               <div>
-                <h2 id="arch-title">Self-Hosted Production Architecture</h2>
-                <p id="arch-sub" class="card-sub">What you own upon delivery—zero vendor lock-in.</p>
+                <h2 id="arch-title">SQL Schema, RBAC Matrix &amp; SLA Inspector</h2>
+                <p id="arch-sub" class="card-sub">Live self-hosted schema, composite indexes, role permissions, and response SLAs.</p>
               </div>
+            </div>
+            <pre id="sql-ddl-box" class="mono" style="font-size:11.5px;padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.06);overflow-x:auto;margin:0 0 12px;white-space:pre-wrap"></pre>
+            <div style="overflow-x:auto;margin-bottom:12px">
+              <table style="font-size:12px;width:100%">
+                <thead><tr><th>Role (RBAC)</th><th>Read</th><th>Create/Edit</th><th>Export/Backup</th><th>Admin/Delete</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">admin</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                  <tr><td class="mono">ops_manager</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+                  <tr><td class="mono">auditor_readonly</td><td>✓</td><td>—</td><td>✓ (Audit)</td><td>—</td></tr>
+                  <tr><td class="mono">client_portal</td><td>Own</td><td>Comment</td><td>PDF</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);margin-bottom:12px">
+              <strong>Optional Annual SLA ($290/yr) Response Matrix:</strong> P1 Critical &le; 4h · P2 High &le; 12h · P3 Standard &le; 24h · Included: 90-Day Corrective Warranty + Full Source Code.
+            </div>
+            <div style="font-size:12px;padding:12px;border-radius:10px;border:1px solid #10B981;background:rgba(16,185,129,0.06);margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                <strong id="dr-title">Verified Backup &amp; Disaster Recovery (DR)</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" id="btn-dr-backup" class="btn btn-secondary" style="font-size:11.5px;padding:5px 10px">Download Backup + SHA-256</button>
+                  <button type="button" id="btn-dr-restore" class="btn btn-secondary" style="font-size:11.5px;padding:5px 10px">Run Restore Drill ✓</button>
+                </div>
+              </div>
+              <div id="dr-status" class="mono" style="font-size:11.5px;color:#065F46">Production API: POST /api/admin/backup &amp; GET /api/admin/backup/verify (SQLite WAL hot backup + backup_restore_dr.py)</div>
             </div>
             <div id="arch-list" class="arch-list"></div>
           </div>
         </div>
       </section>
+
+      <!-- MODAL: 30-SECOND QUICK USABILITY GUIDE -->
+      <div id="modal-help" class="backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+        <div class="modal" style="max-width:520px">
+          <div class="modal-head">
+            <h3 id="modal-help-title">Quick 30-Second Guide &amp; Keyboard Shortcuts</h3>
+            <button type="button" id="btn-close-help" class="btn btn-secondary" style="padding:4px 10px">✕</button>
+          </div>
+          <div style="padding:16px 20px;font-size:13.5px;line-height:1.55">
+            <ol style="margin:0 0 14px;padding-left:18px">
+              <li><strong>Create:</strong> Press <kbd>N</kbd> or click <em>New Record</em> to add a real entry with automatic validation.</li>
+              <li><strong>Edit Inline (Twenty CRM style):</strong> Double-click any amount in the table, or click any Stage badge to advance it in 1 click.</li>
+              <li><strong>Multi-Filter:</strong> Go to <em>Records</em> to filter by text + Owner/Asset + Min Amount + Stage simultaneously.</li>
+              <li><strong>Audit &amp; Backup:</strong> Click <em>Backup Snapshot</em> (JSON + SQL DDL) or open <em>Audit &amp; Specs</em> to verify the SHA-256 chain.</li>
+            </ol>
+            <div style="font-size:12px;color:var(--muted)">Shortcuts: <kbd>Ctrl+K</kbd> Command Palette · <kbd>N</kbd> New · <kbd>E</kbd> Export CSV · <kbd>?</kbd> Help · <kbd>Esc</kbd> Close</div>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -333,8 +365,17 @@
   <div id="modal-roi" class="backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-roi-title">
     <div class="modal modal-lg">
       <div class="modal-head">
-        <h3 id="modal-roi-title">One-Time Ownership vs. 36-Month SaaS Cost</h3>
-        <button type="button" class="icon-btn" data-close-modal="modal-roi" aria-label="Close">✕</button>
+        <h3 id="modal-roi-title">Pricing &amp; 3-Year Savings Calculator</h3>
+        <div style="display:flex;align-items:center;gap:8px">
+          <label class="sr-only" for="region-select">Pricing region</label>
+          <select id="region-select" class="tb-select" aria-label="Pricing region" style="height:32px;font-size:12px">
+            <option value="USA">USA · USD</option>
+            <option value="EUR">EUR · EUR</option>
+            <option value="LATAM">LATAM · USD</option>
+            <option value="AR">AR · USD/ARS</option>
+          </select>
+          <button type="button" class="icon-btn" data-close-modal="modal-roi" aria-label="Close">✕</button>
+        </div>
       </div>
       <div class="roi-grid">
         <div class="field">
@@ -357,7 +398,7 @@
           <a id="roi-cta-prop" class="btn btn-primary" href="#">Request Formal Proposal</a>
           <a id="roi-cta-sample" class="btn btn-secondary" href="#">Request 3 Tailored Sample Records</a>
         </div>
-        <button type="button" id="roi-cta-copy" class="btn btn-ghost">Copy Email (hello.kretasoftware@gmail.com)</button>
+        <button type="button" id="roi-cta-copy" class="btn btn-ghost">Copy Email (hello@kretasoftware.com)</button>
       </div>
     </div>
   </div>
@@ -370,7 +411,7 @@
         <button type="button" class="icon-btn" data-close-modal="modal-proposal" aria-label="Close">✕</button>
       </div>
       <p style="font-size:0.84rem;color:var(--muted);margin:0 0 12px">
-        Receive a written one-time license proposal &amp; 14-day pilot setup via <strong class="mono">hello.kretasoftware@gmail.com</strong>.
+        Receive a written one-time license proposal &amp; 14-day pilot setup via <strong class="mono">hello@kretasoftware.com</strong>.
       </p>
       <div class="form-grid">
         <div class="field"><label for="dp-name">Your Name</label><input id="dp-name" type="text" placeholder="e.g. Jordan Miller"></div>
@@ -418,6 +459,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="demo.js"></script>
+  <script src="demo.js?v=15"></script>
 </body>
 </html>

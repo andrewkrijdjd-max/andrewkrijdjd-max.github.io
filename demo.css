@@ -409,8 +409,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .ws-main { padding: 10px 10px 28px; }
   .ws-header { gap: 8px; margin-bottom: 10px; }
   .ws-header h1 { font-size: 1.15rem; margin-bottom: 2px; }
-  #ws-subtitle { display: none; }
-  .ws-actions { width: 100%; display: flex; flex-wrap: wrap; overflow-x: visible; gap: 6px; padding-bottom: 2px; }
+  #ws-subtitle { display: block; font-size: 0.78rem; margin-top: 2px; }
+  .ws-actions { width: 100%; display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; padding-bottom: 2px; }
   .ws-actions .btn { flex: 0 0 auto; height: 34px; font-size: 0.76rem; padding: 0 10px; white-space: nowrap; }
   .kanban-grid, .tier-cards, .roi-grid, .form-grid { grid-template-columns: 1fr; }
   .search-input { max-width: 100%; width: 100%; }
@@ -488,3 +488,108 @@ html[data-embed="1"] .ws-main { padding: 18px 20px; }
 .kb-col { min-height: 220px !important; }
 .kb-card { display: flex; flex-direction: column; min-height: 142px; }
 .kb-foot, .kb-actions { margin-top: auto; padding-top: 8px; }
+
+/* v13 Clean Tools Popover Menu (Steve Jobs subtraction: 7 buttons -> 2) */
+.tools-wrap { position: relative; display: inline-flex; }
+.tools-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 80;
+  min-width: 230px; padding: 6px; border-radius: var(--radius-md, 12px);
+  background: var(--surface, #ffffff); border: 1px solid var(--border-strong, #cbd5e1);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.tools-menu[hidden] { display: none !important; }
+.tools-item {
+  width: 100%; text-align: left; padding: 8px 11px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink, #0f172a); font-family: inherit;
+  font-size: 0.84rem; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+.tools-item:hover, .tools-item:focus-visible {
+  background: var(--primary-soft, #eff6ff); color: var(--primary, #1d4ed8); outline: none;
+}
+.tools-divider { height: 1px; background: var(--border, #e2e8f0); margin: 4px 6px; }
+[data-theme="dark"] .tools-menu {
+  background: #0f172a; border-color: #334155; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .tools-item { color: #e2e8f0; }
+[data-theme="dark"] .tools-item:hover { background: rgba(99, 102, 241, 0.18); color: #fff; }
+[data-theme="dark"] .tools-divider { background: #334155; }
+
+/* v14 Guided 3-Step Strip + 3-Column KPI Grid */
+.guide-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; margin-bottom: 14px; border-radius: 12px;
+  background: var(--primary-soft, #ECFDF5); border: 1px solid var(--border-strong, #cbd5e1);
+}
+.guide-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guide-pill {
+  padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: var(--primary, #059669); color: #FFFFFF;
+}
+.guide-desc { font-size: 13.5px; font-weight: 600; color: var(--ink, #0f172a); }
+.guide-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-step-btn {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong, #cbd5e1);
+  background: var(--surface, #ffffff); color: var(--ink, #0f172a);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.guide-step-btn:hover { border-color: var(--primary, #059669); color: var(--primary, #059669); }
+.kpi-grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+@media (max-width: 720px) { .kpi-grid-3 { grid-template-columns: 1fr !important; } }
+[data-theme="dark"] .guide-strip { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+[data-theme="dark"] .guide-step-btn { background: #1e293b; color: #f8fafc; border-color: #475569; }
+
+
+/* === Kreta v15 Linear/Stripe Aesthetic Polish (2026-12-09) === */
+:root {
+  --k-surface-glass: rgba(255, 255, 255, 0.88);
+  --k-ring: 0 0 0 3px rgba(13, 110, 110, 0.14);
+}
+.ws-topbar {
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+.ws-sidebar {
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+}
+.ws-brand-card {
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kpi-card, .panel, .card, .kanban-col {
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.05) !important;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.09) !important;
+}
+.nav-item {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+.nav-item[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px rgba(13, 110, 110, 0.18);
+}
+.btn-primary {
+  box-shadow: 0 2px 8px rgba(13, 110, 110, 0.24);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(13, 110, 110, 0.30);
+}
+table th {
+  font-size: 11px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+}
+table td {
+  font-variant-numeric: tabular-nums;
+}

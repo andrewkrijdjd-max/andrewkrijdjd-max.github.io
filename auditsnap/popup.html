@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kreta AuditSnap v2 — 1-Click SEO, WCAG 2.1 & Schema Auditor</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body { min-width: 400px; }
+    .gauge-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .gauge-svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+    .gauge-bg { fill: none; stroke: var(--bg-subtle); stroke-width: 8; }
+    .gauge-fg { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .55s cubic-bezier(.22,1,.36,1); }
+    .gauge-wrap { position: relative; width: 84px; height: 84px; display: grid; place-items: center; }
+    .gauge-num { position: absolute; font-size: 20px; font-weight: 800; }
+    .html-paste { width: 100%; min-height: 76px; padding: 10px; border: 1px solid var(--border-strong); border-radius: 9px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; resize: vertical; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <span>Kreta AuditSnap</span>
+        <span class="brand-sub">CHROME MV3 · v2.0</span>
+      </div>
+      <div class="topbar-right">
+        <span class="pill safe">100% Local · Permisos mínimos</span>
+        <span class="pill" id="planBadge">Gratis (Auditoría + Fixes)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:980px;">
+    <section class="hero-panel">
+      <div>
+        <span class="hero-eyebrow">Extensión Chrome B2B para Agencias y Freelancers SEO</span>
+        <h1>Auditá SEO, WCAG 2.1 y Schema en 1 clic con código listo para copiar.</h1>
+        <p>Detecta errores técnicos en &lt;500ms, entrega el snippet HTML/JSON-LD exacto para corregir cada problema y genera un <strong>Reporte Marca Blanca</strong> con el nombre y color de tu agencia listo para enviar a tu cliente.</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn primary" id="btnRunAudit">Auditar sitio con errores</button>
+        <button class="btn" id="btnRunClean">Probar sitio 100/100</button>
+        <button class="btn dark" id="btnExportHtml" disabled>Reporte Marca Blanca</button>
+        <button class="btn" id="btnPrintPdf" disabled>Imprimir PDF</button>
+        <button class="btn" id="btnExportCsv" disabled>CSV</button>
+      </div>
+    </section>
+
+    <section class="grid-2-eq no-print">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:13.5px;">Personalizá tu Reporte Marca Blanca (Pro Agencia)</strong>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="agencyInput" class="text-input" value="Kreta Digital Studio" placeholder="Nombre de tu agencia" style="flex:1;" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);">
+            Color:
+            <input type="color" id="brandColor" value="#0d6e6e" style="width:34px;height:30px;border:0;background:none;cursor:pointer;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:13.5px;">¿Querés auditar un HTML real ahora mismo? Pegalo acá:</strong>
+        <textarea id="htmlPaste" class="html-paste" placeholder="<html><head><title>Mi Cliente</title></head><body><h1>Hola</h1><img src='x.jpg'></body></html>"></textarea>
+        <div><button class="btn primary sm" id="btnAuditHtml">Auditar HTML pegado</button></div>
+      </div>
+    </section>
+
+    <section class="grid-4">
+      <div class="card gauge-card">
+        <div class="kpi-label">Score Global</div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 84 84"><circle class="gauge-bg" cx="42" cy="42" r="35"/><circle class="gauge-fg" id="gOverall" cx="42" cy="42" r="35" stroke="#0d6e6e" stroke-dasharray="220" stroke-dashoffset="220"/></svg>
+          <span class="gauge-num mono" id="scOverall">—</span>
+        </div>
+        <div class="kpi-sub mono" id="auditUrl" style="font-size:11px;word-break:break-all;">Listo para auditar</div>
+      </div>
+      <div class="card gauge-card">
+        <div class="kpi-label">SEO On-Page</div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 84 84"><circle class="gauge-bg" cx="42" cy="42" r="35"/><circle class="gauge-fg" id="gSeo" cx="42" cy="42" r="35" stroke="#0d6e6e" stroke-dasharray="220" stroke-dashoffset="220"/></svg>
+          <span class="gauge-num mono" id="scSeo">—</span>
+        </div>
+        <div class="kpi-sub">Title · Meta · H1 · Canonical</div>
+      </div>
+      <div class="card gauge-card">
+        <div class="kpi-label">WCAG 2.1</div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 84 84"><circle class="gauge-bg" cx="42" cy="42" r="35"/><circle class="gauge-fg" id="gWcag" cx="42" cy="42" r="35" stroke="#0d6e6e" stroke-dasharray="220" stroke-dashoffset="220"/></svg>
+          <span class="gauge-num mono" id="scWcag">—</span>
+        </div>
+        <div class="kpi-sub">Alt · Labels · Landmarks</div>
+      </div>
+      <div class="card gauge-card">
+        <div class="kpi-label">Schema JSON-LD</div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 84 84"><circle class="gauge-bg" cx="42" cy="42" r="35"/><circle class="gauge-fg" id="gSchema" cx="42" cy="42" r="35" stroke="#0d6e6e" stroke-dasharray="220" stroke-dashoffset="220"/></svg>
+          <span class="gauge-num mono" id="scSchema">—</span>
+        </div>
+        <div class="kpi-sub" id="scSchemasList">0 detectados</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr">
+        <h2>Checklist Priorizado con Código Fix Copiable</h2>
+        <span class="pill mono" id="issueCount">0 hallazgos</span>
+      </div>
+      <div class="toolbar no-print">
+        <div class="filter-pills" id="catFilters">
+          <button class="fpill active" data-cat="ALL">Todos</button>
+          <button class="fpill" data-cat="SEO">SEO</button>
+          <button class="fpill" data-cat="WCAG">WCAG 2.1</button>
+          <button class="fpill" data-cat="SCHEMA">Schema</button>
+        </div>
+      </div>
+      <div class="stack" id="issuesList">
+        <div class="empty-state">Hacé clic en <strong>Auditar sitio con errores</strong> o pegá el HTML de cualquier cliente arriba.</div>
+      </div>
+    </section>
+
+    <section class="pricing-section no-print">
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <strong>Gratis (Chrome Web Store)</strong>
+          <div class="plan-price mono">$0 <span>/ mes</span></div>
+          <ul>
+            <li>Auditoría ilimitada en pantalla (SEO + WCAG + Schema)</li>
+            <li>Snippets de código fix copiables en 1 clic</li>
+            <li>100% local sin tracking ni cuenta</li>
+          </ul>
+        </div>
+        <div class="plan-card featured">
+          <span class="plan-badge">Para Agencias</span>
+          <strong>Pro Agencia Mensual</strong>
+          <div class="plan-price mono">$16.500 <span>ARS / mes</span></div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">Global: USD 9.99/mo (Lemon Squeezy)</div>
+          <ul>
+            <li>Reportes Marca Blanca con tu logo y color</li>
+            <li>Exportación PDF imprimible y CSV completo</li>
+            <li>Uso ilimitado para todos tus clientes</li>
+          </ul>
+          <a class="btn primary" href="mailto:hello@kretasoftware.com?subject=Suscripcion%20AuditSnap%20Pro">Activar Pro Agencia</a>
+        </div>
+        <div class="plan-card">
+          <strong>Pro Anual (Ahorrá 25%)</strong>
+          <div class="plan-price mono">$148.500 <span>ARS / año</span></div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">Global: USD 89.90/yr (3 meses gratis)</div>
+          <ul>
+            <li>Todo lo de Pro Agencia sin límites</li>
+            <li>Actualizaciones de reglas WCAG 2.2 y AI-SEO</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <a class="btn dark" href="mailto:hello@kretasoftware.com?subject=Suscripcion%20AuditSnap%20Anual">Elegir Plan Anual</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <strong>Activar clave Pro</strong>
+        <div class="license-bar">
+          <input type="text" id="licenseInput" class="text-input mono" placeholder="KRETA-AS-PRO-2712-XXXXXX" />
+          <button class="btn primary" id="btnActivate">Activar Pro</button>
+          <span id="licenseMsg" style="font-size:13px;font-weight:600;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

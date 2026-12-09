@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All 20 Sovereign B2B Systems — Kreta Software</title>
-  <meta name="description" content="Explore all 20 turnkey self-hosted operational systems. Unlimited users, full source code, $0/month SaaS rent, deployed in 48 hours.">
+  <title>All 24 Products — Kreta Software</title>
+  <meta name="description" content="Explore all 24 ready-to-use business systems and instant local tools with live demos. Unlimited users from $9.99/mo ($16.500 ARS).">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v8.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kreta-v14.css">
 </head>
 <body>
   <header class="k-header">
@@ -18,16 +18,16 @@
         <img src="assets/kreta_logo.png" alt="Kreta Software">
         <span>Kreta Software</span>
       </a>
-      <nav class="k-tabs" aria-label="Main pages">
-        <a class="k-tab" href="index.html">Overview</a>
-        <a class="k-tab active" href="catalog.html">20 Systems</a>
-        <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
-        <a class="k-tab" href="pricing.html">Pricing &amp; ROI</a>
-        <a class="k-tab" href="architecture.html">Architecture</a>
-        <a class="k-tab hot" href="paychase.html">PayChase $39</a>
+      <nav class="k-tabs" aria-label="Main navigation">
+        <a class="k-tab" href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a class="k-tab active" href="catalog.html" data-en="24 Products" data-es="24 Productos">24 Products</a>
+        <a class="k-tab" href="demo.html?p=medflow" data-en="Live Demos" data-es="Demos Vivas">Live Demos</a>
+        <a class="k-tab" href="pricing.html" data-en="Pricing" data-es="Precios">Pricing</a>
+        <a class="k-tab" href="architecture.html" data-en="Security" data-es="Seguridad">Security</a>
       </nav>
       <div class="k-nav-right">
-        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html">7-Day Pilot →</a>
+        <button type="button" class="lang-toggle" id="btn-lang">ES</button>
+        <a class="btn btn-emerald btn-sm" href="pilot-agreement.html" data-en="14-Day Free Trial →" data-es="14 Días Gratis →">14-Day Free Trial →</a>
       </div>
     </div>
   </header>
@@ -36,21 +36,22 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>All 20 Sovereign <em>B2B Systems</em></h2>
-          <p>Every platform ships with unlimited users, full source code, SQLite WAL + PostgreSQL 16 Docker deployment, RBAC roles, and SHA-256 immutable audit logs.</p>
+          <h1 class="page-h1" data-en="All 24 Kreta Software Products" data-es="Los 24 Productos de Kreta Software">All 24 Kreta Software Products</h1>
+          <p class="page-sub" data-en="Every single system and instant local tool in one unified catalog. Zero per-user fees, 14-day free setup with 5 real records, and transparent flat monthly or annual (-25%) pricing." data-es="Los 24 sistemas y herramientas locales unificados en un solo catálogo. Usuarios ilimitados, 14 días gratis con 5 datos reales y precio mensual plano o anual (-25%).">Every single system and instant local tool in one unified catalog. Zero per-user fees, 14-day free setup with 5 real records, and transparent flat monthly or annual (-25%) pricing.</p>
         </div>
       </div>
 
       <div class="filter-bar">
         <div class="filter-pills">
-          <button type="button" class="f-pill active" data-cat="all">All 20</button>
-          <button type="button" class="f-pill" data-cat="health">Healthcare &amp; Labs</button>
-          <button type="button" class="f-pill" data-cat="legal">Legal &amp; Compliance</button>
-          <button type="button" class="f-pill" data-cat="field">Construction &amp; Field</button>
-          <button type="button" class="f-pill" data-cat="assets">Property, Fleet &amp; Trade</button>
-          <button type="button" class="f-pill" data-cat="ops">Business, Agency &amp; Edu</button>
+          <button type="button" class="f-pill active" data-cat="all" data-en="All 24" data-es="Los 24">All 24</button>
+          <button type="button" class="f-pill" data-cat="instant" data-en="Instant Tools (4)" data-es="Herramientas Rápidas (4)">Instant Tools (4)</button>
+          <button type="button" class="f-pill" data-cat="health" data-en="Clinics &amp; Labs" data-es="Clínicas y Labs">Clinics &amp; Labs</button>
+          <button type="button" class="f-pill" data-cat="legal" data-en="Legal &amp; Compliance" data-es="Legal y Auditoría">Legal &amp; Compliance</button>
+          <button type="button" class="f-pill" data-cat="field" data-en="Construction &amp; Field" data-es="Obras y Servicios">Construction &amp; Field</button>
+          <button type="button" class="f-pill" data-cat="assets" data-en="Property, Fleet &amp; Trade" data-es="Propiedades y Flota">Property, Fleet &amp; Trade</button>
+          <button type="button" class="f-pill" data-cat="ops" data-en="Agencies, Sales &amp; Edu" data-es="Agencias, Ventas y Edu">Agencies, Sales &amp; Edu</button>
         </div>
-        <input id="cat-search" class="search-in" type="search" placeholder="Search vertical (clinic, legal, fleet, lab...)">
+        <input id="cat-search" class="search-in" type="search" data-ph-en="Search all 24 products (ARCA, PDF, SEO, clinic, legal, fleet...)" data-ph-es="Buscar entre los 24 productos (ARCA, PDF, SEO, clínica, obra...)" placeholder="Search all 24 products (ARCA, PDF, SEO, clinic, legal, fleet...)">
       </div>
 
       <div class="grid-3" id="catalog-grid"></div>
@@ -59,58 +60,117 @@
 
   <footer class="k-footer">
     <div class="container k-footer-inner">
-      <span>© 2026 Kreta Software · <a href="mailto:hello.kretasoftware@gmail.com">hello.kretasoftware@gmail.com</a></span>
+      <span>© 2026 Kreta Software · <a href="mailto:hello@kretasoftware.com">hello@kretasoftware.com</a></span>
       <div class="k-footer-links">
-        <a href="index.html">Overview</a>
-        <a href="pricing.html">Pricing &amp; ROI</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="paychase.html">PayChase $39</a>
+        <a href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a href="catalog.html" data-en="24 Products" data-es="24 Productos">24 Products</a>
+        <a href="pricing.html" data-en="Pricing" data-es="Precios">Pricing</a>
+        <a href="architecture.html" data-en="Security" data-es="Seguridad">Security</a>
       </div>
     </div>
   </footer>
 
+  <script src="kreta-i18n.js"></script>
   <script>
     const SYSTEMS = [
-      {slug:'medflow',name:'MedFlow Clinical OS',cat:'health',tag:'Healthcare',color:'#059669',soft:'#ECFDF5',hook:'Zero double-booked chairs · Unlimited doctors',desc:'Private clinic scheduling with overlap hard-blocks, patient histories, and billing under full clinic ownership.'},
-      {slug:'lablims',name:'LabLIMS Quality Vault',cat:'health',tag:'Laboratory',color:'#7C3AED',soft:'#F5F3FF',hook:'Hard-blocks out-of-spec COA releases',desc:'Sample chain-of-custody, QA runs, and tamper-evident SHA-256 certificates hosted on your own lab iron.'},
-      {slug:'lottrace',name:'LotTrace Batch Control',cat:'health',tag:'Manufacturing',color:'#0F766E',soft:'#F0FDFA',hook:'1-click recall traceability across every lot',desc:'End-to-end batch genealogy, ingredient stock guardrails, and food/pharma quality audit trails.'},
-      {slug:'caseledger',name:'CaseLedger Legal Core',cat:'legal',tag:'Legal',color:'#4F46E5',soft:'#EEF2FF',hook:'Hard-blocks IOLTA trust overdrafts',desc:'Law firm matter pipelines, statutory deadlines, and billable WIP without storing privileged files on third-party clouds.'},
-      {slug:'compliancevault',name:'ComplianceVault ISO/GDPR',cat:'legal',tag:'Compliance',color:'#1E3A8A',soft:'#EFF6FF',hook:'Audit-ready PDF evidence packs in 1 click',desc:'Centralized ISO 27001, GDPR, and SOC2 control register with cryptographic evidence verification.'},
-      {slug:'ecometrics_suite',name:'EcoMetrics Carbon Engine',cat:'legal',tag:'ESG & Carbon',color:'#16A34A',soft:'#F0FDF4',hook:'Auditable Scope 1–3 emissions & certificates',desc:'Replace brittle ESG spreadsheets with traceable emission factors and SHA-256 verified client reports.'},
-      {slug:'buildcost',name:'BuildCost Contractor ERP',cat:'field',tag:'Construction',color:'#D97706',soft:'#FFFBEB',hook:'Stops margin bleed before concrete pours',desc:'Real-time estimate-to-actual job costing, change orders, and hard margin-floor alerts without Procore lock-in.'},
-      {slug:'fieldops',name:'FieldOps Dispatch Command',cat:'field',tag:'Field Service',color:'#2563EB',soft:'#EFF6FF',hook:'Unlimited trucks & techs · $0/tech/mo',desc:'HVAC, plumbing, and electrical dispatch board with offline mobile PWA and zero per-technician SaaS tax.'},
-      {slug:'fixflow',name:'FixFlow Service Center',cat:'field',tag:'Repair & RMA',color:'#0891B2',soft:'#ECFEFF',hook:'Zero lost work orders or untracked parts',desc:'Workshop diagnostics, RMA ticket queues, technician sign-off, and parts stock hard-blocks.'},
-      {slug:'agrofield',name:'AgroField Farm Ops',cat:'field',tag:'Agriculture',color:'#15803D',soft:'#F0FDF4',hook:'Field-to-harvest margin & input control',desc:'Plot management, crop cycles, agro-input inventory, and harvest yield analytics on your own hardware.'},
-      {slug:'propledger',name:'PropLedger Portfolio Engine',cat:'assets',tag:'Real Estate',color:'#0D9488',soft:'#F0FDFA',hook:'Scale to 2,000+ doors at $0 per door',desc:'Lease renewals, tenant rent ledgers, and maintenance workflows without per-unit monthly surcharges.'},
-      {slug:'fleetguard',name:'FleetGuard Logistics Core',cat:'assets',tag:'Fleet & Trucking',color:'#EA580C',soft:'#FFF7ED',hook:'Monotonic odometer & preventive PM alerts',desc:'Vehicle maintenance schedules, driver assignments, fuel/cost tracking, and DOT compliance logs.'},
-      {slug:'rentvault',name:'RentVault Asset Rental',cat:'assets',tag:'Equipment Rental',color:'#B45309',soft:'#FFFBEB',hook:'Zero double-booked serialized kits',desc:'Equipment & AV rental calendars with QR/barcode tracking, security deposits, and return QC checklists.'},
-      {slug:'tradeflow',name:'TradeFlow Customs & Freight',cat:'assets',tag:'Import / Export',color:'#0284C7',soft:'#F0F9FF',hook:'Exact landed cost per container & shipment',desc:'Customs clearance milestones, freight forwarder coordination, and landed cost calculation.'},
-      {slug:'quoteflow',name:'QuoteFlow B2B CPQ',cat:'ops',tag:'Sales & Quoting',color:'#059669',soft:'#ECFDF5',hook:'Close deals faster with margin-safe quotes',desc:'Instant branded B2B proposals, approval guardrails, and clean handoff into billing without per-rep fees.'},
-      {slug:'clientpulse',name:'ClientPulse Agency Portal',cat:'ops',tag:'Agencies',color:'#DB2777',soft:'#FDF2F8',hook:'Stop retainer scope creep & email chaos',desc:'White-label client portal with deliverable approvals, retainer hour caps, and milestone tracking.'},
-      {slug:'shiftroster',name:'ShiftRoster Workforce Ops',cat:'ops',tag:'Scheduling',color:'#6366F1',soft:'#EEF2FF',hook:'Zero double-booked shifts or payroll errors',desc:'Staff scheduling, overtime alerts, verified timesheets, and 1-click payroll CSV export.'},
-      {slug:'subguard',name:'SubGuard Vendor Radar',cat:'ops',tag:'IT & Procurement',color:'#E11D48',soft:'#FFF1F2',hook:'Kill zombie SaaS before auto-renewal hits',desc:'Centralized software license register, renewal countdown alerts, and vendor contract governance.'},
-      {slug:'educampus',name:'EduCampus Academy OS',cat:'ops',tag:'Education',color:'#4F46E5',soft:'#EEF2FF',hook:'Cohorts, tuition & verifiable certificates',desc:'Student enrollment, attendance ledgers, tuition billing, and tamper-evident PDF completion certificates.'},
-      {slug:'voluntarios_db',name:'VoluntariosDB Nonprofit Core',cat:'ops',tag:'Nonprofits',color:'#9333EA',soft:'#FAF5FF',hook:'Audit-ready volunteer hours for grant reporting',desc:'Volunteer shift scheduling, verified participation hours, donor records, and downloadable certificates.'}
+      {slug:'arca_concilia',cat:'instant',color:'#0D6E6E',soft:'#E6F4F1',directUrl:'arca-concilia/index.html',
+        en:{name:'ARCA-Concilia',tag:'Argentina · Tax & MP',desc:'Reconcile ARCA invoices vs Mercado Pago commissions & SIRCUPA/IIBB withholdings in 30s. 3-sheet accountant Excel export.',hook:'$9.99/mo ($16.500 ARS) · 100% local'},
+        es:{name:'ARCA-Concilia',tag:'Argentina · Fiscal y MP',desc:'Conciliá Mis Comprobantes (ARCA) vs Mercado Pago, comisiones y SIRCUPA/IIBB en 30 segundos. Exporta Excel de 3 hojas.',hook:'$16.500 ARS/mes ($9,99 USD) · 100% local'}},
+      {slug:'vaultparse',cat:'instant',color:'#1D4ED8',soft:'#EFF6FF',directUrl:'vaultparse/index.html',
+        en:{name:'VaultParse',tag:'Offline PDF → Excel',desc:'Convert PDF invoices & receipts into Excel, QuickBooks CSV, or JSON with 0 bytes uploaded to any cloud server.',hook:'$9.99/mo ($16.500 ARS) · Multi-currency'},
+        es:{name:'VaultParse',tag:'PDF → Excel 100% Offline',desc:'Pasá facturas y recibos PDF a Excel, QuickBooks CSV o JSON sin subir nada a la nube. Multi-moneda automática.',hook:'$16.500 ARS/mes ($9,99 USD) · 0 bytes a la nube'}},
+      {slug:'auditsnap',cat:'instant',color:'#B45309',soft:'#FEF9E7',directUrl:'auditsnap/popup.html',
+        en:{name:'AuditSnap',tag:'Chrome · SEO & WCAG',desc:'1-click technical SEO, WCAG 2.1 & JSON-LD Schema audit with copy-paste code fixes and white-label agency PDF reports.',hook:'$9.99/mo ($16.500 ARS) · White-label PDF'},
+        es:{name:'AuditSnap',tag:'Chrome · SEO y WCAG',desc:'Auditoría 1 clic de SEO técnico, WCAG 2.1 y Schema JSON-LD con código fix copiable y Reporte PDF Marca Blanca.',hook:'$16.500 ARS/mes ($9,99 USD) · PDF Marca Blanca'}},
+      {slug:'paychase',cat:'instant',color:'#059669',soft:'#ECFDF5',directUrl:'paychase.html',
+        en:{name:'PayChase',tag:'Invoice Recovery',desc:'Recover overdue client invoices automatically via WhatsApp & Email reminders with your own payment link and 0% commission.',hook:'$9.99/mo ($16.500 ARS) · Unlimited invoices'},
+        es:{name:'PayChase',tag:'Cobranza de Facturas',desc:'Recuperá facturas vencidas con recordatorios automáticos por WhatsApp y Email + tu link o alias de pago sin comisiones.',hook:'$16.500 ARS/mes ($9,99 USD) · Facturas ilimitadas'}},
+      {slug:'medflow',cat:'health',color:'#059669',soft:'#ECFDF5',
+        en:{name:'MedFlow',tag:'Clinics & Consultorios',desc:'Patient scheduling, clinical notes, and visit billing for multi-doctor clinics—prevents overlapping appointments automatically.',hook:'$29.99/mo ($49.500 ARS) · Unlimited doctors'},
+        es:{name:'MedFlow',tag:'Clínicas y Consultorios',desc:'Agenda de turnos sin superposiciones, historia clínica y facturación de consultas en tu propia PC o servidor.',hook:'$49.500 ARS/mes ($29,99 USD) · Médicos ilimitados'}},
+      {slug:'lablims',cat:'health',color:'#7C3AED',soft:'#F5F3FF',
+        en:{name:'LabLIMS',tag:'Laboratories',desc:'Track incoming lab samples, quality checks, and signed result certificates without messy spreadsheets.',hook:'$29.99/mo ($49.500 ARS) · Unlimited technicians'},
+        es:{name:'LabLIMS',tag:'Laboratorios',desc:'Control de muestras de laboratorio, resultados de análisis y certificados firmados sin perder trazabilidad.',hook:'$49.500 ARS/mes ($29,99 USD) · Técnicos ilimitados'}},
+      {slug:'lottrace',cat:'health',color:'#0F766E',soft:'#F0FDFA',
+        en:{name:'LotTrace',tag:'Food & Manufacturing',desc:'Track production batches, raw material stock, and expiration dates for fast recall readiness.',hook:'$19.99/mo ($32.990 ARS) · Unlimited plant users'},
+        es:{name:'LotTrace',tag:'Alimentos y Producción',desc:'Trazabilidad de lotes de producción, materias primas y vencimientos para auditorías y retiros rápidos.',hook:'$32.990 ARS/mes ($19,99 USD) · Operarios ilimitados'}},
+      {slug:'caseledger',cat:'legal',color:'#4F46E5',soft:'#EEF2FF',
+        en:{name:'CaseLedger',tag:'Law Firms',desc:'Manage legal cases, court deadlines, billable hours, and client retainer funds privately inside your firm.',hook:'$29.99/mo ($49.500 ARS) · Unlimited attorneys'},
+        es:{name:'CaseLedger',tag:'Estudios Jurídicos',desc:'Expedientes, plazos judiciales, horas facturables y fondos de clientes en tu propio servidor privado.',hook:'$49.500 ARS/mes ($29,99 USD) · Abogados ilimitados'}},
+      {slug:'compliancevault',cat:'legal',color:'#1E3A8A',soft:'#EFF6FF',
+        en:{name:'ComplianceVault',tag:'ISO & Audits',desc:'Organize ISO 27001 / GDPR controls, risk registers, and audit evidence ready to export in 1 click.',hook:'$29.99/mo ($49.500 ARS) · Unlimited auditors'},
+        es:{name:'ComplianceVault',tag:'ISO y Auditorías',desc:'Centralizá controles ISO/GDPR, matriz de riesgos y evidencias listas para entregar a auditores en 1 clic.',hook:'$49.500 ARS/mes ($29,99 USD) · Usuarios ilimitados'}},
+      {slug:'ecometrics_suite',cat:'legal',color:'#16A34A',soft:'#F0FDF4',
+        en:{name:'EcoMetrics',tag:'ESG & Carbon',desc:'Calculate Scope 1–3 emissions and generate clean sustainability reports without fragile Excel sheets.',hook:'$19.99/mo ($32.990 ARS) · Unlimited analysts'},
+        es:{name:'EcoMetrics',tag:'Huella de Carbono y ESG',desc:'Cálculo de emisiones Alcance 1–3 y reportes de sustentabilidad verificables sin depender de planillas rotas.',hook:'$32.990 ARS/mes ($19,99 USD) · Analistas ilimitados'}},
+      {slug:'buildcost',cat:'field',color:'#D97706',soft:'#FFFBEB',
+        en:{name:'BuildCost',tag:'Construction',desc:'Compare budgeted vs. real project costs, approve progress draws, and track subcontractors in real time.',hook:'$19.99/mo ($32.990 ARS) · Unlimited projects'},
+        es:{name:'BuildCost',tag:'Construcción y Obras',desc:'Presupuestos de obra vs. gasto real, certificaciones de avance y control de subcontratistas en tiempo real.',hook:'$32.990 ARS/mes ($19,99 USD) · Obras ilimitadas'}},
+      {slug:'fieldops',cat:'field',color:'#2563EB',soft:'#EFF2FF',
+        en:{name:'FieldOps',tag:'HVAC & Field Service',desc:'Dispatch technicians, track job status, and close work orders cleanly without paying per technician.',hook:'$19.99/mo ($32.990 ARS) · Unlimited technicians'},
+        es:{name:'FieldOps',tag:'Servicio Técnico y HVAC',desc:'Despacho de técnicos a domicilio, seguimiento de órdenes de trabajo y cierre sin pagar por técnico.',hook:'$32.990 ARS/mes ($19,99 USD) · Técnicos ilimitados'}},
+      {slug:'fixflow',cat:'field',color:'#0891B2',soft:'#ECFEFF',
+        en:{name:'FixFlow',tag:'Repair Workshops',desc:'Log repair tickets, send diagnostic quotes, track parts used, and manage 90-day warranties.',hook:'$19.99/mo ($32.990 ARS) · Unlimited benches'},
+        es:{name:'FixFlow',tag:'Talleres de Reparación',desc:'Ingreso de equipos, presupuestos de diagnóstico, repuestos utilizados y garantías en un solo panel.',hook:'$32.990 ARS/mes ($19,99 USD) · Técnicos ilimitados'}},
+      {slug:'agrofield',cat:'field',color:'#15803D',soft:'#F0FDF4',
+        en:{name:'AgroField',tag:'Agriculture',desc:'Manage farm plots, agro-input stock, field labor costs, and harvest waybills per season.',hook:'$19.99/mo ($32.990 ARS) · Unlimited fields'},
+        es:{name:'AgroField',tag:'Agro y Campos',desc:'Control de lotes por campaña, stock de insumos, labores de campo y cartas de porte con margen por hectárea.',hook:'$32.990 ARS/mes ($19,99 USD) · Lotes ilimitados'}},
+      {slug:'propledger',cat:'assets',color:'#0D9488',soft:'#F0FDFA',
+        en:{name:'PropLedger',tag:'Property Management',desc:'Track tenant leases, rent payments, renewals, and maintenance requests with $0 per-unit fees.',hook:'$19.99/mo ($32.990 ARS) · Unlimited properties'},
+        es:{name:'PropLedger',tag:'Inmobiliarias y Alquileres',desc:'Contratos de alquiler, cobros mensuales, renovaciones y reclamos sin cobrar por propiedad.',hook:'$32.990 ARS/mes ($19,99 USD) · Propiedades ilimitadas'}},
+      {slug:'fleetguard',cat:'assets',color:'#EA580C',soft:'#FFF7ED',
+        en:{name:'FleetGuard',tag:'Fleet & Logistics',desc:'Schedule preventive vehicle maintenance, track fuel spend, and get alerts before driver documents expire.',hook:'$19.99/mo ($32.990 ARS) · Unlimited vehicles'},
+        es:{name:'FleetGuard',tag:'Flotas y Transporte',desc:'Mantenimiento preventivo de vehículos, control de combustible y alertas de vencimientos de choferes/seguros.',hook:'$32.990 ARS/mes ($19,99 USD) · Vehículos ilimitados'}},
+      {slug:'rentvault',cat:'assets',color:'#B45309',soft:'#FFFBEB',
+        en:{name:'RentVault',tag:'Equipment Rental',desc:'Prevent double-booked equipment kits, track security deposits, and run quick return inspections.',hook:'$19.99/mo ($32.990 ARS) · Unlimited kits'},
+        es:{name:'RentVault',tag:'Alquiler de Equipos',desc:'Calendario de reservas sin solapamientos, control de depósitos de garantía e inspección al devolver equipos.',hook:'$32.990 ARS/mes ($19,99 USD) · Equipos ilimitados'}},
+      {slug:'tradeflow',cat:'assets',color:'#0284C7',soft:'#F0F9FF',
+        en:{name:'TradeFlow',tag:'Import / Export',desc:'Track containers, customs clearance steps, and exact landed cost per shipment.',hook:'$19.99/mo ($32.990 ARS) · Unlimited shipments'},
+        es:{name:'TradeFlow',tag:'Comercio Exterior',desc:'Seguimiento de embarques, trámites aduaneros y cálculo exacto de costo puesto en depósito por operación.',hook:'$32.990 ARS/mes ($19,99 USD) · Operaciones ilimitadas'}},
+      {slug:'quoteflow',cat:'ops',color:'#059669',soft:'#ECFDF5',
+        en:{name:'QuoteFlow',tag:'B2B Quoting',desc:'Create clean client quotes fast with automatic margin protection and approval tracking.',hook:'$19.99/mo ($32.990 ARS) · Unlimited reps'},
+        es:{name:'QuoteFlow',tag:'Presupuestos B2B',desc:'Armá cotizaciones comerciales rápidas con control automático de margen y seguimiento de aprobaciones.',hook:'$32.990 ARS/mes ($19,99 USD) · Vendedores ilimitados'}},
+      {slug:'clientpulse',cat:'ops',color:'#DB2777',soft:'#FDF2F8',
+        en:{name:'ClientPulse',tag:'Agencies',desc:'Track monthly client retainers, deliverable approvals, and team hours in one simple board.',hook:'$19.99/mo ($32.990 ARS) · Unlimited clients'},
+        es:{name:'ClientPulse',tag:'Agencias y Consultoras',desc:'Control de abonos mensuales, aprobación de entregables y horas por cliente sin perderte entre mails.',hook:'$32.990 ARS/mes ($19,99 USD) · Clientes ilimitados'}},
+      {slug:'shiftroster',cat:'ops',color:'#6366F1',soft:'#EEF2FF',
+        en:{name:'ShiftRoster',tag:'Staff Scheduling',desc:'Build staff shift schedules without double-bookings, track overtime, and export payroll CSVs.',hook:'$19.99/mo ($32.990 ARS) · Unlimited staff'},
+        es:{name:'ShiftRoster',tag:'Turnos de Personal',desc:'Armado de horarios sin superposiciones, alertas de horas extra y exportación lista para liquidación.',hook:'$32.990 ARS/mes ($19,99 USD) · Empleados ilimitados'}},
+      {slug:'subguard',cat:'ops',color:'#E11D48',soft:'#FFF1F2',
+        en:{name:'SubGuard',tag:'Software & Vendors',desc:'Track every company subscription and contract renewal so you never get surprised by auto-renewals.',hook:'$19.99/mo ($32.990 ARS) · Unlimited contracts'},
+        es:{name:'SubGuard',tag:'Contratos y Suscripciones',desc:'Registro centralizado de abonos y proveedores con alertas antes de cada renovación automática.',hook:'$32.990 ARS/mes ($19,99 USD) · Contratos ilimitados'}},
+      {slug:'educampus',cat:'ops',color:'#4F46E5',soft:'#EEF2FF',
+        en:{name:'EduCampus',tag:'Academies & Courses',desc:'Manage student enrollments, attendance, tuition payments, and verifiable completion certificates.',hook:'$19.99/mo ($32.990 ARS) · Unlimited students'},
+        es:{name:'EduCampus',tag:'Academias e Institutos',desc:'Inscripciones de alumnos, asistencias, cobro de cuotas y emisión de certificados verificables.',hook:'$32.990 ARS/mes ($19,99 USD) · Alumnos ilimitados'}},
+      {slug:'voluntarios_db',cat:'ops',color:'#9333EA',soft:'#FAF5FF',
+        en:{name:'VoluntariosDB',tag:'Nonprofits & NGOs',desc:'Coordinate volunteer shifts, log verified hours for grants, and issue participation certificates.',hook:'$19.99/mo ($32.990 ARS) · Unlimited volunteers'},
+        es:{name:'VoluntariosDB',tag:'ONGs y Voluntariado',desc:'Coordinación de turnos de voluntarios, registro de horas verificadas para subsidios y certificados.',hook:'$32.990 ARS/mes ($19,99 USD) · Voluntarios ilimitados'}}
     ];
     let curCat = 'all', curQ = '';
     function renderGrid() {
+      const lang = (window.KretaLang && window.KretaLang.get()) || 'en';
+      const isEs = lang === 'es';
       const grid = document.getElementById('catalog-grid');
-      const items = SYSTEMS.filter(s =>
-        (curCat === 'all' || s.cat === curCat) &&
-        (!curQ || (s.name + ' ' + s.tag + ' ' + s.desc + ' ' + s.hook).toLowerCase().includes(curQ))
-      );
-      grid.innerHTML = items.map(s =>
-        '<article class="v-card" style="--card-accent:' + s.color + '">' +
-          '<span class="badge" style="background:' + s.soft + ';color:' + s.color + '">' + s.tag + '</span>' +
-          '<h3>' + s.name + '</h3>' +
-          '<p>' + s.desc + '</p>' +
-          '<div class="v-hook">' + s.hook + '</div>' +
+      const items = SYSTEMS.filter(s => {
+        const t = s[lang];
+        return (curCat === 'all' || s.cat === curCat) &&
+          (!curQ || (t.name + ' ' + t.tag + ' ' + t.desc + ' ' + t.hook).toLowerCase().includes(curQ));
+      });
+      grid.innerHTML = items.map(s => {
+        const t = s[lang];
+        const href = s.directUrl ? s.directUrl : ('demo.html?p=' + s.slug + '&lang=' + lang);
+        const cta = s.directUrl ? (isEs ? 'Abrir App Gratis →' : 'Open App Free →') : (isEs ? 'Probar Demo Guiada →' : 'Open Guided Demo →');
+        return '<article class="v-card" style="--card-accent:' + s.color + '">' +
+          '<span class="badge" style="background:' + s.soft + ';color:' + s.color + '">' + t.tag + '</span>' +
+          '<h3>' + t.name + '</h3>' +
+          '<p>' + t.desc + '</p>' +
+          '<div class="v-hook">' + t.hook + '</div>' +
           '<div class="v-card-foot">' +
-            '<a class="btn btn-sm" style="background:' + s.color + ';color:#fff" href="demo.html?p=' + s.slug + '">Launch Live Demo →</a>' +
-            '<a class="btn btn-outline btn-sm" href="pilot-agreement.html?p=' + s.slug + '">7-Day Pilot</a>' +
+            '<a class="btn btn-sm" style="background:' + s.color + ';color:#fff" href="' + href + '">' + cta + '</a>' +
+            '<a class="btn btn-outline btn-sm" href="pilot-agreement.html?p=' + s.slug + '">' + (isEs ? '14 Días Gratis' : '14 Days Free') + '</a>' +
           '</div>' +
-        '</article>'
-      ).join('');
+        '</article>';
+      }).join('');
     }
     document.querySelectorAll('.f-pill').forEach(b => {
       b.addEventListener('click', () => {
@@ -124,7 +184,8 @@
       curQ = e.target.value.trim().toLowerCase();
       renderGrid();
     });
-    renderGrid();
+    window.addEventListener('kreta:lang', () => renderGrid());
+    document.addEventListener('DOMContentLoaded', () => renderGrid());
   </script>
 </body>
 </html>

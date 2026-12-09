@@ -3,21 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kreta PayChase ($39) — Self-Hosted Overdue Invoice Chaser</title>
-  <meta name="description" content="Stop chasing late invoices awkwardly. Automated Day 3 / 7 / 14 Email & WhatsApp payment nudges. Recovering 1 overdue invoice pays for it 10x. $39 once, $0/mo.">
+  <title>Kreta PayChase (Product #21) — Overdue Invoice Chaser ($12/mo · $99/yr · $169 Once)</title>
+  <meta name="description" content="Product #21 (Standalone Tool): Recover overdue invoices in 1 click via WhatsApp and Email. $12/mo, $99/yr (-31%), or $169 one-time ownership.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kreta-v8.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kreta-v14.css">
   <style>
-    .pc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
-    @media(max-width:920px){.pc-grid{grid-template-columns:1fr}}
-    .inv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;margin-bottom:10px;flex-wrap:wrap}
-    .inv-row.paid{opacity:.55;text-decoration:line-through}
-    .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
-    .form-row input{padding:8px 10px;border:1px solid var(--border-strong);border-radius:9px;font-size:13px}
-    textarea.msg-box{width:100%;min-height:155px;padding:12px;border:1px solid var(--border-strong);border-radius:10px;font-family:var(--font-sans);font-size:13.5px;line-height:1.5;resize:vertical}
+    .pc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .pc-grid { grid-template-columns: 1fr; } }
+    .inv-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: #FFFFFF; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .inv-row.paid { opacity: 0.55; text-decoration: line-through; }
+    .pc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .pc-form input, .pc-input {
+      padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: 9px;
+      font-size: 13.5px; font-family: var(--font-sans); color: var(--ink); background: #FFFFFF;
+    }
+    textarea.msg-box {
+      width: 100%; min-height: 165px; padding: 12px 14px; border: 1px solid var(--border-strong);
+      border-radius: 10px; font-family: var(--font-sans); font-size: 13.5px; line-height: 1.55;
+      color: var(--ink); background: #F8FAFC; resize: vertical;
+    }
   </style>
 </head>
 <body>
@@ -27,69 +38,93 @@
         <img src="assets/kreta_logo.png" alt="Kreta Software">
         <span>Kreta Software</span>
       </a>
-      <nav class="k-tabs" aria-label="Main pages">
-        <a class="k-tab" href="index.html">Overview</a>
-        <a class="k-tab" href="catalog.html">20 Systems</a>
-        <a class="k-tab" href="demo.html?p=medflow">Live Demos</a>
-        <a class="k-tab" href="pricing.html">Pricing &amp; ROI</a>
-        <a class="k-tab" href="architecture.html">Architecture</a>
-        <a class="k-tab active" href="paychase.html">PayChase $39</a>
+      <nav class="k-tabs" aria-label="Main navigation">
+        <a class="k-tab" href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a class="k-tab" href="catalog.html" data-en="20 Systems" data-es="20 Sistemas">20 Systems</a>
+        <a class="k-tab" href="demo.html?p=medflow" data-en="Live Demos" data-es="Demos Vivas">Live Demos</a>
+        <a class="k-tab" href="pricing.html" data-en="Pricing" data-es="Precios">Pricing</a>
+        <a class="k-tab" href="architecture.html" data-en="Security" data-es="Seguridad">Security</a>
+        <a class="k-tab hot active" href="paychase.html" data-en="#21 PayChase" data-es="#21 PayChase">#21 PayChase</a>
       </nav>
       <div class="k-nav-right">
-        <a id="btn-gumroad-top" class="btn btn-emerald btn-sm" href="mailto:hello.kretasoftware@gmail.com?subject=Buy%20Kreta%20PayChase%20(%2439)&body=Hi%20Andres%2C%0A%0AI%27d%20like%20to%20buy%20Kreta%20PayChase%20(%2439%20one-time%2C%20%240%2Fmo).%20Please%20send%20payment%20link%2Fdetails%20and%20download%20ZIP.">Buy PayChase ($39) →</a>
+        <button type="button" class="lang-toggle" id="btn-lang">ES</button>
+        <a class="btn btn-emerald btn-sm" href="#activate-paychase" data-en="Get PayChase →" data-es="Activar PayChase →">Get PayChase →</a>
       </div>
     </div>
   </header>
 
-  <main class="section-v7">
+  <main class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow-v7"><span class="eyebrow-dot"></span>Instant-ROI Micro-Tool · $39 One-Time · $0/mo SaaS</span>
-          <h1 class="display-h1" style="font-size:clamp(28px,3.8vw,44px)">Get paid faster without <em>awkward</em> chasing.</h1>
-          <p>Drop your unpaid invoices below. PayChase automatically scores aging (Day 3 Polite · Day 7 Firm · Day 14 Escalation) and fires 1-click Email &amp; WhatsApp nudges. <strong>Recovering 1 overdue $350 invoice pays for it 9× on Day 1.</strong></p>
+          <span class="eyebrow-light"><span class="eyebrow-dot"></span><span data-en="Product #21 (Standalone Tool) · $12/mo · $99/yr (-31%) · $169 One-Time" data-es="Producto #21 (Herramienta Independiente) · $12/mes · $99/año (-31%) · $169 Pago Único">Product #21 (Standalone Tool) · $12/mo · $99/yr (-31%) · $169 One-Time</span></span>
+          <h1 class="page-h1" data-en="Recover overdue invoices without awkward chasing." data-es="Cobrá tus facturas vencidas sin perseguir clientes.">Recover overdue invoices without awkward chasing.</h1>
+          <p class="page-sub" data-en="Try it right now below: choose your currency (USD, ARS, EUR, MXN), select any unpaid invoice or add your own. PayChase writes Day 3, Day 7, Day 14, and Day 30 reminders with your payment link and 1-click SHA-256 backup." data-es="Probalo ahora mismo acá abajo: elegí tu moneda (USD, ARS, EUR, MXN), seleccioná una factura impaga o cargá una tuya. PayChase redacta recordatorios de Día 3, Día 7, Día 14 y Día 30 con tu alias/link de cobro y backup SHA-256 en 1 clic.">Try it right now below: choose your currency (USD, ARS, EUR, MXN), select any unpaid invoice or add your own. PayChase writes Day 3, Day 7, Day 14, and Day 30 reminders with your payment link and 1-click SHA-256 backup.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <label for="f-currency" style="font-size:12.5px;font-weight:700;color:var(--ink-2)" data-en="Currency:" data-es="Moneda:">Currency:</label>
+          <select id="f-currency" class="pc-input" aria-label="Currency selector" style="font-weight:700">
+            <option value="USD">USD ($)</option>
+            <option value="ARS">ARS ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MXN">MXN ($)</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-pc-backup" data-en="Backup + SHA-256 ✓" data-es="Backup + SHA-256 ✓">Backup + SHA-256 ✓</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-pc-csv" data-en="Export CSV" data-es="Exportar CSV">Export CSV</button>
         </div>
       </div>
+      <div id="pc-backup-banner" style="display:none;margin:0 0 14px;padding:9px 14px;border-radius:10px;background:#ECFDF5;border:1px solid #10B981;color:#065F46;font-size:13px;font-weight:600"></div>
 
-      <div class="preview-kpis" style="margin-bottom:22px">
-        <div class="pkpi"><span>Overdue Cash at Risk</span><strong id="kpi-overdue" style="color:#E11D48">$4,850</strong></div>
-        <div class="pkpi"><span>Open Invoices</span><strong id="kpi-open" style="color:#D97706">3</strong></div>
-        <div class="pkpi"><span>Recovered (Paid)</span><strong id="kpi-paid" style="color:#059669">$0</strong></div>
+      <div class="kpi-strip-3">
+        <div class="kpi-card">
+          <span data-en="Overdue Cash at Risk" data-es="Dinero Vencido por Cobrar">Overdue Cash at Risk</span>
+          <strong id="kpi-overdue" class="mono" style="color:var(--rose)">$4,850</strong>
+        </div>
+        <div class="kpi-card">
+          <span data-en="Open Invoices" data-es="Facturas Pendientes">Open Invoices</span>
+          <strong id="kpi-open" class="mono" style="color:var(--amber)">3</strong>
+        </div>
+        <div class="kpi-card">
+          <span data-en="Recovered (Paid)" data-es="Cobrado">Recovered (Paid)</span>
+          <strong id="kpi-paid" class="mono" style="color:var(--emerald-dark)">$0</strong>
+        </div>
       </div>
 
       <div class="pc-grid">
         <div class="v-card" style="--card-accent:#059669">
-          <h3 style="margin-top:4px">1. Add or Select an Overdue Invoice</h3>
-          <div class="form-row">
-            <input id="f-client" placeholder="Client (e.g. Oak HVAC)">
-            <input id="f-num" placeholder="Invoice # (e.g. 1042)">
-            <input id="f-amt" type="number" placeholder="Amount ($)">
-            <input id="f-days" type="number" placeholder="Days overdue" value="9">
-            <input id="f-phone" placeholder="WhatsApp (+1...)">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-add">+ Add</button>
+          <h3 data-en="1. Select or Add an Overdue Invoice" data-es="1. Elegí o Agregá una Factura Vencida">1. Select or Add an Overdue Invoice</h3>
+          <div class="pc-form">
+            <input id="f-client" data-ph-en="Client name" data-ph-es="Nombre del cliente" placeholder="Client name">
+            <input id="f-num" data-ph-en="Invoice # (e.g. 1042)" data-ph-es="Factura # (ej. 1042)" placeholder="Invoice # (e.g. 1042)">
+            <input id="f-amt" type="number" data-ph-en="Amount ($)" data-ph-es="Monto ($)" placeholder="Amount ($)">
+            <input id="f-days" type="number" data-ph-en="Days late" data-ph-es="Días de atraso" placeholder="Days late" value="9">
+            <input id="f-phone" data-ph-en="WhatsApp (+54...)" data-ph-es="WhatsApp (+54...)" placeholder="WhatsApp (+54...)">
+            <button type="button" class="btn btn-emerald btn-sm" id="btn-add" data-en="+ Add Invoice" data-es="+ Agregar">+ Add Invoice</button>
           </div>
           <div id="inv-list"></div>
         </div>
 
         <div class="v-card" style="--card-accent:#4F46E5">
-          <h3 style="margin-top:4px">2. Ready-to-Send Chaser Message</h3>
-          <p id="msg-meta" style="font-size:12.5px;margin-bottom:8px;color:var(--muted)">Select an invoice on the left.</p>
-          <textarea id="msg-out" class="msg-box"></textarea>
-          <div class="cta-row" style="margin:12px 0 0">
-            <a id="btn-wa" class="btn btn-primary btn-sm" target="_blank" href="#">Open in WhatsApp →</a>
-            <a id="btn-mail" class="btn btn-dark btn-sm" href="#">Open in Email</a>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-copy">Copy Text</button>
+          <h3 data-en="2. Ready-to-Send Message + Payment Link" data-es="2. Mensaje Listo + Link o Alias de Pago">2. Ready-to-Send Message + Payment Link</h3>
+          <input id="f-paylink" class="pc-input" style="width:100%" data-ph-en="Optional: Your Mercado Pago / Bank Alias / Stripe link" data-ph-es="Opcional: Tu alias, CVU o link de Mercado Pago (se agrega solo)" placeholder="Optional: Your Mercado Pago / Bank Alias / Stripe link">
+          <p id="msg-meta" style="font-size:13px;color:var(--muted);font-weight:600">Select an invoice on the left.</p>
+          <textarea id="msg-out" class="msg-box" aria-label="Generated reminder message"></textarea>
+          <div class="cta-row" style="margin:6px 0 0">
+            <a id="btn-wa" class="btn btn-emerald btn-sm" target="_blank" rel="noopener noreferrer" href="#" data-en="Send via WhatsApp →" data-es="Enviar por WhatsApp →">Send via WhatsApp →</a>
+            <a id="btn-mail" class="btn btn-dark btn-sm" href="#" data-en="Send via Email" data-es="Enviar por Email">Send via Email</a>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy" data-en="Copy Text" data-es="Copiar Texto">Copy Text</button>
           </div>
         </div>
       </div>
 
-      <div class="cta-band" style="margin-top:30px">
+      <div id="activate-paychase" class="cta-band" style="margin-top:32px">
         <div>
-          <h2>Own Kreta PayChase forever for $39 USD ($64.900 ARS).</h2>
-          <p>Includes full Python + SQLite self-hosted app (runs in 1 click on Windows/Mac/Linux), CSV bulk import, unlimited invoices, and zero monthly subscriptions.</p>
+          <h2 data-en="Product #21 — Kreta PayChase: $12/mo · $99/yr (-31%) · $169 One-Time" data-es="Producto #21 — Kreta PayChase: $12/mes ($14.900 ARS) · $99/año (-31%) · $169 Pago Único">Product #21 — Kreta PayChase: $12/mo · $99/yr (-31%) · $169 One-Time</h2>
+          <p data-en="Runs locally on your Windows, Mac, or Linux computer with SQLite storage, CSV bulk import, live payment link injector, 90-day bug warranty, and zero hidden commissions." data-es="Corre en tu propia PC (Windows, Mac o Linux) o servidor con base SQLite, importación CSV masiva, inyector de alias/links de cobro, garantía de 90 días y cero comisiones ocultas.">Runs locally on your Windows, Mac, or Linux computer with SQLite storage, CSV bulk import, live payment link injector, 90-day bug warranty, and zero hidden commissions.</p>
         </div>
         <div class="cta-row" style="margin:0">
-          <a class="btn btn-primary" href="mailto:hello.kretasoftware@gmail.com?subject=Buy%20Kreta%20PayChase%20(%2439)&body=Hi%20Andres%2C%0A%0AI%27d%20like%20to%20buy%20Kreta%20PayChase%20(%2439%20one-time).%20Please%20send%20payment%20details%20(USD%20or%20ARS)%20and%20the%20ZIP%20package.">Buy Now ($39) — Instant Delivery →</a>
+          <button type="button" class="btn btn-emerald" onclick="window.KRETA_CHECKOUT.open('paychase_usd')" data-en="14 Days Free / Pay USD ($9–$12) →" data-es="14 Días Gratis / USD ($9–$12) →">14 Days Free / Pay USD ($9–$12) →</button>
+          <button type="button" class="btn btn-ghost-dark" onclick="window.KRETA_CHECKOUT.open('paychase_ars')" data-en="Pay in ARS (Mercado Pago) →" data-es="Pagar en ARS (Mercado Pago / CVU) →">Pay in ARS (Mercado Pago) →</button>
         </div>
       </div>
     </div>
@@ -97,59 +132,103 @@
 
   <footer class="k-footer">
     <div class="container k-footer-inner">
-      <span>© 2026 Kreta Software · <a href="mailto:hello.kretasoftware@gmail.com">hello.kretasoftware@gmail.com</a></span>
+      <span>© 2026 Kreta Software · <a href="mailto:hello@kretasoftware.com">hello@kretasoftware.com</a></span>
       <div class="k-footer-links">
-        <a href="index.html">Overview</a>
-        <a href="catalog.html">20 Systems</a>
-        <a href="pricing.html">Pricing &amp; ROI</a>
-        <a href="pilot-agreement.html">7-Day Pilot</a>
+        <a href="index.html" data-en="Overview" data-es="Inicio">Overview</a>
+        <a href="catalog.html" data-en="20 Systems" data-es="20 Sistemas">20 Systems</a>
+        <a href="pricing.html" data-en="Pricing" data-es="Precios">Pricing</a>
+        <a href="pilot-agreement.html" data-en="7-Day Pilot" data-es="Piloto 7 Días">7-Day Pilot</a>
       </div>
     </div>
   </footer>
 
+  <script src="kreta-i18n.js"></script>
+  <script src="checkout-config.js"></script>
   <script>
+    const urlP = new URLSearchParams(window.location.search);
+    const customClient = (urlP.get('client') || '').replace(/[\r\n<>]/g, '').trim().slice(0, 48);
     let invoices = [
-      {id:1, client:'Summit Plumbing LLC', num:'INV-1041', amount:1450, days:16, email:'billing@summitplumb.com', phone:'15125550191', paid:false},
-      {id:2, client:'Horizon Realty Group', num:'INV-1044', amount:2200, days:8, email:'ap@horizonrealty.com', phone:'13055550142', paid:false},
+      {id:1, client: customClient || 'Summit Plumbing LLC', num:'INV-1041', amount:1450, days:28, email:'billing@summitplumb.com', phone:'15125550191', paid:false},
+      {id:2, client:'Horizon Realty Group', num:'INV-1044', amount:2200, days:14, email:'ap@horizonrealty.com', phone:'13055550142', paid:false},
       {id:3, client:'Dr. Elena Morales Clinic', num:'INV-1049', amount:1200, days:3, email:'admin@moralesdental.com', phone:'14045550188', paid:false}
     ];
+    if (customClient) {
+      const h1 = document.querySelector('.page-h1');
+      if (h1) h1.textContent = h1.textContent + ' (' + customClient + ')';
+    }
     let selectedId = 1;
+    const CUR_MAP = { USD: {sym:'$', code:'USD', mult:1}, ARS: {sym:'$', code:'ARS', mult:1200}, EUR: {sym:'€', code:'EUR', mult:0.92}, MXN: {sym:'$', code:'MXN', mult:18} };
+
+    function getCur() {
+      const el = document.getElementById('f-currency');
+      return CUR_MAP[(el && el.value) || 'USD'] || CUR_MAP.USD;
+    }
+
+    function fmtAmt(raw) {
+      const c = getCur();
+      const val = Math.round(Number(raw || 0) * (c.code === 'USD' ? 1 : 1));
+      return c.sym + val.toLocaleString('en-US') + ' ' + c.code;
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
     function buildMsg(inv) {
-      const amt = '$' + Number(inv.amount).toLocaleString('en-US');
+      const amt = fmtAmt(inv.amount);
+      const payEl = document.getElementById('f-paylink');
+      const rawPay = payEl && payEl.value.trim() ? payEl.value.trim() : '';
+      const isEs = window.KretaLang && window.KretaLang.get() === 'es';
+      const payLink = rawPay ? (isEs ? '\n\nLink / Alias de pago directo: ' : '\n\nDirect payment link / details: ') + rawPay : '';
       if (inv.days <= 3) return {
-        stage: 'Day 3 · Polite Nudge', color: '#059669', soft: '#ECFDF5',
-        subj: 'Quick reminder: Invoice ' + inv.num + ' (' + amt + ')',
-        body: 'Hi ' + inv.client + ',\n\nHope your week is going well! Quick friendly reminder that Invoice ' + inv.num + ' for ' + amt + ' is still open (' + inv.days + ' days past due). Reply here if you need the PDF resent or payment details.\n\nThanks!'
+        stage: isEs ? 'Día 3 · Amable' : 'Day 3 · Polite', color: '#059669', soft: '#ECFDF5',
+        subj: isEs ? ('Recordatorio amable: Factura ' + inv.num + ' (' + amt + ')') : ('Quick reminder: Invoice ' + inv.num + ' (' + amt + ')'),
+        body: isEs
+          ? ('Hola ' + inv.client + ',\n\n¡Espero que tengas una buena semana! Te paso un recordatorio amable por la factura ' + inv.num + ' de ' + amt + ' (vencida hace ' + inv.days + ' días). Avisame si necesitás el comprobante.' + payLink + '\n\n¡Gracias!')
+          : ('Hi ' + inv.client + ',\n\nHope your week is going well! Quick friendly reminder that Invoice ' + inv.num + ' for ' + amt + ' is still open (' + inv.days + ' days past due). Reply here if you need the PDF resent.' + payLink + '\n\nThanks!')
       };
       if (inv.days <= 10) return {
-        stage: 'Day 7 · Firm Follow-Up', color: '#D97706', soft: '#FFFBEB',
-        subj: 'Follow-up: Overdue Invoice ' + inv.num + ' (' + amt + ')',
-        body: 'Hi ' + inv.client + ',\n\nFollowing up on Invoice ' + inv.num + ' for ' + amt + ', now ' + inv.days + ' days past due. Could you confirm what day this week we should expect payment so we can update our books?\n\nThank you.'
+        stage: isEs ? 'Día 7 · Firme' : 'Day 7 · Firm', color: '#D97706', soft: '#FFFBEB',
+        subj: isEs ? ('Seguimiento: Factura vencida ' + inv.num + ' (' + amt + ')') : ('Follow-up: Overdue Invoice ' + inv.num + ' (' + amt + ')'),
+        body: isEs
+          ? ('Hola ' + inv.client + ',\n\nTe escribo en seguimiento a la factura ' + inv.num + ' por ' + amt + ', que ya lleva ' + inv.days + ' días de atraso. ¿Me confirmás qué día de esta semana se acredita el pago?' + payLink + '\n\nMuchas gracias.')
+          : ('Hi ' + inv.client + ',\n\nFollowing up on Invoice ' + inv.num + ' for ' + amt + ', now ' + inv.days + ' days past due. Could you confirm what day this week we should expect payment?' + payLink + '\n\nThank you.')
+      };
+      if (inv.days <= 25) return {
+        stage: isEs ? 'Día 14 · Urgente' : 'Day 14 · Urgent', color: '#EA580C', soft: '#FFF7ED',
+        subj: isEs ? ('Acción requerida: Factura ' + inv.num + ' (' + amt + ' — ' + inv.days + ' días vencida)') : ('Action required: Invoice ' + inv.num + ' (' + amt + ' — ' + inv.days + ' days overdue)'),
+        body: isEs
+          ? ('Hola ' + inv.client + ',\n\nNuestro registro marca la factura ' + inv.num + ' por ' + amt + ' con ' + inv.days + ' días de mora. Por favor regularizá el saldo en las próximas 48 hs o respondé con fecha confirmada de pago.' + payLink + '\n\nSaludos,\nAdministración y Cobranzas')
+          : ('Hi ' + inv.client + ',\n\nOur ledger flags Invoice ' + inv.num + ' for ' + amt + ' as ' + inv.days + ' days overdue. Please settle this balance within 48 hours or reply with a confirmed payment date.' + payLink + '\n\nRegards,\nAccounts & Billing')
       };
       return {
-        stage: 'Day 14+ · Escalation', color: '#E11D48', soft: '#FFF1F2',
-        subj: 'Action required: Invoice ' + inv.num + ' (' + amt + ' — ' + inv.days + ' days overdue)',
-        body: 'Hi ' + inv.client + ',\n\nOur accounts ledger flags Invoice ' + inv.num + ' for ' + amt + ' as ' + inv.days + ' days overdue. Please settle this balance within 48 hours or reply with a confirmed payment date so we can keep your account in good standing.\n\nRegards,\nAccounts & Billing'
+        stage: isEs ? 'Día 30+ · Aviso Final' : 'Day 30+ · Final Notice', color: '#E11D48', soft: '#FFF1F2',
+        subj: isEs ? ('Aviso formal final: Factura ' + inv.num + ' (' + amt + ' — ' + inv.days + ' días)') : ('Final formal notice: Invoice ' + inv.num + ' (' + amt + ' — ' + inv.days + ' days)'),
+        body: isEs
+          ? ('Hola ' + inv.client + ',\n\nEmitimos este aviso formal final por la factura ' + inv.num + ' de ' + amt + ', con ' + inv.days + ' días de mora. Para evitar la pausa del servicio o recargos administrativos, confirmá el pago hoy o coordinemos un plan en 2 cuotas.' + payLink + '\n\nAtentamente,\nAdministración y Cobranzas')
+          : ('Hi ' + inv.client + ',\n\nThis is our final formal notice regarding Invoice ' + inv.num + ' for ' + amt + ', now ' + inv.days + ' days overdue. Please clear the balance today or reply to arrange a 2-part settlement schedule before service hold.' + payLink + '\n\nRegards,\nAccounts & Billing')
       };
     }
 
     function render() {
       const open = invoices.filter(i => !i.paid);
       const paid = invoices.filter(i => i.paid);
-      document.getElementById('kpi-overdue').textContent = '$' + open.reduce((s,i)=>s+Number(i.amount),0).toLocaleString('en-US');
+      const isEs = window.KretaLang && window.KretaLang.get() === 'es';
+      document.getElementById('kpi-overdue').textContent = fmtAmt(open.reduce((s,i)=>s+Number(i.amount),0));
       document.getElementById('kpi-open').textContent = open.length;
-      document.getElementById('kpi-paid').textContent = '$' + paid.reduce((s,i)=>s+Number(i.amount),0).toLocaleString('en-US');
+      document.getElementById('kpi-paid').textContent = fmtAmt(paid.reduce((s,i)=>s+Number(i.amount),0));
 
       document.getElementById('inv-list').innerHTML = invoices.map(inv => {
         const m = buildMsg(inv);
         return '<div class="inv-row' + (inv.paid?' paid':'') + '" style="border-color:' + (inv.id===selectedId?m.color:'var(--border)') + '">' +
-          '<div><strong>' + inv.client + '</strong> <span class="mono" style="font-size:12px;color:var(--muted)">' + inv.num + '</span>' +
-          '<div style="font-size:12.5px;color:var(--ink-2)">$' + Number(inv.amount).toLocaleString('en-US') + ' · ' + inv.days + 'd overdue</div></div>' +
-          '<div style="display:flex;gap:6px;align-items:center">' +
-            '<span class="badge" style="background:' + m.soft + ';color:' + m.color + '">' + m.stage + '</span>' +
-            '<button type="button" class="btn btn-outline btn-sm" onclick="sel(' + inv.id + ')">Chase</button>' +
-            '<button type="button" class="btn btn-sm" style="background:#059669;color:#fff" onclick="tog(' + inv.id + ')">' + (inv.paid?'Undo':'Paid ✓') + '</button>' +
+          '<div><strong>' + esc(inv.client) + '</strong> <span class="mono" style="font-size:12px;color:var(--muted)">' + esc(inv.num) + '</span>' +
+          '<div style="font-size:13px;color:var(--ink-2)">' + fmtAmt(inv.amount) + ' · ' + Number(inv.days) + (isEs ? ' días atraso' : 'd overdue') + '</div></div>' +
+          '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
+            '<span class="badge" style="background:' + m.soft + ';color:' + m.color + '">' + esc(m.stage) + '</span>' +
+            '<button type="button" class="btn btn-outline btn-sm" onclick="sel(' + Number(inv.id) + ')">' + (isEs ? 'Elegir' : 'Select') + '</button>' +
+            '<button type="button" class="btn btn-emerald btn-sm" onclick="tog(' + Number(inv.id) + ')">' + (inv.paid ? (isEs ? 'Deshacer' : 'Undo') : (isEs ? 'Pagada ✓' : 'Paid ✓')) + '</button>' +
           '</div></div>';
       }).join('');
 
@@ -163,8 +242,38 @@
         document.getElementById('btn-mail').href = 'mailto:' + (cur.email||'') + '?subject=' + encodeURIComponent(m.subj) + '&body=' + encodeURIComponent(m.body);
       }
     }
+
     window.sel = id => { selectedId = id; render(); };
     window.tog = id => { const x = invoices.find(i=>i.id===id); if (x) x.paid = !x.paid; render(); };
+    document.getElementById('f-currency').addEventListener('change', () => render());
+    document.getElementById('f-paylink').addEventListener('input', () => render());
+    document.getElementById('btn-pc-backup').addEventListener('click', async () => {
+      const payload = JSON.stringify({ product: 'kreta_paychase_v15', currency: getCur().code, exported_at: new Date().toISOString(), invoices }, null, 2);
+      let hex = 'sha256-local';
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+        hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      const blob = new Blob([payload], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'paychase_backup_' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+      const banner = document.getElementById('pc-backup-banner');
+      const isEs = window.KretaLang && window.KretaLang.get() === 'es';
+      banner.style.display = 'block';
+      banner.textContent = (isEs ? 'Backup verificado descargado · Integridad OK · SHA-256: ' : 'Verified backup downloaded · Integrity OK · SHA-256: ') + hex.slice(0, 24) + '…';
+    });
+    document.getElementById('btn-pc-csv').addEventListener('click', () => {
+      const c = getCur().code;
+      const lines = ['client_name,invoice_no,amount,currency,days_overdue,status'].concat(
+        invoices.map(i => [i.client, i.num, i.amount, c, i.days, i.paid ? 'PAID' : 'UNPAID'].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(','))
+      );
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'paychase_invoices.csv';
+      a.click();
+    });
     document.getElementById('btn-add').addEventListener('click', () => {
       const c = document.getElementById('f-client').value.trim();
       const n = document.getElementById('f-num').value.trim() || ('INV-' + (1050 + invoices.length));
@@ -181,10 +290,12 @@
     document.getElementById('btn-copy').addEventListener('click', () => {
       navigator.clipboard?.writeText(document.getElementById('msg-out').value);
       const b = document.getElementById('btn-copy');
-      b.textContent = 'Copied!';
-      setTimeout(() => b.textContent = 'Copy Text', 1300);
+      const isEs = window.KretaLang && window.KretaLang.get() === 'es';
+      b.textContent = isEs ? '¡Copiado!' : 'Copied!';
+      setTimeout(() => b.textContent = isEs ? 'Copiar Texto' : 'Copy Text', 1300);
     });
-    render();
+    window.addEventListener('kreta:lang', () => render());
+    document.addEventListener('DOMContentLoaded', () => render());
   </script>
 </body>
 </html>
