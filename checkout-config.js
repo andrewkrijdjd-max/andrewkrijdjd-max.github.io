@@ -4,24 +4,24 @@
  */
 window.KRETA_CHECKOUT = {
   links: {
-    instant_ars: "",  // Link suscripción Mercado Pago ARS ($16.500/mes · $148.500/año)
-    instant_usd: "",  // Link Lemon Squeezy USD ($9.99/mo · $89.90/yr)
-    paychase_ars: "", // Alias a instant_ars ($16.500 ARS/mes)
-    paychase_usd: "", // Alias a instant_usd ($9.99/mo)
-    std_ars: "",      // Link suscripción Mercado Pago ARS ($32.990/mes · $296.900/año)
-    std_usd: "",      // Link Lemon Squeezy USD ($19.99/mo · $179.90/yr)
-    reg_ars: "",      // Link suscripción Mercado Pago ARS ($49.500/mes · $445.500/año)
-    reg_usd: "",      // Link Lemon Squeezy USD ($29.99/mo · $269.90/yr)
+    instant_ars: "",  // Link pago único Mercado Pago ARS ($245.850 ARS)
+    instant_usd: "",  // Link pago único USD ($149 USD)
+    paychase_ars: "", // Alias a instant_ars ($245.850 ARS pago único)
+    paychase_usd: "", // Alias a instant_usd ($149 USD pago único)
+    std_ars: "",      // Link pago único Mercado Pago ARS ($493.350 ARS)
+    std_usd: "",      // Link pago único USD ($299 USD)
+    reg_ars: "",      // Link pago único Mercado Pago ARS ($740.850 ARS)
+    reg_usd: "",      // Link pago único USD ($449 USD)
   },
   plans: {
-    instant_ars:  { en: "Instant Tool (ARS · Mercado Pago)", es: "Herramienta Rápida (ARS · Mercado Pago)", price: "$16.500 ARS/mes · Anual $148.500 ARS (-25%)" },
-    instant_usd:  { en: "Instant Tool (USD · Card / Lemon Squeezy)", es: "Herramienta Rápida (USD · Tarjeta)", price: "$9.99/mo · Annual $89.90/yr (-25%)" },
-    paychase_ars: { en: "Kreta PayChase (ARS · Mercado Pago)", es: "Kreta PayChase (ARS · Mercado Pago)", price: "$16.500 ARS/mes · Anual $148.500 ARS (-25%)" },
-    paychase_usd: { en: "Kreta PayChase (USD · Card / Lemon Squeezy)", es: "Kreta PayChase (USD · Tarjeta)", price: "$9.99/mo · Annual $89.90/yr (-25%)" },
-    std_ars:      { en: "Industry Suite (ARS · Mercado Pago)", es: "Sistema por Rubro (ARS · Mercado Pago)", price: "$32.990 ARS/mes · Anual $296.900 ARS (-25%)" },
-    std_usd:      { en: "Industry Suite (USD · Card / Lemon Squeezy)", es: "Sistema por Rubro (USD · Tarjeta)", price: "$19.99/mo · Annual $179.90/yr (-25%)" },
-    reg_ars:      { en: "Clinical/Legal/Multi-CUIT (ARS · Mercado Pago)", es: "Clínico/Legal/Estudio (ARS · Mercado Pago)", price: "$49.500 ARS/mes · Anual $445.500 ARS (-25%)" },
-    reg_usd:      { en: "Clinical/Legal/Multi-CUIT (USD · Card / Lemon Squeezy)", es: "Clínico/Legal/Estudio (USD · Tarjeta)", price: "$29.99/mo · Annual $269.90/yr (-25%)" },
+    instant_ars:  { en: "Instant Tool — One-Time License (ARS · Mercado Pago)", es: "Herramienta Rápida — Pago Único (ARS · Mercado Pago)", price: "$245.850 ARS pago único ($149 USD)" },
+    instant_usd:  { en: "Instant Tool — One-Time License (USD)", es: "Herramienta Rápida — Pago Único (USD)", price: "$149 USD one-time · $0/mo forever" },
+    paychase_ars: { en: "Kreta PayChase — One-Time License (ARS · Mercado Pago)", es: "Kreta PayChase — Pago Único (ARS · Mercado Pago)", price: "$245.850 ARS pago único ($149 USD)" },
+    paychase_usd: { en: "Kreta PayChase — One-Time License (USD)", es: "Kreta PayChase — Pago Único (USD)", price: "$149 USD one-time · $0/mo forever" },
+    std_ars:      { en: "Industry Suite — One-Time License (ARS · Mercado Pago)", es: "Sistema por Rubro — Pago Único (ARS · Mercado Pago)", price: "$493.350 ARS pago único ($299 USD)" },
+    std_usd:      { en: "Industry Suite — One-Time License (USD)", es: "Sistema por Rubro — Pago Único (USD)", price: "$299 USD one-time · $0/mo forever" },
+    reg_ars:      { en: "Clinical/Legal/Multi-CUIT — One-Time License (ARS · Mercado Pago)", es: "Clínico/Legal/Estudio — Pago Único (ARS · Mercado Pago)", price: "$740.850 ARS pago único ($449 USD)" },
+    reg_usd:      { en: "Clinical/Legal/Multi-CUIT — One-Time License (USD)", es: "Clínico/Legal/Estudio — Pago Único (USD)", price: "$449 USD one-time · $0/mo forever" },
   },
   open: function (planKey) {
     var url = (this.links && this.links[planKey]) || "";

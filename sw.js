@@ -1,5 +1,5 @@
 /* Kreta Software — Offline-First PWA Service Worker (Cache-First App Shell + Offline Resilience) */
-const CACHE_NAME = 'kreta-workspace-v9';
+const CACHE_NAME = 'kreta-workspace-v10';
 const APP_SHELL = ['./', './index.html', './demo.html', './kreta-v14.css', './kreta-i18n.js', './demo.css', './demo.js?v=15', './checkout-config.js', './manifest.json'];
 
 self.addEventListener('install', (event) => {
