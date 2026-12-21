@@ -176,6 +176,9 @@ code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;display
 <div class="box"><div>Schema JSON-LD</div><div class="big">${result.scores.schema}</div></div>
 </div>
 <table><thead><tr><th>Severity</th><th>Area</th><th>Finding & Impact</th><th>Copy-Paste Fix</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Zero issues detected!</td></tr>'}</tbody></table>
+<footer style="margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
+  Audited by <strong>AuditSnap</strong> — Free instant SEO &amp; WCAG auditor · <a href="https://auditsnap.pages.dev/" style="color:${esc(brandColor)};font-weight:700;text-decoration:none;">Run your free audit &rarr;</a>
+</footer>
 </body></html>`;
 }
 

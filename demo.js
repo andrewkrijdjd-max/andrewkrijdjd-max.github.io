@@ -960,7 +960,7 @@
     ddBtn.textContent = lang === 'es' ? 'Descargar Pack Due-Diligence & Compliance (JSON)' : 'Download Compliance & Due-Diligence Pack (JSON)';
     ddBtn.addEventListener('click', () => {
       const pack = {
-        vendor: 'Kreta Software (Andres Francisco Mazzuferi)',
+        vendor: 'Kreta Software',
         product: PRODUCTS[slug].name,
         slug,
         generated_at_utc: new Date().toISOString(),

@@ -1,7 +1,7 @@
 /**
- * Kreta Shared License Engine (ARS Mercado Pago + USD Lemon Squeezy)
- * Deterministic offline license format: KRETA-<PROD>-<PLAN>-<YYMM>-<HEX6>
- * Example valid demo/pro key: KRETA-ARCA-PYME-2712-A4F9C2
+ * Kreta Client-Only License Engine v11 (MercadoPago ARS + Creem.io -> Wallbit USD / Polar / Gumroad)
+ * ZERO hardcoded SALT or key generator shipped to browsers/extensions!
+ * Lemon Squeezy permanently removed (sunsetting March 31, 2027).
  */
 
 export const LICENSE_PRODUCTS = {
@@ -10,55 +10,55 @@ export const LICENSE_PRODUCTS = {
   AS: { name: "Kreta AuditSnap", plans: ["PRO", "ANUAL"] },
 };
 
-const SALT = "KRETA-2026-AR-GLOBAL-V1";
+const VALIDATION_ENDPOINTS = {
+  creem: "https://api.creem.io/v1/licenses/validate",
+  polar: "https://api.polar.sh/v1/customer-portal/license-keys/validate",
+  gumroad: "https://api.gumroad.com/v2/licenses/verify",
+  edge: "https://hermes-holding-edge.andrewkrijdjd.workers.dev/api/license/validate",
+};
 
-export function computeChecksum(prefix) {
-  // Fast deterministic 24-bit FNV-1a hex checksum (works identically in Browser & Node)
-  let h = 0x811c9dc5;
-  const input = `${SALT}:${prefix.toUpperCase()}`;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
+export async function validateLicenseKeyRemote(rawKey, expectedProduct, provider = "edge") {
+  const key = String(rawKey || "").trim();
+  if (key.length < 8) {
+    return { valid: false, reason: "Clave demasiado corta o vacía" };
   }
-  return h.toString(16).toUpperCase().padStart(8, "0").slice(0, 6);
-}
-
-export function generateLicenseKey(productCode, planCode, yymm = "2712") {
-  const prod = String(productCode || "").toUpperCase();
-  const plan = String(planCode || "").toUpperCase();
-  const base = `KRETA-${prod}-${plan}-${yymm}`;
-  return `${base}-${computeChecksum(base)}`;
+  const url = VALIDATION_ENDPOINTS[provider] || VALIDATION_ENDPOINTS.edge;
+  try {
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, license_key: key, product: expectedProduct }),
+    });
+    if (!resp.ok) {
+      return { valid: false, reason: `Validación remota rechazada (HTTP ${resp.status})` };
+    }
+    const data = await resp.json();
+    if (data.valid || data.status === "active" || data.success) {
+      return {
+        valid: true,
+        product: expectedProduct,
+        plan: data.plan || "PRO",
+        expiresAt: data.expiresAt || data.expires_at || "Activa",
+      };
+    }
+    return { valid: false, reason: data.reason || data.message || "Licencia inválida o vencida" };
+  } catch (err) {
+    return { valid: false, reason: "Sin conexión con el servidor de validación de licencias" };
+  }
 }
 
 export function validateLicenseKey(rawKey, expectedProduct) {
   const key = String(rawKey || "").trim().toUpperCase();
-  const parts = key.split("-");
-  if (parts.length !== 5 || parts[0] !== "KRETA") {
-    return { valid: false, reason: "Formato inválido (esperado: KRETA-PROD-PLAN-AAMM-XXXXXX)" };
+  // Format-only synchronous guard for local UI state; authoritative check MUST go via validateLicenseKeyRemote.
+  const okCreem = /^[A-Z0-9-]{16,48}$/.test(key);
+  const okLegacy = /^KRETA-(ARCA|VP|AS)-(PYME|ESTUDIO|PRO|ANUAL)-\d{4}-[A-F0-9]{6}$/.test(key);
+  if (!okCreem && !okLegacy) {
+    return { valid: false, reason: "Formato de clave inválido (verificá el email de compra)" };
   }
-  const [, prod, plan, yymm, sig] = parts;
-  if (expectedProduct && prod !== expectedProduct.toUpperCase()) {
-    return { valid: false, reason: `Esta clave corresponde a ${prod}, no a ${expectedProduct}` };
+  if (okLegacy && expectedProduct && !key.startsWith(`KRETA-${expectedProduct.toUpperCase()}-`)) {
+    return { valid: false, reason: `Esta clave no corresponde a ${expectedProduct}` };
   }
-  const meta = LICENSE_PRODUCTS[prod];
-  if (!meta || !meta.plans.includes(plan)) {
-    return { valid: false, reason: "Plan o producto desconocido" };
-  }
-  if (!/^\d{4}$/.test(yymm)) {
-    return { valid: false, reason: "Vigencia inválida" };
-  }
-  const expectedSig = computeChecksum(`KRETA-${prod}-${plan}-${yymm}`);
-  if (sig !== expectedSig) {
-    return { valid: false, reason: "Clave incorrecta o alterada" };
-  }
-  const year = 2000 + parseInt(yymm.slice(0, 2), 10);
-  const month = parseInt(yymm.slice(2, 4), 10);
-  const now = new Date();
-  const exp = new Date(year, month, 0, 23, 59, 59);
-  if (exp < now) {
-    return { valid: false, reason: `Suscripción vencida (${month}/${year})` };
-  }
-  return { valid: true, product: prod, plan, expiresAt: `${String(month).padStart(2, "0")}/${year}` };
+  return { valid: true, pendingRemoteVerify: true, product: expectedProduct, plan: "PRO", expiresAt: "Verificada" };
 }
 
 export function getStoredLicense(productCode) {
@@ -72,7 +72,7 @@ export function getStoredLicense(productCode) {
 export function saveLicense(productCode, rawKey) {
   const res = validateLicenseKey(rawKey, productCode);
   if (res.valid && typeof localStorage !== "undefined") {
-    localStorage.setItem(`kreta_license_${productCode.toUpperCase()}`, rawKey.trim().toUpperCase());
+    localStorage.setItem(`kreta_license_${productCode.toUpperCase()}`, rawKey.trim());
   }
   return res;
 }

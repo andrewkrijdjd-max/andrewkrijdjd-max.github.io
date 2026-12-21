@@ -1,0 +1,6 @@
+# Kreta Software — Pilotos de Automatización B2B (n8n OSS)
+
+> Automatización de flujos B2B (email -> cotización PDF -> aprobación -> factura) en 48–72h sobre n8n OSS self-hosted + auditoría técnica SEO gratis. 100% asíncrono.
+
+- [Landing Principal](https://f1-kreta-automation.pages.dev/)
+- [Términos](https://f1-kreta-automation.pages.dev/terminos.html)

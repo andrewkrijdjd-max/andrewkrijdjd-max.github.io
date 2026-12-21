@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kreta Software — Automatización B2B con n8n OSS (48–72 h)</title>
+<meta name="description" content="Pilotos de automatización B2B sobre n8n OSS self-hosted: email &rarr; cotizaci&oacute;n PDF &rarr; aprobaci&oacute;n &rarr; factura en 48&ndash;72 horas h&aacute;biles. 100 % as&iacute;ncrono, sin videollamadas con c&aacute;mara. Kreta Software.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #0b1120; color: #f8fafc; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: #38bdf8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 26px 0 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; color: #f8fafc; }
+  .brand .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#38bdf8,#2563eb); display: grid; place-items: center; color: #020617; font-weight: 900; font-size: 1.15rem; }
+  .tagline { color: #94a3b8; font-size: 0.95rem; margin-top: 4px; }
+  section { padding: 44px 0; border-top: 1px solid #1e293b; }
+  .hero { padding: 40px 0 10px; border-top: none; }
+  h2 { font-size: 1.55rem; margin-bottom: 18px; color: #f8fafc; letter-spacing: -0.01em; }
+  p.lead { color: #cbd5e1; font-size: 1.06rem; max-width: 700px; }
+  .hero h1 { font-size: 2.15rem; line-height: 1.22; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero h1 .accent { color: #38bdf8; }
+  .flow { display: flex; gap: 10px; align-items: center; margin: 22px 0; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #16213e; border: 1px solid #334155; color: #cbd5e1; padding: 8px 15px; border-radius: 999px; font-size: 0.88rem; }
+  .chip .arrow { color: #64748b; font-size: 0.75rem; }
+  .cta-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 10px; padding: 14px 22px; font-size: 1rem; font-weight: 800; cursor: pointer; transition: transform .06s ease, filter .2s ease; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #38bdf8; color: #020617; }
+  .btn-primary:hover { background: #7dd3fc; filter: brightness(1.05); }
+  .btn-outline { background: transparent; border: 1px solid #334155; color: #f8fafc; }
+  .btn-outline:hover { border-color: #38bdf8; color: #38bdf8; }
+  .h2wrap { display: flex; align-items: center; gap: 11px; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: #38bdf8; color: #020617; display: grid; place-items: center; font-weight: 900; font-size: 0.92rem; flex-shrink: 0; }
+  .steps { display: grid; gap: 14px; margin-top: 10px; }
+  .step { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 20px 22px; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+  .step h3 { color: #f8fafc; font-size: 1.12rem; }
+  .step p { color: #94a3b8; font-size: 0.94rem; }
+  .packages { display: grid; gap: 16px; margin-top: 10px; }
+  .pkg { background: #111827; border: 1px solid #1e293b; border-radius: 16px; padding: 26px; }
+  .pkg.featured { border-color: #38bdf8; background: linear-gradient(180deg, rgba(56,189,248,0.05), #111827); position: relative; }
+  .badge { display: inline-block; background: #38bdf8; color: #020617; font-size: 0.7rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 11px; }
+  .pkg h3 { font-size: 1.28rem; margin-bottom: 6px; color: #f8fafc; }
+  .price { font-size: 2.05rem; font-weight: 900; color: #f8fafc; margin-bottom: 4px; }
+  .price .currency { font-size: 1rem; font-weight: 700; color: #94a3b8; }
+  .pkg p.desc { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 16px; line-height: 1.55; }
+  .pkg ul { list-style: none; color: #cbd5e1; font-size: 0.93rem; margin-bottom: 18px; }
+  .pkg ul li { padding: 6px 0; border-bottom: 1px solid #1e293b; }
+  .pkg ul li::before { content: "✓ "; color: #38bdf8; font-weight: 900; margin-right: 7px; }
+  .commitments { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 24px; margin-top: 10px; }
+  .commitments h3 { color: #f8fafc; margin-bottom: 12px; font-size: 1.15rem; }
+  .commitments ul { list-style: none; color: #cbd5e1; font-size: 0.95rem; }
+  .commitments ul li { padding: 7px 0; border-bottom: 1px solid #1e293b; }
+  .contact { text-align: center; margin-top: 10px; }
+  .contact .email { display: inline-flex; align-items: center; gap: 10px; background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 16px 22px; font-size: 1.12rem; color: #f8fafc; }
+  .contact .email:hover { border-color: #38bdf8; }
+  footer { border-top: 1px solid #1e293b; padding: 30px 0 60px; color: #64748b; font-size: 0.84rem; text-align: center; }
+  footer .links { margin-bottom: 14px; }
+  footer .links a { margin: 0 10px; color: #94a3b8; }
+  footer .links a:hover { color: #38bdf8; }
+  .note { background: #16213e; border: 1px solid #334155; border-radius: 10px; padding: 14px 18px; margin-top: 18px; font-size: 0.82rem; color: #94a3b8; text-align: left; }
+  .note b { color: #cbd5e1; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.75rem; }
+    .cta-group { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; justify-content: center; }
+    section { padding: 34px 0; }
+    header { padding: 20px 0 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <a class="brand" href="#"><span class="mark">KS</span>Kreta Software</a>
+    <div class="tagline">Pilotos de automatizaci&oacute;n B2B sobre n8n OSS self-hosted &mdash; marca comercial, sin datos personales.</div>
+  </header>
+
+  <section class="hero">
+    <h1>Automatizaci&oacute;n B2B en <span class="accent">48&ndash;72 horas h&aacute;biles</span></h1>
+    <p class="lead">Recibís pedidos por email, cotiz&eacute;as a mano y esper&eacute;s aprobaciones por chat antes de facturar. El flujo se rompe y el cliente no ve seguimiento. Construimos el flujo real sobre <b>n8n OSS self-hosted</b>, en tu propia infraestructura, sin cobrar licencias y sin pedir tarjeta para empezar.</p>
+    <div class="flow">
+      <span class="chip">Email de solicitud<span class="arrow">&rarr;</span></span>
+      <span class="chip">Cotizaci&oacute;n PDF<span class="arrow">&rarr;</span></span>
+      <span class="chip">Aprobaci&oacute;n<span class="arrow">&rarr;</span></span>
+      <span class="chip">Emisi&oacute;n de factura</span>
+    </div>
+    <div class="cta-group">
+      <a class="btn btn-primary" href="https://hermes-holding-edge.andrewkrijdjd.workers.dev/">Solicitar Auditoría SEO Gratis + Piloto</a>
+      <a class="btn btn-outline" href="terminos.html">Términos de Servicio</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span>C&oacute;mo funciona (100 % as&iacute;ncrono, sin c&aacute;mara)</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-head"><span class="num" style="background:#1e293b;color:#94a3b8;">1</span><h3>Kickoff (30 min)</h3></div>
+        <p>Definimos por escrito los sistemas a conectar y el resultado esperado. Todo por email &mdash; <b>sin videollamadas con c&aacute;mara</b>.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="num" style="background:#1e293b;color:#94a3b8;">2</span><h3>Construcci&oacute;n (48&ndash;72 h)</h3></div>
+        <p>Desarrollamos el workflow de n8n OSS en tu instancia self-hosted, sin datos personales y con pruebas de ejecuci&oacute;n.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="num" style="background:#1e293b;color:#94a3b8;">3</span><h3>Entrega y handoff</h3></div>
+        <p>Workflow funcionando en tu entorno, evidencia de corrida y manual de operaci&oacute;n seg&uacute;n el paquete contratado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Paquetes de piloto</h2>
+    <div class="packages">
+      <div class="pkg">
+        <span class="badge">Piloto Esencial</span>
+        <h3>Piloto Esencial</h3>
+        <div class="price"><span class="currency">USD</span> 150</div>
+        <p class="desc">1 flujo de automatizaci&oacute;n (hasta 3 pasos), 1 ronda de ajustes, demostraci&oacute;n con capturas o video.</p>
+        <ul>
+          <li>Workflow n8n importable</li>
+          <li>PDF de cotizaci&oacute;n / factura de muestra</li>
+          <li>Entrega en 48&ndash;72 horas h&aacute;biles</li>
+        </ul>
+      </div>
+      <div class="pkg featured">
+        <span class="badge">Recomendado</span>
+        <h3>Piloto Prioritario</h3>
+        <div class="price"><span class="currency">USD</span> 250</div>
+        <p class="desc">1 flujo de automatizaci&oacute;n (hasta 6 pasos), 2 rondas de ajustes, documentaci&oacute;n y capacitaci&oacute;n de 60 minutos.</p>
+        <ul>
+          <li>Workflow implementado en tu n8n OSS</li>
+          <li>Manual de operaci&oacute;n + capacitaci&oacute;n 60 min</li>
+          <li>2 rondas de ajustes y entrega prioritaria</li>
+        </ul>
+      </div>
+    </div>
+    <div class="commitments">
+      <h3>Caso demo incluido</h3>
+      <p style="color:#cbd5e1;font-size:0.95rem;">Solicitud por email &rarr; generaci&oacute;n de cotizaci&oacute;n PDF &rarr; registro de aprobaci&oacute;n &rarr; emisi&oacute;n de factura.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compromisos Kreta Software</h2>
+    <div class="commitments">
+      <ul>
+        <li><b>100 % as&iacute;ncrono y por escrito:</b> nada de videollamadas con c&aacute;mara.</li>
+        <li><b>Zero-PII:</b> no usamos nombre real, tel&eacute;fono, Gmail personal, rostro ni voz de nadie.</li>
+        <li><b>n8n OSS self-hosted:</b> corre en tu infraestructura; no cobramos licencias ni suscripciones.</li>
+        <li><b>Sin rastreo:</b> esta vista previa no usa cookies ni an&lisis de navegaci&oacute;n.</li>
+        <li><b>Inversi&oacute;n inicial: USD 0.</b> Sin free trials con tarjeta ni costo de infraestructura oculto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div style="max-width:470px;margin:0 auto;">
+      <div class="email" style="cursor:pointer;">&#9993; contacto: <b>hello.kretasoftware@gmail.com</b></div>
+      <p style="color:#94a3b8;font-size:0.9rem;margin-top:10px;">Escríbinos con el nombre de tu agencia/empresa y el proceso que querés automatizar. Respuesta por escrito, sin c&aacute;mara.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="terminos.html">Términos de Servicio</a>
+      <a href="privacidad.html">Política de Privacidad</a>
+      <a href="reembolsos.html">Reembolsos y Cancelación</a>
+    </div>
+    <div class="note">
+      <b>Vista previa privada &mdash; sitio no publicado p&uacute;blicamente.</b> Documentos legales v1.0 borradores pendientes de firma de <code>ley</code>. No hay cobro activo ni medio de pago afirmado hoy; se confirma al iniciar el encargo. Marca comercial <b>Kreta Software</b>. Cero datos personales del Presidente.
+    </div>
+  </footer>
+</div>
+</body>
+</html>

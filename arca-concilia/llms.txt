@@ -1,0 +1,6 @@
+# ARCA-Concilia — Conciliador Fiscal Local para Argentina
+
+> Cruza Mis Comprobantes (ARCA) con Mercado Pago y detecta retenciones SIRCUPA/IIBB excesivas 100% en tu navegador (0 bytes enviados a la nube).
+
+- [App Interactiva](https://arca-concilia.pages.dev/)
+- Gratis hasta 15 operaciones; Plan PyME y Estudio Contable en ARS via Mercado Pago.

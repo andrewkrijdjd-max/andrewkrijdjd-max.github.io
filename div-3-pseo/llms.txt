@@ -1,0 +1,15 @@
+# FlowOps Automation & SaaS Stack Directory
+
+> Verified $0-first automation, billing, and creator tools directory (updated 2026-12-21).
+
+## Tools
+- [n8n Cloud](https://div-3-pseo.pages.dev/tools/n8n.html): automation — 30% recurring (12m)
+- [Make.com](https://div-3-pseo.pages.dev/tools/make.html): automation — 20% recurring (12m)
+- [Cloudflare](https://div-3-pseo.pages.dev/tools/cloudflare.html): hosting — Lead/tier affiliate
+- [beehiiv](https://div-3-pseo.pages.dev/tools/beehiiv.html): newsletter — 50% recurring (12m)
+- [Notion](https://div-3-pseo.pages.dev/tools/notion.html): workspace — 50% Year 1
+- [ElevenLabs](https://div-3-pseo.pages.dev/tools/elevenlabs.html): ai_audio — 22% recurring (12m)
+- [Whop Content Rewards](https://div-3-pseo.pages.dev/tools/whop.html): clipping — $1.50-$3.00 CPM
+- [Polar.sh](https://div-3-pseo.pages.dev/tools/polar.html): mor_billing — SaaS affiliate
+- [Creem.io](https://div-3-pseo.pages.dev/tools/creem.html): mor_billing — Merchant referral
+- [Supabase](https://div-3-pseo.pages.dev/tools/supabase.html): database — Partner tier

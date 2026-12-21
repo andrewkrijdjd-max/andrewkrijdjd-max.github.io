@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kreta VaultParse — PDF Invoices to Excel 100% Offline (Zero Cloud Upload)</title>
-  <link rel="stylesheet" href="../shared/kreta_flagship.css" />
+  <link rel="stylesheet" href="./kreta_flagship.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
   <style>
     .lang-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
     .lang-toggle button { border: 0; background: var(--bg-elevated); padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted); }
@@ -147,7 +148,7 @@
             <li data-i18n="p2f2">Excel (.xls) + QuickBooks CSV + JSON</li>
             <li data-i18n="p2f3">Multi-moneda automática (ARS, USD, EUR, GBP)</li>
           </ul>
-          <a class="btn primary" id="ctaMonth" href="mailto:hello@kretasoftware.com?subject=Suscripcion%20VaultParse%20Pro">Suscribirme por Mercado Pago</a>
+          <a class="btn primary" id="ctaMonth" href="#planes" data-checkout="creem_or_mp_month">Suscribirme (MP ARS / Creem USD)</a>
         </div>
         <div class="plan-card">
           <strong data-i18n="p3Name">Pro Anual (Ahorrá 30%)</strong>
@@ -157,7 +158,7 @@
             <li data-i18n="p3f2">Precio congelado por 12 meses</li>
             <li data-i18n="p3f3">Prioridad para nuevos templates contables</li>
           </ul>
-          <a class="btn dark" id="ctaYear" href="mailto:hello@kretasoftware.com?subject=Suscripcion%20VaultParse%20Anual">Elegir Plan Anual</a>
+          <a class="btn dark" id="ctaYear" href="#planes" data-checkout="creem_or_mp_year">Elegir Plan Anual</a>
         </div>
       </div>
 

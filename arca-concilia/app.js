@@ -10,7 +10,7 @@ import {
   DEMO_MP_CSV,
   DEMO_SUPPLIER_INVOICES,
 } from "./engine.js";
-import { getStoredLicense, saveLicense } from "../shared/license_engine.js";
+import { getStoredLicense, saveLicense } from "./license_engine.js";
 
 const FREE_LIMIT = 15;
 const state = {
@@ -45,7 +45,7 @@ function updateSimulator() {
   const annual = +(monthly * 12).toFixed(2);
   document.getElementById("simMonthly").textContent = fmtARS(monthly);
   document.getElementById("simAnnual").textContent = fmtARS(annual);
-  const roi = monthly >= 14900 ? "Cubre el Plan PyME y sobra caja desde el 1.º mes" : "Ahorro directo desde el primer cierre mensual";
+  const roi = monthly >= 16500 ? "Cubre el Plan PyME y sobra caja desde el 1.º mes" : "Ahorro directo desde el primer cierre mensual";
   document.getElementById("simRoi").textContent = roi;
 }
 
@@ -247,6 +247,11 @@ document.getElementById("fileProv").addEventListener("change", async (e) => {
 
 document.getElementById("btnExportXls").addEventListener("click", () => {
   if (!state.lastReport) return;
+  if (!state.license?.valid) {
+    document.getElementById("limitBannerText").textContent = "Excel 3 hojas incluido en Plan PyME / Estudio. Activá tu suscripción Mercado Pago para desbloquearlo.";
+    document.getElementById("planes").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
   const cuit = document.getElementById("cuitProfile").value;
   downloadBlob(
     exportReconciliationExcelXML(state.lastReport, cuit),
@@ -257,14 +262,23 @@ document.getElementById("btnExportXls").addEventListener("click", () => {
 
 document.getElementById("btnExportCsv").addEventListener("click", () => {
   if (!state.lastReport) return;
+  const csv = exportReconciliationCSV(state.lastReport);
+  const finalCsv = state.license?.valid ? csv : `${csv}\n# Conciliado gratis con ARCA-Concilia\n`;
   downloadBlob(
-    exportReconciliationCSV(state.lastReport),
+    finalCsv,
     `conciliacion_arca_mp_${new Date().toISOString().slice(0, 10)}.csv`,
     "text/csv;charset=utf-8;"
   );
 });
 
-document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+document.getElementById("btnPrintPdf").addEventListener("click", () => {
+  if (!state.license?.valid) {
+    document.body.setAttribute("data-watermark", "Conciliado gratis con ARCA-Concilia — Upgrade a Pro para PDF sin marca");
+  } else {
+    document.body.removeAttribute("data-watermark");
+  }
+  window.print();
+});
 document.getElementById("simRange").addEventListener("input", updateSimulator);
 
 document.getElementById("filterPills").addEventListener("click", (e) => {

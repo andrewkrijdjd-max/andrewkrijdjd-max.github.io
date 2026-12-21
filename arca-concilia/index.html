@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kreta ARCA-Concilia — Conciliador ARCA + Mercado Pago + SIRCUPA (100% Local)</title>
-  <link rel="stylesheet" href="../shared/kreta_flagship.css" />
+  <meta name="description" content="Cruza Mis Comprobantes (ARCA) con Mercado Pago y detecta retenciones SIRCUPA/IIBB excesivas 100% local en tu navegador, sin subir tu CUIT a la nube." />
+  <link rel="stylesheet" href="./kreta_flagship.css" />
 </head>
 <body>
   <header class="topbar">
@@ -15,11 +16,7 @@
         <span class="brand-sub">ARGENTINA · ARS</span>
       </div>
       <div class="topbar-right">
-        <select id="cuitProfile" class="select-input" aria-label="Perfil CUIT" style="padding:5px 10px;font-size:12px;font-weight:600;">
-          <option value="Mi PyME (CUIT 30-71620411-8)">Mi PyME · CUIT 30-71620411-8</option>
-          <option value="Estudio Cliente: Distribuidora Centro SRL">Estudio: Distribuidora Centro SRL</option>
-          <option value="Estudio Cliente: Ferretería San Martín SA">Estudio: Ferretería San Martín SA</option>
-        </select>
+        <input id="cuitProfile" class="text-input mono" aria-label="Tu CUIT o Razón Social" value="Mi PyME · CUIT 00-00000000-0" placeholder="Ej: Estudio SRL · 30-XXXXXXXX-X" style="padding:5px 10px;font-size:12px;font-weight:600;width:230px;" />
         <span class="pill safe">0 bytes enviados a la nube</span>
         <span class="pill" id="planBadge">Gratis (15 operaciones)</span>
       </div>
@@ -43,7 +40,7 @@
 
     <div class="banner-limit no-print" id="limitBanner">
       <span id="limitBannerText"></span>
-      <a href="#planes" class="btn primary sm">Licencia PyME ($245.850 ARS pago único)</a>
+      <a href="#planes" class="btn primary sm">Pasar a Plan PyME ($16.500/mes)</a>
     </div>
 
     <section class="grid-3 upload-zone-wrap">
@@ -199,7 +196,7 @@
 
     <section id="planes" class="pricing-section no-print">
       <h2 style="font-size:21px;margin:0 0 6px;letter-spacing:-0.02em;">Precios transparentes en Pesos Argentinos (Mercado Pago)</h2>
-      <p style="margin:0 0 20px;color:var(--muted);font-size:14px;">Validado con 100 PyMEs y estudios contables de Argentina. Suscripción mensual plana o ahorro anual con 2 meses gratis.</p>
+      <p style="margin:0 0 20px;color:var(--muted);font-size:14px;">Conciliación 100% local en tu navegador. Suscripción mensual plana o ahorro anual con 2 meses gratis (sin cuotas con recargo oculto).</p>
       <div class="pricing-grid">
         <div class="plan-card">
           <strong>Gratis</strong>
@@ -213,25 +210,25 @@
         <div class="plan-card featured">
           <span class="plan-badge">Más elegido PyMEs</span>
           <strong>Plan PyME</strong>
-          <div class="plan-price mono">$245.850 <span>ARS · pago único</span></div>
-          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">USD 149 pago único · $0/mes para siempre</div>
+          <div class="plan-price mono">$16.500 <span>ARS / mes</span></div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">USD 9,99/mes · Anual $148.500 ARS (-25%)</div>
           <ul>
             <li>Operaciones y facturas ilimitadas (1 CUIT)</li>
             <li>Excel de 3 hojas listo para tu contador + PDF</li>
             <li>Simulador de recupero y soporte en español</li>
           </ul>
-          <a class="btn primary" href="mailto:hello@kretasoftware.com?subject=Activar%20Licencia%20PyME%20ARCA-Concilia&body=Hola%20Andres%2C%20quiero%20el%20link%20de%20Mercado%20Pago%20para%20Licencia%20PyME%20ARCA-Concilia%20(%24245.850%20ARS%20pago%20unico).">Comprar por Mercado Pago</a>
+          <a class="btn primary" id="btnBuyPyme" href="#planes" data-mp-plan="arca_pyme_ars">Suscribirme por Mercado Pago</a>
         </div>
         <div class="plan-card">
           <strong>Estudio Contable</strong>
-          <div class="plan-price mono">$740.850 <span>ARS · pago único</span></div>
-          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">USD 449 pago único · $0/mes para siempre</div>
+          <div class="plan-price mono">$49.500 <span>ARS / mes</span></div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:700;">USD 29,99/mes · Anual $445.500 ARS (-25%)</div>
           <ul>
             <li>Multi-CUIT ilimitado para todos tus clientes</li>
             <li>Exportación separada por cliente y jurisdicción</li>
             <li>Prioridad para sumar bancos y billeteras</li>
           </ul>
-          <a class="btn dark" href="mailto:hello@kretasoftware.com?subject=Activar%20Licencia%20Estudio%20ARCA-Concilia&body=Hola%20Andres%2C%20quiero%20el%20link%20de%20Mercado%20Pago%20para%20Licencia%20Estudio%20Contable%20(%24740.850%20ARS%20pago%20unico).">Activar Licencia Estudio</a>
+          <a class="btn dark" id="btnBuyEstudio" href="#planes" data-mp-plan="arca_estudio_ars">Activar Plan Estudio</a>
         </div>
       </div>
 
@@ -245,6 +242,9 @@
       </div>
     </section>
   </main>
+  <footer style="text-align:center;color:var(--muted);font-size:12px;padding:24px 16px;">
+    Kreta ARCA-Concilia · Procesamiento 100% local en tu navegador · Sin almacenamiento en servidores de terceros.
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>
