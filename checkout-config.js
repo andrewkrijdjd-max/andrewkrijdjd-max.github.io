@@ -7,6 +7,7 @@ window.KRETA_CHECKOUT = {
   links: {
     auditsnap_usd: "https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D",
     vaultparse_usd: "https://www.creem.io/product/prod_UQ08K32PlvtU9IIinY4hb",
+    notion_bundle_usd: "https://www.creem.io/product/prod_4IWC4D3L6Cpc9g1f5GWafn",
     instant_ars:  "checkout.html?plan=instant_ars",
     instant_usd:  "https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D",
     paychase_ars: "checkout.html?plan=paychase_ars",
