@@ -5,8 +5,10 @@
  */
 window.KRETA_CHECKOUT = {
   links: {
+    auditsnap_usd: "https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D",
+    vaultparse_usd: "https://www.creem.io/product/prod_UQ08K32PlvtU9IIinY4hb",
     instant_ars:  "checkout.html?plan=instant_ars",
-    instant_usd:  "checkout.html?plan=instant_usd",
+    instant_usd:  "https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D",
     paychase_ars: "checkout.html?plan=paychase_ars",
     paychase_usd: "checkout.html?plan=paychase_usd",
     std_ars:      "checkout.html?plan=std_ars",
