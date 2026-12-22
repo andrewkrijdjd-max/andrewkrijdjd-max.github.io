@@ -4,9 +4,19 @@
 
 ## Active Paid Products (One-Time USD via Creem.io)
 
-- [AuditSnap Pro ($19 USD)](https://andrewkrijdjd-max.github.io/auditsnap/): 1-click website SEO, performance, security headers, and GEO readiness Chrome extension. Checkout: https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D
-- [VaultParse Pro ($19 USD)](https://andrewkrijdjd-max.github.io/vaultparse/): Local-first invoice, bank statement, and structured document parser with zero cloud PII retention. Checkout: https://www.creem.io/product/prod_UQ08K32PlvtU9IIinY4hb
-- [Notion Vertical Templates Bundle ($15 USD)](https://www.creem.io/product/prod_4IWC4D3L6Cpc9g1f5GWafn): Ready-to-clone vertical operational templates for SMBs and solo operators.
+- [AuditSnap Pro ($19 USD LTD)](https://andrewkrijdjd-max.github.io/auditsnap/): 1-click website SEO, WCAG 2.1 accessibility, performance, security headers, and JSON-LD/GEO readiness Chrome extension (CWS v2.0.1). Checkout: https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D
+- [VaultParse Pro ($19 USD LTD)](https://andrewkrijdjd-max.github.io/vaultparse/): Local-first invoice, bank statement, and structured document parser with zero cloud PII retention. Checkout: https://www.creem.io/product/prod_UQ08K32PlvtU9IIinY4hb
+- [SiteGuard Pro ($19 USD LTD)](https://andrewkrijdjd-max.github.io/div-3-pseo/): 1-click active-tab Chrome MV3 security auditor (HTTPS, mixed content, insecure forms, meta CSP, third-party scripts, `rel="noopener"`, and cookie exposure). Free core summary + $19 one-time LTD Pro detailed report & exports.
+- [Notion Vertical Templates Bundle ($15 USD)](https://andrewkrijdjd-max.github.io/notion-bundle/): Ready-to-clone vertical operational templates for SMBs and solo operators. Checkout: https://www.creem.io/product/prod_4IWC4D3L6Cpc9g1f5GWafn
+
+## MCP Micro-API & Machine-to-Machine Payments (`div7-micro-api`)
+
+- [DIV-7 MCP Micro-API Developer Portal](https://andrewkrijdjd-max.github.io/div7-api/): OpenAPI 3.1 docs for remote MCP tools (`seo_geo_audit`, `json_schema_validate`).
+- Primary live endpoint (custom domain): `https://api.kretasoftware.com`
+- Mirror endpoint: `https://div7-micro-api.andrewkrijdjd.workers.dev`
+- Public discovery: `GET /` (JSON service map & docs)
+- Public healthcheck: `GET /health` (`200 OK`, no paywall)
+- M2M payment discovery: `GET /.well-known/x402` (`creem-402` + `x402-usdc-base` on `eip155:8453`)
 
 ## Free Interactive Demos & Directories
 
@@ -14,7 +24,6 @@
 - [PayChase Demo](https://andrewkrijdjd-max.github.io/paychase.html): Automated invoice recovery workflow demo.
 - [ARCA-Concilia](https://andrewkrijdjd-max.github.io/arca-concilia/): Tax & bank reconciliation helper (free up to 15 receipts).
 - [Automation & AI Tools Directory (pSEO)](https://andrewkrijdjd-max.github.io/div-3-pseo/): Curated comparison directory of zero-cost automation and AI tools.
-- [DIV-7 MCP Micro-API Developer Portal](https://andrewkrijdjd-max.github.io/div7-api/): OpenAPI 3.1 docs for remote MCP tools (`seo_geo_audit`, `json_schema_validate`) backed by Creem.io license keys. Live endpoint: https://div7-micro-api.andrewkrijdjd.workers.dev
 
 ## Policies & Legal
 
