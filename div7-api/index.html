@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DIV-7 MCP Micro-API — Developer Portal | Kreta Tools Studio</title>
+  <meta name="description" content="Zero-latency remote MCP tools (seo_geo_audit, json_schema_validate) on Cloudflare Workers with one-time Creem.io license keys." />
+  <style>
+    :root { --bg:#0b1020; --card:#131b31; --border:#243154; --text:#eef2ff; --muted:#9fb0d6; --accent:#22d3ee; --ok:#34d399; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:#0f2b38; color:var(--accent); font-size:12px; font-weight:600; border:1px solid #164e63; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:18px 0; }
+    pre { background:#070b16; border:1px solid #1e2a47; padding:14px; border-radius:10px; overflow-x:auto; color:#cfe7ff; font-size:13px; }
+    a.btn { display:inline-block; background:var(--accent); color:#04121b; padding:11px 18px; border-radius:10px; text-decoration:none; font-weight:700; margin-right:10px; }
+    a.ghost { display:inline-block; border:1px solid var(--border); color:var(--text); padding:10px 16px; border-radius:10px; text-decoration:none; }
+    .muted { color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { text-align:left; padding:10px; border-bottom:1px solid var(--border); font-size:14px; }
+    code { color:var(--ok); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DIV-7 MCP Micro-API",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web / Cloudflare Workers",
+    "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "USD" },
+    "url": "https://andrewkrijdjd-max.github.io/div7-api/"
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">OpenAPI 3.1 · JSON-RPC 2.0 · $0 Edge Stack</span>
+    <h1>DIV-7 MCP &amp; Micro-API Portal</h1>
+    <p class="muted">Remote Model Context Protocol (MCP) tools designed for AI agents, CI/CD pipelines, and solo founders. Authenticated via Creem.io license keys (one-time payment, zero seat lock-in).</p>
+    <p>
+      <a class="btn" href="https://www.creem.io/product/prod_vfS3jIdrOPZLZb4ECXj6D" rel="noopener">Get License Key ($19 USD)</a>
+      <a class="ghost" href="../llms.txt">View llms.txt</a>
+      <a class="ghost" href="../">Back to Catalog</a>
+    </p>
+
+    <div class="card">
+      <h2>Available MCP Tools</h2>
+      <table>
+        <thead><tr><th>Tool</th><th>Purpose</th><th>Auth</th></tr></thead>
+        <tbody>
+          <tr><td><code>seo_geo_audit</code></td><td>Audits any public URL for HTTP status, title/meta description, JSON-LD schema, security headers, and <code>/llms.txt</code> (SSRF-protected).</td><td>Creem Bearer</td></tr>
+          <tr><td><code>json_schema_validate</code></td><td>Validates JSON payloads against required fields, primitive types, and enum rules in &lt;2ms at the edge.</td><td>Creem Bearer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Quickstart (curl)</h2>
+      <pre>curl -X POST https://div7-micro-api.&lt;your-subdomain&gt;.workers.dev/v1/mcp/invoke \
+  -H "Authorization: Bearer YOUR_CREEM_LICENSE_KEY" \
+  -H "Idempotency-Key: 11111111-1111-4111-8111-111111111111" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "seo_geo_audit",
+      "arguments": { "url": "https://andrewkrijdjd-max.github.io/" }
+    }
+  }'</pre>
+      <p class="muted">Unauthenticated calls receive HTTP <code>402 Payment Required</code> with a direct Creem checkout URL.</p>
+    </div>
+  </div>
+</body>
+</html>
