@@ -14,10 +14,10 @@
 - [PayChase Demo](https://andrewkrijdjd-max.github.io/paychase.html): Automated invoice recovery workflow demo.
 - [ARCA-Concilia](https://andrewkrijdjd-max.github.io/arca-concilia/): Tax & bank reconciliation helper (free up to 15 receipts).
 - [Automation & AI Tools Directory (pSEO)](https://andrewkrijdjd-max.github.io/div-3-pseo/): Curated comparison directory of zero-cost automation and AI tools.
-- [DIV-7 MCP Micro-API Developer Portal](https://andrewkrijdjd-max.github.io/div7-api/): OpenAPI 3.1 docs for remote MCP tools (`seo_geo_audit`, `json_schema_validate`) backed by Creem.io license keys.
+- [DIV-7 MCP Micro-API Developer Portal](https://andrewkrijdjd-max.github.io/div7-api/): OpenAPI 3.1 docs for remote MCP tools (`seo_geo_audit`, `json_schema_validate`) backed by Creem.io license keys. Live endpoint: https://div7-micro-api.andrewkrijdjd.workers.dev
 
 ## Policies & Legal
 
-- [Privacy Policy](https://andrewkrijdjd-max.github.io/privacidad.html)
-- [Terms of Service](https://andrewkrijdjd-max.github.io/terminos.html)
-- [Refund Policy](https://andrewkrijdjd-max.github.io/reembolsos.html)
+- [Privacy Policy](https://andrewkrijdjd-max.github.io/f1-landing/privacidad.html)
+- [Terms of Service](https://andrewkrijdjd-max.github.io/f1-landing/terminos.html)
+- [Refund Policy](https://andrewkrijdjd-max.github.io/f1-landing/reembolsos.html)
